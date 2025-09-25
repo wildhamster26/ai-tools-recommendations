@@ -1,200 +1,163 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
 interface MindMapProps {
   data: Record<string, Record<string, string[]>>;
 }
 
 export const MindMap = ({ data }: MindMapProps) => {
-  const centerX = 400;
+  const centerX = 600;
   const centerY = 300;
-  const mainRadius = 150;
-  const subRadius = 100;
+  const categorySpacing = 350;
 
   return (
-    <Card className="p-6 bg-card shadow-elevated">
-      <div className="relative overflow-x-auto">
-        <svg 
-          width="800" 
-          height="600" 
-          viewBox="0 0 800 600"
-          className="w-full min-w-[800px]"
+    <div className="w-full overflow-x-auto bg-card rounded-lg border shadow-node p-6">
+      <svg 
+        width="1400" 
+        height="600" 
+        viewBox="0 0 1400 600"
+        className="w-full min-w-[1400px]"
+      >
+        {/* Grid Background */}
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="hsl(var(--muted))" strokeWidth="0.5" opacity="0.2"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        {/* Center Node */}
+        <circle
+          cx={centerX}
+          cy={centerY}
+          r="50"
+          fill="hsl(var(--card))"
+          stroke="hsl(var(--primary))"
+          strokeWidth="3"
+        />
+        <text
+          x={centerX}
+          y={centerY}
+          textAnchor="middle"
+          className="fill-foreground font-bold text-sm"
         >
-          {/* Background */}
-          <defs>
-            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="hsl(var(--muted))" strokeWidth="0.5" opacity="0.3"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
+          WAB Data
+        </text>
 
-          {/* Center Node */}
-          <circle
-            cx={centerX}
-            cy={centerY}
-            r="60"
-            fill="hsl(var(--node-bg))"
-            stroke="hsl(var(--primary))"
-            strokeWidth="3"
-            className="drop-shadow-lg"
-          />
-          <text
-            x={centerX}
-            y={centerY - 10}
-            textAnchor="middle"
-            className="fill-foreground font-bold text-sm"
-          >
-            WAB Data
-          </text>
-          <text
-            x={centerX}
-            y={centerY + 10}
-            textAnchor="middle"
-            className="fill-foreground font-bold text-sm"
-          >
-            Structure
-          </text>
+        {/* Categories arranged horizontally */}
+        {Object.entries(data).map(([categoryName, platforms], categoryIndex) => {
+          const isLearning = categoryName === "LearningInformation";
+          const categoryX = centerX + (categoryIndex === 0 ? -categorySpacing : categorySpacing);
+          const categoryY = centerY;
 
-          {/* Main Categories */}
-          {Object.entries(data).map(([ categoryName, platforms], categoryIndex) => {
-            const angle = (categoryIndex * 2 * Math.PI) / Object.keys(data).length - Math.PI / 2;
-            const mainX = centerX + Math.cos(angle) * mainRadius;
-            const mainY = centerY + Math.sin(angle) * mainRadius;
-            const isLearning = categoryName === "LearningInformation";
+          return (
+            <g key={categoryName}>
+              {/* Connection line to center */}
+              <line
+                x1={centerX}
+                y1={centerY}
+                x2={categoryX}
+                y2={categoryY}
+                stroke="hsl(var(--connection))"
+                strokeWidth="2"
+              />
 
-            return (
-              <g key={categoryName}>
-                {/* Connection line to center */}
-                <line
-                  x1={centerX}
-                  y1={centerY}
-                  x2={mainX}
-                  y2={mainY}
-                  stroke="hsl(var(--connection))"
-                  strokeWidth="2"
-                />
+              {/* Category Node */}
+              <rect
+                x={categoryX - 60}
+                y={categoryY - 25}
+                width="120"
+                height="50"
+                rx="10"
+                fill="hsl(var(--card))"
+                stroke={isLearning ? "hsl(var(--learning))" : "hsl(var(--operational))"}
+                strokeWidth="3"
+              />
+              <text
+                x={categoryX}
+                y={categoryY - 5}
+                textAnchor="middle"
+                className="fill-foreground font-semibold text-xs"
+              >
+                {isLearning ? "Learning" : "Operational"}
+              </text>
+              <text
+                x={categoryX}
+                y={categoryY + 8}
+                textAnchor="middle"
+                className="fill-foreground font-semibold text-xs"
+              >
+                Information
+              </text>
 
-                {/* Main category node */}
-                <circle
-                  cx={mainX}
-                  cy={mainY}
-                  r="50"
-                  fill="hsl(var(--node-bg))"
-                  stroke={isLearning ? "hsl(var(--learning))" : "hsl(var(--operational))"}
-                  strokeWidth="3"
-                  className="drop-shadow-lg"
-                />
-                <text
-                  x={mainX}
-                  y={mainY - 5}
-                  textAnchor="middle"
-                  className="fill-foreground font-semibold text-xs"
-                >
-                  {categoryName === "LearningInformation" ? "Learning" : "Operational"}
-                </text>
-                <text
-                  x={mainX}
-                  y={mainY + 8}
-                  textAnchor="middle"
-                  className="fill-foreground font-semibold text-xs"
-                >
-                  Information
-                </text>
+              {/* Platforms arranged vertically from category */}
+              {Object.entries(platforms).map(([platformName, features], platformIndex) => {
+                const platformX = categoryX;
+                const platformY = categoryY + 100 + (platformIndex * 120);
 
-                {/* Platform nodes */}
-                {Object.entries(platforms).map(([platformName, features], platformIndex) => {
-                  const platformAngle = angle + (platformIndex - (Object.keys(platforms).length - 1) / 2) * 0.8;
-                  const platformX = mainX + Math.cos(platformAngle) * subRadius;
-                  const platformY = mainY + Math.sin(platformAngle) * subRadius;
+                return (
+                  <g key={platformName}>
+                    {/* Connection line to category */}
+                    <line
+                      x1={categoryX}
+                      y1={categoryY + 25}
+                      x2={platformX}
+                      y2={platformY - 40}
+                      stroke="hsl(var(--connection))"
+                      strokeWidth="1.5"
+                      opacity="0.7"
+                    />
 
-                  return (
-                    <g key={platformName}>
-                      {/* Connection line to main category */}
-                      <line
-                        x1={mainX}
-                        y1={mainY}
-                        x2={platformX}
-                        y2={platformY}
-                        stroke="hsl(var(--connection))"
-                        strokeWidth="1.5"
-                        opacity="0.7"
-                      />
+                    {/* Platform Node */}
+                    <rect
+                      x={platformX - 80}
+                      y={platformY - 40}
+                      width="160"
+                      height="80"
+                      rx="8"
+                      fill="hsl(var(--card))"
+                      stroke={isLearning ? "hsl(var(--learning))" : "hsl(var(--operational))"}
+                      strokeWidth="2"
+                    />
+                    
+                    {/* Platform Name */}
+                    <text
+                      x={platformX}
+                      y={platformY - 20}
+                      textAnchor="middle"
+                      className="fill-foreground font-semibold text-xs"
+                    >
+                      {platformName}
+                    </text>
 
-                      {/* Platform node */}
-                      <rect
-                        x={platformX - 40}
-                        y={platformY - 20}
-                        width="80"
-                        height="40"
-                        rx="8"
-                        fill="hsl(var(--node-bg))"
-                        stroke={isLearning ? "hsl(var(--learning))" : "hsl(var(--operational))"}
-                        strokeWidth="2"
-                        className="drop-shadow-md"
-                      />
+                    {/* Features listed in the node */}
+                    {features.slice(0, 4).map((feature, featureIndex) => (
                       <text
+                        key={featureIndex}
                         x={platformX}
-                        y={platformY}
-                        textAnchor="middle"
-                        className="fill-foreground font-medium text-xs"
-                      >
-                        {platformName.length > 12 ? platformName.substring(0, 12) + "..." : platformName}
-                      </text>
-
-                      {/* Feature indicators */}
-                      <text
-                        x={platformX}
-                        y={platformY + 35}
+                        y={platformY - 5 + (featureIndex * 12)}
                         textAnchor="middle"
                         className="fill-muted-foreground text-xs"
                       >
-                        {features.length} features
+                        • {feature.length > 18 ? feature.substring(0, 18) + "..." : feature}
                       </text>
-                    </g>
-                  );
-                })}
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      {/* Legend */}
-      <div className="flex justify-center gap-6 mt-6 pt-6 border-t">
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-full bg-learning border-2 border-learning"></div>
-          <span className="text-sm font-medium">Learning Information</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-full bg-operational border-2 border-operational"></div>
-          <span className="text-sm font-medium">Operational Information</span>
-        </div>
-      </div>
-
-      {/* Details Panel */}
-      <div className="mt-6 grid md:grid-cols-2 gap-4">
-        {Object.entries(data).map(([categoryName, platforms]) => (
-          <Card key={categoryName} className="p-4 bg-muted/30">
-            <h3 className="font-semibold mb-3 text-center">
-              {categoryName === "LearningInformation" ? "Learning Information" : "Operational Information"}
-            </h3>
-            <div className="space-y-3">
-              {Object.entries(platforms).map(([platformName, features]) => (
-                <div key={platformName} className="space-y-2">
-                  <h4 className="font-medium text-sm">{platformName}</h4>
-                  <div className="flex flex-wrap gap-1">
-                    {features.map((feature, index) => (
-                      <Badge key={index} variant="secondary" className="text-xs">
-                        {feature}
-                      </Badge>
                     ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
-        ))}
-      </div>
-    </Card>
+
+                    {/* Show count if more features */}
+                    {features.length > 4 && (
+                      <text
+                        x={platformX}
+                        y={platformY + 25}
+                        textAnchor="middle"
+                        className="fill-muted-foreground text-xs font-medium"
+                      >
+                        +{features.length - 4} more
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
   );
 };

@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { MindMap } from "@/components/MindMap";
 import { DecisionTree } from "@/components/DecisionTree";
@@ -62,18 +60,15 @@ const Index = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h1 className="text-4xl font-bold text-foreground mb-6">
             WAB's Data Structure MVP
           </h1>
-          <p className="text-xl text-muted-foreground mb-8">
-            Explore the school's digital ecosystem through interactive visualizations
-          </p>
           
           {/* View Toggle */}
-          <Card className="inline-flex items-center gap-4 p-4 shadow-elevated">
+          <div className="inline-flex items-center gap-4 p-3 bg-card rounded-lg border shadow-node">
             <div className="flex items-center gap-2">
-              <Brain className="w-5 h-5 text-primary" />
-              <span className="font-medium">Mind Map</span>
+              <Brain className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium">Mind Map</span>
             </div>
             <Switch
               checked={viewMode === "tree"}
@@ -81,10 +76,10 @@ const Index = () => {
               className="data-[state=checked]:bg-secondary"
             />
             <div className="flex items-center gap-2">
-              <TreePine className="w-5 h-5 text-secondary" />
-              <span className="font-medium">Decision Tree</span>
+              <TreePine className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium">Decision Tree</span>
             </div>
-          </Card>
+          </div>
         </div>
 
         {/* Main Content */}

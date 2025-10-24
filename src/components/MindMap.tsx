@@ -193,7 +193,7 @@ export const MindMap = ({ data }: MindMapProps) => {
                   stroke="hsl(var(--primary))"
                   strokeWidth="3"
                   className="cursor-pointer hover:opacity-80"
-                  onClick={() => appData.link ? window.open(appData.link, '_blank') : toggleApp(appName)}
+                  onClick={() => toggleApp(appName)}
                 />
                 
                 {/* Expand/Collapse Icon (only if not just a link) */}
@@ -239,7 +239,7 @@ export const MindMap = ({ data }: MindMapProps) => {
                   y={appY + 5}
                   textAnchor="middle"
                   className="fill-foreground font-semibold text-sm cursor-pointer"
-                  onClick={() => appData.link ? window.open(appData.link, '_blank') : toggleApp(appName)}
+                  onClick={() => toggleApp(appName)}
                 >
                   {appName.length > 18 ? appName.substring(0, 18) + "..." : appName}
                 </text>

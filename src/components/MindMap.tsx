@@ -68,7 +68,7 @@ export const MindMap = ({ data }: MindMapProps) => {
 
   // Calculate layout dimensions
   const rootX = 100;
-  const rootY = 300;
+  const rootY = 600;
   const appSpacing = 250;
   const nestedAppSpacing = 200;
   const featureSpacing = 150;

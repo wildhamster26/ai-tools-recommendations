@@ -72,6 +72,20 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-bg">
       <div className="container mx-auto px-4 py-8">
+        {/* Feedback Link */}
+        <div className="text-center mb-4">
+          <p className="text-sm text-muted-foreground">
+            <a 
+              href="https://forms.gle/JXcdN4CS8cBraWNHA" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors underline"
+            >
+              Please take a minute to help improve this app
+            </a>
+          </p>
+        </div>
+
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-6">

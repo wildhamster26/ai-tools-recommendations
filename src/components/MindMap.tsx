@@ -126,7 +126,7 @@ export const MindMap = ({ data }: MindMapProps) => {
       </div>
 
       {/* Mind Map SVG */}
-      <div className="overflow-x-auto p-6">
+      <div className="overflow-auto p-6 max-h-[600px]">
         <svg 
           width={Math.max(1200, maxWidth)} 
           height="600" 

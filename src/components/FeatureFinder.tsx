@@ -3,21 +3,45 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search } from "lucide-react";
 
+interface AppData {
+  link?: string;
+  features?: string[];
+  [key: string]: any;
+}
+
 interface FeatureFinderProps {
-  data: Record<string, string[]>;
+  data: Record<string, AppData>;
 }
 
 export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [selectedFeature, setSelectedFeature] = useState<string>("");
 
-  // Create a reverse mapping: feature -> app(s)
-  const featureToApps: Record<string, string[]> = {};
-  Object.entries(data).forEach(([app, features]) => {
-    features.forEach(feature => {
-      if (!featureToApps[feature]) {
-        featureToApps[feature] = [];
+  // Create a reverse mapping: feature -> app(s) and links
+  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, link?: string}>> = {};
+  
+  Object.entries(data).forEach(([app, appData]) => {
+    const link = appData.link;
+    
+    // Check for direct features
+    if (appData.features && appData.features.length > 0) {
+      appData.features.forEach(feature => {
+        if (!featureToApps[feature]) {
+          featureToApps[feature] = [];
+        }
+        featureToApps[feature].push({ app, link });
+      });
+    }
+    
+    // Check for nested apps
+    Object.keys(appData).forEach(key => {
+      if (key !== 'link' && key !== 'features' && Array.isArray(appData[key])) {
+        (appData[key] as string[]).forEach(feature => {
+          if (!featureToApps[feature]) {
+            featureToApps[feature] = [];
+          }
+          featureToApps[feature].push({ app, nestedApp: key, link });
+        });
       }
-      featureToApps[feature].push(app);
     });
   });
 
@@ -67,14 +91,39 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                {appsForSelectedFeature.map((app) => (
-                  <div key={app} className="p-3 bg-secondary/50 rounded-lg border">
-                    <h3 className="font-semibold text-foreground">{app}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Available features: {data[app].join(", ")}
-                    </p>
-                  </div>
-                ))}
+                {appsForSelectedFeature.map((item, index) => {
+                  const appData = data[item.app];
+                  let allFeatures: string[] = [];
+                  
+                  if (item.nestedApp) {
+                    allFeatures = appData[item.nestedApp] as string[];
+                  } else if (appData.features) {
+                    allFeatures = appData.features;
+                  }
+                  
+                  return (
+                    <div key={`${item.app}-${index}`} className="p-3 bg-secondary/50 rounded-lg border">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-semibold text-foreground">
+                          {item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
+                        </h3>
+                        {item.link && (
+                          <a 
+                            href={item.link} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-primary hover:text-primary/80"
+                          >
+                            <Search className="w-4 h-4" />
+                          </a>
+                        )}
+                      </div>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        Available features: {allFeatures.join(", ")}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </CardContent>
           </Card>

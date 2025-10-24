@@ -1,83 +1,103 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, ChevronRight, Expand, Minimize } from "lucide-react";
+import { ChevronDown, ChevronRight, Expand, Minimize, ExternalLink } from "lucide-react";
+
+interface AppData {
+  link?: string;
+  features?: string[];
+  [key: string]: any; // for nested apps
+}
 
 interface MindMapProps {
-  data: Record<string, Record<string, string[]>>;
+  data: Record<string, AppData>;
 }
 
 export const MindMap = ({ data }: MindMapProps) => {
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
-  const [expandedPlatforms, setExpandedPlatforms] = useState<Set<string>>(new Set());
+  const [expandedApps, setExpandedApps] = useState<Set<string>>(new Set());
+  const [expandedNestedApps, setExpandedNestedApps] = useState<Set<string>>(new Set());
 
-  const toggleCategory = (category: string) => {
-    const newExpanded = new Set(expandedCategories);
-    if (newExpanded.has(category)) {
-      newExpanded.delete(category);
-      // Also collapse all platforms in this category
-      const newExpandedPlatforms = new Set(expandedPlatforms);
-      Object.keys(data[category]).forEach(platform => {
-        newExpandedPlatforms.delete(`${category}-${platform}`);
+  const toggleApp = (app: string) => {
+    const newExpanded = new Set(expandedApps);
+    if (newExpanded.has(app)) {
+      newExpanded.delete(app);
+      // Also collapse all nested apps
+      const newExpandedNested = new Set(expandedNestedApps);
+      Object.keys(data[app]).forEach(key => {
+        if (key !== 'link' && key !== 'features') {
+          newExpandedNested.delete(`${app}-${key}`);
+        }
       });
-      setExpandedPlatforms(newExpandedPlatforms);
+      setExpandedNestedApps(newExpandedNested);
     } else {
-      newExpanded.add(category);
+      newExpanded.add(app);
     }
-    setExpandedCategories(newExpanded);
+    setExpandedApps(newExpanded);
   };
 
-  const togglePlatform = (category: string, platform: string) => {
-    const key = `${category}-${platform}`;
-    const newExpanded = new Set(expandedPlatforms);
+  const toggleNestedApp = (app: string, nestedApp: string) => {
+    const key = `${app}-${nestedApp}`;
+    const newExpanded = new Set(expandedNestedApps);
     if (newExpanded.has(key)) {
       newExpanded.delete(key);
     } else {
       newExpanded.add(key);
     }
-    setExpandedPlatforms(newExpanded);
+    setExpandedNestedApps(newExpanded);
   };
 
   const expandAll = () => {
-    const allCategories = new Set(Object.keys(data));
-    const allPlatforms = new Set<string>();
+    const allApps = new Set(Object.keys(data));
+    const allNestedApps = new Set<string>();
     
-    Object.entries(data).forEach(([category, platforms]) => {
-      Object.keys(platforms).forEach(platform => {
-        allPlatforms.add(`${category}-${platform}`);
+    Object.entries(data).forEach(([app, appData]) => {
+      Object.keys(appData).forEach(key => {
+        if (key !== 'link' && key !== 'features') {
+          allNestedApps.add(`${app}-${key}`);
+        }
       });
     });
     
-    setExpandedCategories(allCategories);
-    setExpandedPlatforms(allPlatforms);
+    setExpandedApps(allApps);
+    setExpandedNestedApps(allNestedApps);
   };
 
   const collapseAll = () => {
-    setExpandedCategories(new Set());
-    setExpandedPlatforms(new Set());
+    setExpandedApps(new Set());
+    setExpandedNestedApps(new Set());
   };
 
   // Calculate layout dimensions
   const rootX = 100;
   const rootY = 300;
-  const categorySpacing = 300;
-  const platformSpacing = 200;
+  const appSpacing = 250;
+  const nestedAppSpacing = 200;
   const featureSpacing = 150;
 
   // Calculate total width needed
   let maxWidth = rootX + 200;
-  Object.entries(data).forEach(([category, platforms]) => {
-    const categoryX = rootX + categorySpacing;
-    if (expandedCategories.has(category)) {
-      const platformX = categoryX + platformSpacing;
-      maxWidth = Math.max(maxWidth, platformX + 200);
+  Object.entries(data).forEach(([app, appData]) => {
+    const appX = rootX + appSpacing;
+    if (expandedApps.has(app)) {
+      const hasDirectFeatures = appData.features && appData.features.length > 0;
+      const nestedApps = Object.keys(appData).filter(k => k !== 'link' && k !== 'features');
       
-      Object.entries(platforms).forEach(([platform]) => {
-        const key = `${category}-${platform}`;
-        if (expandedPlatforms.has(key)) {
-          const featureX = platformX + featureSpacing;
-          maxWidth = Math.max(maxWidth, featureX + 200);
-        }
-      });
+      if (hasDirectFeatures) {
+        const featureX = appX + featureSpacing;
+        maxWidth = Math.max(maxWidth, featureX + 200);
+      }
+      
+      if (nestedApps.length > 0) {
+        const nestedAppX = appX + nestedAppSpacing;
+        maxWidth = Math.max(maxWidth, nestedAppX + 200);
+        
+        nestedApps.forEach(nestedApp => {
+          const key = `${app}-${nestedApp}`;
+          if (expandedNestedApps.has(key)) {
+            const nestedFeatureX = nestedAppX + featureSpacing;
+            maxWidth = Math.max(maxWidth, nestedFeatureX + 200);
+          }
+        });
+      }
     }
   });
 
@@ -139,196 +159,244 @@ export const MindMap = ({ data }: MindMapProps) => {
             textAnchor="middle"
             className="fill-foreground font-bold text-sm"
           >
-            WAB Data
+            WAB Apps
           </text>
 
-          {/* Categories */}
-          {Object.entries(data).map(([categoryName, platforms], categoryIndex) => {
-            const isLearning = categoryName === "LearningInformation";
-            const categoryX = rootX + categorySpacing;
-            const categoryY = rootY + (categoryIndex - 0.5) * 150;
-            const isExpanded = expandedCategories.has(categoryName);
+          {/* Apps */}
+          {Object.entries(data).map(([appName, appData], appIndex) => {
+            const appX = rootX + appSpacing;
+            const appY = rootY + (appIndex - (Object.keys(data).length - 1) / 2) * 120;
+            const isExpanded = expandedApps.has(appName);
+            const hasDirectFeatures = appData.features && appData.features.length > 0;
+            const nestedApps = Object.keys(appData).filter(k => k !== 'link' && k !== 'features');
 
             return (
-              <g key={categoryName}>
+              <g key={appName}>
                 {/* Connection line to root */}
                 <line
                   x1={rootX + 50}
                   y1={rootY}
-                  x2={categoryX - 70}
-                  y2={categoryY}
+                  x2={appX - 80}
+                  y2={appY}
                   stroke="hsl(var(--connection))"
                   strokeWidth="2"
                 />
 
-                {/* Category Node */}
+                {/* App Node */}
                 <rect
-                  x={categoryX - 70}
-                  y={categoryY - 30}
-                  width="140"
+                  x={appX - 80}
+                  y={appY - 30}
+                  width="160"
                   height="60"
                   rx="10"
                   fill="hsl(var(--card))"
-                  stroke={isLearning ? "hsl(var(--learning))" : "hsl(var(--operational))"}
+                  stroke="hsl(var(--primary))"
                   strokeWidth="3"
                   className="cursor-pointer hover:opacity-80"
-                  onClick={() => toggleCategory(categoryName)}
+                  onClick={() => appData.link ? window.open(appData.link, '_blank') : toggleApp(appName)}
                 />
                 
-                {/* Expand/Collapse Icon */}
-                <g 
-                  className="cursor-pointer"
-                  onClick={() => toggleCategory(categoryName)}
-                >
-                  {isExpanded ? (
-                    <ChevronDown 
-                      x={categoryX + 50} 
-                      y={categoryY - 20} 
-                      width="16" 
-                      height="16" 
-                      className="fill-muted-foreground" 
-                    />
-                  ) : (
-                    <ChevronRight 
-                      x={categoryX + 50} 
-                      y={categoryY - 20} 
-                      width="16" 
-                      height="16" 
-                      className="fill-muted-foreground" 
-                    />
-                  )}
-                </g>
+                {/* Expand/Collapse Icon (only if not just a link) */}
+                {(hasDirectFeatures || nestedApps.length > 0) && (
+                  <g 
+                    className="cursor-pointer"
+                    onClick={() => toggleApp(appName)}
+                  >
+                    {isExpanded ? (
+                      <ChevronDown 
+                        x={appX + 60} 
+                        y={appY - 20} 
+                        width="16" 
+                        height="16" 
+                        className="fill-muted-foreground" 
+                      />
+                    ) : (
+                      <ChevronRight 
+                        x={appX + 60} 
+                        y={appY - 20} 
+                        width="16" 
+                        height="16" 
+                        className="fill-muted-foreground" 
+                      />
+                    )}
+                  </g>
+                )}
+
+                {/* External Link Icon */}
+                {appData.link && (
+                  <ExternalLink 
+                    x={appX + 60} 
+                    y={appY + 5} 
+                    width="12" 
+                    height="12" 
+                    className="fill-primary cursor-pointer" 
+                    onClick={() => window.open(appData.link, '_blank')}
+                  />
+                )}
 
                 <text
-                  x={categoryX}
-                  y={categoryY - 5}
+                  x={appX}
+                  y={appY + 5}
                   textAnchor="middle"
                   className="fill-foreground font-semibold text-sm cursor-pointer"
-                  onClick={() => toggleCategory(categoryName)}
+                  onClick={() => appData.link ? window.open(appData.link, '_blank') : toggleApp(appName)}
                 >
-                  {isLearning ? "Learning" : "Operational"}
-                </text>
-                <text
-                  x={categoryX}
-                  y={categoryY + 10}
-                  textAnchor="middle"
-                  className="fill-foreground font-semibold text-sm cursor-pointer"
-                  onClick={() => toggleCategory(categoryName)}
-                >
-                  Information
+                  {appName.length > 18 ? appName.substring(0, 18) + "..." : appName}
                 </text>
 
-                {/* Platforms (horizontal from category) */}
-                {isExpanded && Object.entries(platforms).map(([platformName, features], platformIndex) => {
-                    const platformX = categoryX + platformSpacing;
-                    const platformY = categoryY + (platformIndex - (Object.keys(platforms).length - 1) / 2) * 100;
-                    const platformKey = `${categoryName}-${platformName}`;
-                    const isPlatformExpanded = expandedPlatforms.has(platformKey);
+                {/* Direct Features (horizontal from app) */}
+                {isExpanded && hasDirectFeatures && appData.features!.map((feature, featureIndex) => {
+                  const featureX = appX + featureSpacing;
+                  const featureY = appY + (featureIndex - (appData.features!.length - 1) / 2) * 30;
 
-                    return (
-                      <g key={platformName}>
-                        {/* Connection line to category */}
-                        <line
-                          x1={categoryX + 70}
-                          y1={categoryY}
-                          x2={platformX - 60}
-                          y2={platformY}
-                          stroke="hsl(var(--connection))"
-                          strokeWidth="1.5"
-                          opacity="0.7"
-                        />
+                  return (
+                    <g key={`feature-${featureIndex}`}>
+                      {/* Connection line to app */}
+                      <line
+                        x1={appX + 80}
+                        y1={appY}
+                        x2={featureX - 40}
+                        y2={featureY}
+                        stroke="hsl(var(--connection))"
+                        strokeWidth="1"
+                        opacity="0.5"
+                      />
 
-                        {/* Platform Node */}
-                        <rect
-                          x={platformX - 60}
-                          y={platformY - 25}
-                          width="120"
-                          height="50"
-                          rx="8"
-                          fill="hsl(var(--card))"
-                          stroke={isLearning ? "hsl(var(--learning))" : "hsl(var(--operational))"}
-                          strokeWidth="2"
-                          className="cursor-pointer hover:opacity-80"
-                          onClick={() => togglePlatform(categoryName, platformName)}
-                        />
+                      {/* Feature Node */}
+                      <rect
+                        x={featureX - 40}
+                        y={featureY - 12}
+                        width="80"
+                        height="24"
+                        rx="6"
+                        fill="hsl(var(--muted))"
+                        stroke="hsl(var(--border))"
+                        strokeWidth="1"
+                      />
+                      <text
+                        x={featureX}
+                        y={featureY + 2}
+                        textAnchor="middle"
+                        className="fill-muted-foreground text-xs"
+                      >
+                        {feature.length > 12 ? feature.substring(0, 12) + "..." : feature}
+                      </text>
+                    </g>
+                  );
+                })}
 
-                        {/* Platform Expand/Collapse Icon */}
-                        <g 
-                          className="cursor-pointer"
-                          onClick={() => togglePlatform(categoryName, platformName)}
-                        >
-                          {isPlatformExpanded ? (
-                            <ChevronDown 
-                              x={platformX + 40} 
-                              y={platformY - 15} 
-                              width="12" 
-                              height="12" 
-                              className="fill-muted-foreground" 
-                            />
-                          ) : (
-                            <ChevronRight 
-                              x={platformX + 40} 
-                              y={platformY - 15} 
-                              width="12" 
-                              height="12" 
-                              className="fill-muted-foreground" 
-                            />
-                          )}
-                        </g>
+                {/* Nested Apps (horizontal from app) */}
+                {isExpanded && nestedApps.map((nestedAppName, nestedIndex) => {
+                  const nestedAppX = appX + nestedAppSpacing;
+                  const nestedAppY = appY + (nestedIndex - (nestedApps.length - 1) / 2) * 100;
+                  const nestedAppKey = `${appName}-${nestedAppName}`;
+                  const isNestedExpanded = expandedNestedApps.has(nestedAppKey);
+                  const nestedFeatures = appData[nestedAppName] as string[];
 
-                        <text
-                          x={platformX}
-                          y={platformY}
-                          textAnchor="middle"
-                          className="fill-foreground font-medium text-xs cursor-pointer"
-                          onClick={() => togglePlatform(categoryName, platformName)}
-                        >
-                          {platformName.length > 15 ? platformName.substring(0, 15) + "..." : platformName}
-                        </text>
+                  return (
+                    <g key={nestedAppName}>
+                      {/* Connection line to app */}
+                      <line
+                        x1={appX + 80}
+                        y1={appY}
+                        x2={nestedAppX - 60}
+                        y2={nestedAppY}
+                        stroke="hsl(var(--connection))"
+                        strokeWidth="1.5"
+                        opacity="0.7"
+                      />
 
-                        {/* Features (horizontal from platform) */}
-                        {isPlatformExpanded && features.map((feature, featureIndex) => {
-                          const featureX = platformX + featureSpacing;
-                          const featureY = platformY + (featureIndex - (features.length - 1) / 2) * 30;
+                      {/* Nested App Node */}
+                      <rect
+                        x={nestedAppX - 60}
+                        y={nestedAppY - 25}
+                        width="120"
+                        height="50"
+                        rx="8"
+                        fill="hsl(var(--card))"
+                        stroke="hsl(var(--accent))"
+                        strokeWidth="2"
+                        className="cursor-pointer hover:opacity-80"
+                        onClick={() => toggleNestedApp(appName, nestedAppName)}
+                      />
 
-                          return (
-                            <g key={featureIndex}>
-                              {/* Connection line to platform */}
-                              <line
-                                x1={platformX + 60}
-                                y1={platformY}
-                                x2={featureX - 40}
-                                y2={featureY}
-                                stroke="hsl(var(--connection))"
-                                strokeWidth="1"
-                                opacity="0.5"
-                              />
-
-                              {/* Feature Node */}
-                              <rect
-                                x={featureX - 40}
-                                y={featureY - 12}
-                                width="80"
-                                height="24"
-                                rx="6"
-                                fill="hsl(var(--muted))"
-                                stroke="hsl(var(--border))"
-                                strokeWidth="1"
-                              />
-                              <text
-                                x={featureX}
-                                y={featureY + 2}
-                                textAnchor="middle"
-                                className="fill-muted-foreground text-xs"
-                              >
-                                {feature.length > 12 ? feature.substring(0, 12) + "..." : feature}
-                              </text>
-                            </g>
-                          );
-                        })}
+                      {/* Nested App Expand/Collapse Icon */}
+                      <g 
+                        className="cursor-pointer"
+                        onClick={() => toggleNestedApp(appName, nestedAppName)}
+                      >
+                        {isNestedExpanded ? (
+                          <ChevronDown 
+                            x={nestedAppX + 40} 
+                            y={nestedAppY - 15} 
+                            width="12" 
+                            height="12" 
+                            className="fill-muted-foreground" 
+                          />
+                        ) : (
+                          <ChevronRight 
+                            x={nestedAppX + 40} 
+                            y={nestedAppY - 15} 
+                            width="12" 
+                            height="12" 
+                            className="fill-muted-foreground" 
+                          />
+                        )}
                       </g>
-                    );
-                  })}
+
+                      <text
+                        x={nestedAppX}
+                        y={nestedAppY}
+                        textAnchor="middle"
+                        className="fill-foreground font-medium text-xs cursor-pointer"
+                        onClick={() => toggleNestedApp(appName, nestedAppName)}
+                      >
+                        {nestedAppName.length > 15 ? nestedAppName.substring(0, 15) + "..." : nestedAppName}
+                      </text>
+
+                      {/* Nested App Features (horizontal from nested app) */}
+                      {isNestedExpanded && nestedFeatures.map((feature, featureIndex) => {
+                        const featureX = nestedAppX + featureSpacing;
+                        const featureY = nestedAppY + (featureIndex - (nestedFeatures.length - 1) / 2) * 30;
+
+                        return (
+                          <g key={`nested-feature-${featureIndex}`}>
+                            {/* Connection line to nested app */}
+                            <line
+                              x1={nestedAppX + 60}
+                              y1={nestedAppY}
+                              x2={featureX - 40}
+                              y2={featureY}
+                              stroke="hsl(var(--connection))"
+                              strokeWidth="1"
+                              opacity="0.5"
+                            />
+
+                            {/* Feature Node */}
+                            <rect
+                              x={featureX - 40}
+                              y={featureY - 12}
+                              width="80"
+                              height="24"
+                              rx="6"
+                              fill="hsl(var(--muted))"
+                              stroke="hsl(var(--border))"
+                              strokeWidth="1"
+                            />
+                            <text
+                              x={featureX}
+                              y={featureY + 2}
+                              textAnchor="middle"
+                              className="fill-muted-foreground text-xs"
+                            >
+                              {feature.length > 12 ? feature.substring(0, 12) + "..." : feature}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </g>
+                  );
+                })}
               </g>
             );
           })}

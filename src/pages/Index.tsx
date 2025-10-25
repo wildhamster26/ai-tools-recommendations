@@ -76,7 +76,7 @@ const Index = () => {
         <div className="text-center mb-4">
           <p className="text-sm text-muted-foreground">
             <a 
-              href="https://forms.gle/JXcdN4CS8cBraWNHA" 
+              href="https://forms.office.com/r/N0miwxzxNB" 
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-foreground transition-colors underline"

@@ -241,13 +241,14 @@ export const MindMap = ({ data }: MindMapProps) => {
                   className="fill-foreground font-semibold text-sm cursor-pointer"
                   onClick={() => toggleApp(appName)}
                 >
-                  {appName.length > 18 ? appName.substring(0, 18) + "..." : appName}
+                  {appName}
                 </text>
 
                 {/* Direct Features (horizontal from app) */}
                 {isExpanded && hasDirectFeatures && appData.features!.map((feature, featureIndex) => {
                   const featureX = appX + featureSpacing;
                   const featureY = appY + (featureIndex - (appData.features!.length - 1) / 2) * 30;
+                  const featureWidth = Math.max(80, feature.length * 7 + 16);
 
                   return (
                     <g key={`feature-${featureIndex}`}>
@@ -255,7 +256,7 @@ export const MindMap = ({ data }: MindMapProps) => {
                       <line
                         x1={appX + 80}
                         y1={appY}
-                        x2={featureX - 40}
+                        x2={featureX - featureWidth / 2}
                         y2={featureY}
                         stroke="hsl(var(--connection))"
                         strokeWidth="1"
@@ -264,9 +265,9 @@ export const MindMap = ({ data }: MindMapProps) => {
 
                       {/* Feature Node */}
                       <rect
-                        x={featureX - 40}
+                        x={featureX - featureWidth / 2}
                         y={featureY - 12}
-                        width="80"
+                        width={featureWidth}
                         height="24"
                         rx="6"
                         fill="hsl(var(--muted))"
@@ -279,7 +280,7 @@ export const MindMap = ({ data }: MindMapProps) => {
                         textAnchor="middle"
                         className="fill-muted-foreground text-xs"
                       >
-                        {feature.length > 12 ? feature.substring(0, 12) + "..." : feature}
+                        {feature}
                       </text>
                     </g>
                   );
@@ -351,13 +352,14 @@ export const MindMap = ({ data }: MindMapProps) => {
                         className="fill-foreground font-medium text-xs cursor-pointer"
                         onClick={() => toggleNestedApp(appName, nestedAppName)}
                       >
-                        {nestedAppName.length > 15 ? nestedAppName.substring(0, 15) + "..." : nestedAppName}
+                        {nestedAppName}
                       </text>
 
                       {/* Nested App Features (horizontal from nested app) */}
                       {isNestedExpanded && nestedFeatures.map((feature, featureIndex) => {
                         const featureX = nestedAppX + featureSpacing;
                         const featureY = nestedAppY + (featureIndex - (nestedFeatures.length - 1) / 2) * 30;
+                        const featureWidth = Math.max(80, feature.length * 7 + 16);
 
                         return (
                           <g key={`nested-feature-${featureIndex}`}>
@@ -365,7 +367,7 @@ export const MindMap = ({ data }: MindMapProps) => {
                             <line
                               x1={nestedAppX + 60}
                               y1={nestedAppY}
-                              x2={featureX - 40}
+                              x2={featureX - featureWidth / 2}
                               y2={featureY}
                               stroke="hsl(var(--connection))"
                               strokeWidth="1"
@@ -374,9 +376,9 @@ export const MindMap = ({ data }: MindMapProps) => {
 
                             {/* Feature Node */}
                             <rect
-                              x={featureX - 40}
+                              x={featureX - featureWidth / 2}
                               y={featureY - 12}
-                              width="80"
+                              width={featureWidth}
                               height="24"
                               rx="6"
                               fill="hsl(var(--muted))"
@@ -389,7 +391,7 @@ export const MindMap = ({ data }: MindMapProps) => {
                               textAnchor="middle"
                               className="fill-muted-foreground text-xs"
                             >
-                              {feature.length > 12 ? feature.substring(0, 12) + "..." : feature}
+                              {feature}
                             </text>
                           </g>
                         );

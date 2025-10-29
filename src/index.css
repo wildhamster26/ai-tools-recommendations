@@ -9,44 +9,45 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 220 25% 97%;
-    --foreground: 224 15% 15%;
+    --foreground: 263 54% 52%;
 
     --card: 0 0% 100%;
-    --card-foreground: 224 15% 15%;
+    --card-foreground: 263 54% 52%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 15% 15%;
+    --popover-foreground: 263 54% 52%;
 
-    --primary: 217 91% 60%;
+    --primary: 4 79% 47%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 142 76% 36%;
+    --secondary: 19 100% 58%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 220 13% 91%;
-    --muted-foreground: 220 9% 46%;
+    --muted-foreground: 263 54% 52%;
 
-    --accent: 48 100% 67%;
-    --accent-foreground: 224 15% 15%;
+    --accent: 47 88% 63%;
+    --accent-foreground: 263 54% 52%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 217 91% 60%;
+    --ring: 4 79% 47%;
 
     /* Custom design tokens */
-    --learning: 142 76% 36%;
+    --learning: 4 79% 47%;
     --learning-foreground: 0 0% 100%;
-    --operational: 217 91% 60%;
+    --operational: 19 100% 58%;
     --operational-foreground: 0 0% 100%;
     --node-bg: 0 0% 100%;
     --node-border: 220 13% 91%;
-    --connection: 220 9% 46%;
+    --connection: 263 54% 52%;
+    --headline: 217 73% 49%;
     
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(142 76% 36%));
+    --gradient-primary: linear-gradient(135deg, hsl(4 79% 47%), hsl(19 100% 58%));
     --gradient-bg: linear-gradient(180deg, hsl(220 25% 97%), hsl(220 20% 94%));
     
     /* Shadows */

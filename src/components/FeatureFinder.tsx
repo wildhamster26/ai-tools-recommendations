@@ -82,15 +82,15 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
         </div>
 
         {selectedFeature && appsForSelectedFeature.length > 0 && (
-          <Card className="border-primary/20">
+          <Card variant="default" className="border-2 border-primary/20">
             <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex items-center gap-2 text-headline">
                 <span className="text-primary">→</span>
                 Use {appsForSelectedFeature.length === 1 ? 'this app' : 'these apps'}:
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {appsForSelectedFeature.map((item, index) => {
                   const appData = data[item.app];
                   let allFeatures: string[] = [];
@@ -102,9 +102,9 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   }
                   
                   return (
-                    <div key={`${item.app}-${index}`} className="p-3 bg-secondary/50 rounded-lg border">
+                    <div key={`${item.app}-${index}`} className="p-4 bg-secondary/10 rounded-xl border-2 border-secondary/30 shadow-sm">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-semibold text-foreground">
+                        <h3 className="font-bold text-headline">
                           {item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
                         </h3>
                         {item.link && (
@@ -118,7 +118,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                           </a>
                         )}
                       </div>
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-sm text-foreground mt-2">
                         Available features: {allFeatures.join(", ")}
                       </p>
                     </div>

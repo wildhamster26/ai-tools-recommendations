@@ -144,20 +144,19 @@ export const MindMap = ({ data }: MindMapProps) => {
 
           {/* Root Node */}
           <rect
-            x={rootX - 50}
-            y={rootY - 25}
-            width="100"
-            height="50"
-            rx="10"
-            fill="hsl(var(--card))"
-            stroke="hsl(var(--primary))"
-            strokeWidth="3"
+            x={rootX - 60}
+            y={rootY - 30}
+            width="120"
+            height="60"
+            rx="16"
+            fill="hsl(var(--primary))"
+            className="drop-shadow-lg"
           />
           <text
             x={rootX}
-            y={rootY}
+            y={rootY + 4}
             textAnchor="middle"
-            className="fill-foreground font-bold text-sm"
+            className="fill-white font-bold text-base"
           >
             WAB Apps
           </text>
@@ -188,11 +187,9 @@ export const MindMap = ({ data }: MindMapProps) => {
                   y={appY - 30}
                   width="160"
                   height="60"
-                  rx="10"
-                  fill="hsl(var(--card))"
-                  stroke="hsl(var(--primary))"
-                  strokeWidth="3"
-                  className="cursor-pointer hover:opacity-80"
+                  rx="16"
+                  fill="hsl(var(--primary))"
+                  className="cursor-pointer hover:opacity-90 drop-shadow-lg"
                   onClick={() => toggleApp(appName)}
                 />
                 
@@ -238,7 +235,7 @@ export const MindMap = ({ data }: MindMapProps) => {
                   x={appX}
                   y={appY + 5}
                   textAnchor="middle"
-                  className="fill-foreground font-semibold text-sm cursor-pointer"
+                  className="fill-white font-bold text-sm cursor-pointer"
                   onClick={() => toggleApp(appName)}
                 >
                   {appName}
@@ -266,19 +263,20 @@ export const MindMap = ({ data }: MindMapProps) => {
                       {/* Feature Node */}
                       <rect
                         x={featureX - featureWidth / 2}
-                        y={featureY - 12}
+                        y={featureY - 14}
                         width={featureWidth}
-                        height="24"
-                        rx="6"
-                        fill="hsl(var(--muted))"
+                        height="28"
+                        rx="10"
+                        fill="white"
                         stroke="hsl(var(--border))"
-                        strokeWidth="1"
+                        strokeWidth="2"
+                        className="drop-shadow-md"
                       />
                       <text
                         x={featureX}
-                        y={featureY + 2}
+                        y={featureY + 3}
                         textAnchor="middle"
-                        className="fill-muted-foreground text-xs"
+                        className="fill-foreground text-xs font-medium"
                       >
                         {feature}
                       </text>
@@ -313,11 +311,9 @@ export const MindMap = ({ data }: MindMapProps) => {
                         y={nestedAppY - 25}
                         width="120"
                         height="50"
-                        rx="8"
-                        fill="hsl(var(--card))"
-                        stroke="hsl(var(--accent))"
-                        strokeWidth="2"
-                        className="cursor-pointer hover:opacity-80"
+                        rx="14"
+                        fill="hsl(var(--secondary))"
+                        className="cursor-pointer hover:opacity-90 drop-shadow-lg"
                         onClick={() => toggleNestedApp(appName, nestedAppName)}
                       />
 
@@ -347,9 +343,9 @@ export const MindMap = ({ data }: MindMapProps) => {
 
                       <text
                         x={nestedAppX}
-                        y={nestedAppY}
+                        y={nestedAppY + 2}
                         textAnchor="middle"
-                        className="fill-foreground font-medium text-xs cursor-pointer"
+                        className="fill-white font-bold text-xs cursor-pointer"
                         onClick={() => toggleNestedApp(appName, nestedAppName)}
                       >
                         {nestedAppName}
@@ -377,19 +373,20 @@ export const MindMap = ({ data }: MindMapProps) => {
                             {/* Feature Node */}
                             <rect
                               x={featureX - featureWidth / 2}
-                              y={featureY - 12}
+                              y={featureY - 14}
                               width={featureWidth}
-                              height="24"
-                              rx="6"
-                              fill="hsl(var(--muted))"
+                              height="28"
+                              rx="10"
+                              fill="white"
                               stroke="hsl(var(--border))"
-                              strokeWidth="1"
+                              strokeWidth="2"
+                              className="drop-shadow-md"
                             />
                             <text
                               x={featureX}
-                              y={featureY + 2}
+                              y={featureY + 3}
                               textAnchor="middle"
-                              className="fill-muted-foreground text-xs"
+                              className="fill-foreground text-xs font-medium"
                             >
                               {feature}
                             </text>

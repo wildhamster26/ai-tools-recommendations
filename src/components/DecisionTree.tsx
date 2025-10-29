@@ -22,11 +22,11 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
   const features = selectedNestedApp && selectedAppData ? (selectedAppData[selectedNestedApp] as string[]) : (hasDirectFeatures ? selectedAppData?.features : []);
 
   return (
-    <div className="bg-card rounded-lg border shadow-node p-6">
+    <div className="bg-white rounded-xl shadow-lg p-8">
       <div className="space-y-8">
         {/* Root Node */}
         <div className="flex justify-center">
-          <div className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold">
+          <div className="bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg shadow-md">
             WAB Apps
           </div>
         </div>
@@ -47,10 +47,10 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                     setSelectedApp(app);
                     setSelectedNestedApp("");
                   }}
-                  className={`px-4 py-3 rounded-lg border-2 font-medium transition-all flex items-center gap-2 ${
+                  className={`px-6 py-4 rounded-xl font-semibold transition-all flex items-center gap-2 shadow-md hover:shadow-lg ${
                     isSelected
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'bg-card hover:bg-muted border-border'
+                      ? 'bg-primary text-white border-0'
+                      : 'bg-white hover:bg-gray-50 border-2 border-gray-200'
                   }`}
                 >
                   {app}
@@ -80,10 +80,10 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                             <div key={nestedApp} className="flex flex-col items-center">
                               <button
                                 onClick={() => setSelectedNestedApp(nestedApp)}
-                                className={`px-3 py-2 rounded border font-medium text-sm transition-all ${
+                                className={`px-4 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm ${
                                   isNestedSelected
-                                    ? 'bg-accent text-accent-foreground border-accent'
-                                    : 'bg-card hover:bg-muted border-border'
+                                    ? 'bg-secondary text-white'
+                                    : 'bg-white hover:bg-gray-50 border-2 border-gray-200'
                                 }`}
                               >
                                 {nestedApp}
@@ -91,13 +91,13 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                               
                               {/* Features displayed directly below nested app */}
                               {isNestedSelected && (
-                                <div className="mt-2 p-3 bg-muted/30 rounded border max-w-64">
-                                  <div className="text-xs font-medium text-center mb-2">Features:</div>
-                                  <div className="grid gap-1">
+                                <div className="mt-3 p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
+                                  <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
+                                  <div className="grid gap-2">
                                     {nestedFeatures.map((feature, index) => (
                                       <div
                                         key={index}
-                                        className="text-xs text-center py-1 px-2 bg-card rounded border"
+                                        className="text-xs text-center py-2 px-3 bg-white rounded-lg border border-gray-200 shadow-sm"
                                       >
                                         {feature}
                                       </div>
@@ -110,13 +110,13 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                         })}
                       </div>
                     ) : hasDirectFeatures && (
-                      <div className="p-3 bg-muted/30 rounded border max-w-64">
-                        <div className="text-xs font-medium text-center mb-2">Features:</div>
-                        <div className="grid gap-1">
+                      <div className="p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
+                        <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
+                        <div className="grid gap-2">
                           {selectedAppData!.features!.map((feature, index) => (
                             <div
                               key={index}
-                              className="text-xs text-center py-1 px-2 bg-card rounded border"
+                              className="text-xs text-center py-2 px-3 bg-white rounded-lg border border-gray-200 shadow-sm"
                             >
                               {feature}
                             </div>

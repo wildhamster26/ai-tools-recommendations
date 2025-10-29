@@ -51,7 +51,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const appsForSelectedFeature = selectedFeature ? featureToApps[selectedFeature] || [] : [];
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-6 bg-white p-6 rounded-lg">
       <div className="text-center">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Search className="w-5 h-5 text-primary" />

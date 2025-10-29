@@ -98,15 +98,15 @@ const Index = () => {
           <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="finder" className="flex items-center gap-2">
               <Search className="w-4 h-4" />
-              Feature Finder
+              <span className="hidden md:inline">Feature Finder</span>
             </TabsTrigger>
             <TabsTrigger value="tree" className="flex items-center gap-2">
               <TreePine className="w-4 h-4" />
-              Decision Tree
+              <span className="hidden md:inline">Decision Tree</span>
             </TabsTrigger>
             <TabsTrigger value="mindmap" className="flex items-center gap-2">
               <Brain className="w-4 h-4" />
-              Mind Map
+              <span className="hidden md:inline">Mind Map</span>
             </TabsTrigger>
           </TabsList>
           

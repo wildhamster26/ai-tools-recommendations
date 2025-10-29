@@ -55,7 +55,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
       <div className="text-center">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Search className="w-5 h-5 text-primary" />
-          <h2 className="text-xl font-semibold text-foreground">Find Your App</h2>
+          <h2 className="text-xl font-semibold" style={{ color: '#2262D5' }}>Find Your App</h2>
         </div>
         <p className="text-muted-foreground text-sm">
           Select what you need to do, and we'll show you which app to use.
@@ -101,10 +101,13 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                     allFeatures = appData.features;
                   }
                   
+                  const colors = ['#7346C3', '#008995', '#2262D5'];
+                  const bgColor = colors[index % colors.length];
+                  
                   return (
-                    <div key={`${item.app}-${index}`} className="p-4 bg-secondary/10 rounded-xl border-2 border-secondary/30 shadow-sm">
+                    <div key={`${item.app}-${index}`} className="p-4 rounded-xl shadow-sm" style={{ backgroundColor: bgColor, color: 'white' }}>
                       <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-headline">
+                        <h3 className="font-bold">
                           {item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
                         </h3>
                         {item.link && (
@@ -112,13 +115,13 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                             href={item.link} 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="text-primary hover:text-primary/80"
+                            className="text-white hover:text-white/80"
                           >
                             <Search className="w-4 h-4" />
                           </a>
                         )}
                       </div>
-                      <p className="text-sm text-foreground mt-2">
+                      <p className="text-sm mt-2">
                         Available features: {allFeatures.join(", ")}
                       </p>
                     </div>

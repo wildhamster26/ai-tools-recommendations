@@ -94,32 +94,32 @@ const Index = () => {
         </div>
 
         {/* Main Content with Tabs */}
-        <Tabs defaultValue="mindmap" className="w-full">
+        <Tabs defaultValue="finder" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
-            <TabsTrigger value="mindmap" className="flex items-center gap-2">
-              <Brain className="w-4 h-4" />
-              Mind Map
+            <TabsTrigger value="finder" className="flex items-center gap-2">
+              <Search className="w-4 h-4" />
+              Feature Finder
             </TabsTrigger>
             <TabsTrigger value="tree" className="flex items-center gap-2">
               <TreePine className="w-4 h-4" />
               Decision Tree
             </TabsTrigger>
-            <TabsTrigger value="finder" className="flex items-center gap-2">
-              <Search className="w-4 h-4" />
-              Feature Finder
+            <TabsTrigger value="mindmap" className="flex items-center gap-2">
+              <Brain className="w-4 h-4" />
+              Mind Map
             </TabsTrigger>
           </TabsList>
           
-          <TabsContent value="mindmap" className="mt-0">
-            <MindMap data={dataStructure} />
+          <TabsContent value="finder" className="mt-0">
+            <FeatureFinder data={dataStructure} />
           </TabsContent>
           
           <TabsContent value="tree" className="mt-0">
             <DecisionTree data={dataStructure} />
           </TabsContent>
           
-          <TabsContent value="finder" className="mt-0">
-            <FeatureFinder data={dataStructure} />
+          <TabsContent value="mindmap" className="mt-0">
+            <MindMap data={dataStructure} />
           </TabsContent>
         </Tabs>
       </div>

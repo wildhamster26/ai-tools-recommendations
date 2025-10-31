@@ -1,7 +1,11 @@
 import { useState } from "react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search } from "lucide-react";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface AppData {
   link?: string;
@@ -15,6 +19,7 @@ interface FeatureFinderProps {
 
 export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [selectedFeature, setSelectedFeature] = useState<string>("");
+  const [open, setOpen] = useState(false);
 
   // Create a reverse mapping: feature -> app(s) and links
   const featureToApps: Record<string, Array<{app: string, nestedApp?: string, link?: string}>> = {};
@@ -67,18 +72,47 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
           <label className="block text-sm font-medium text-foreground mb-2">
             What do you need to do?
           </label>
-          <Select value={selectedFeature} onValueChange={setSelectedFeature}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select a feature or task..." />
-            </SelectTrigger>
-            <SelectContent>
-              {allFeatures.map((feature) => (
-                <SelectItem key={feature} value={feature}>
-                  {feature}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                role="combobox"
+                aria-expanded={open}
+                className="w-full justify-between"
+              >
+                {selectedFeature || "Select a feature or task..."}
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-full p-0" align="start">
+              <Command>
+                <CommandInput placeholder="Search features..." />
+                <CommandList>
+                  <CommandEmpty>No feature found.</CommandEmpty>
+                  <CommandGroup>
+                    {allFeatures.map((feature) => (
+                      <CommandItem
+                        key={feature}
+                        value={feature}
+                        onSelect={(currentValue) => {
+                          setSelectedFeature(currentValue === selectedFeature ? "" : currentValue);
+                          setOpen(false);
+                        }}
+                      >
+                        <Check
+                          className={cn(
+                            "mr-2 h-4 w-4",
+                            selectedFeature === feature ? "opacity-100" : "opacity-0"
+                          )}
+                        />
+                        {feature}
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
         </div>
 
         {selectedFeature && appsForSelectedFeature.length > 0 && (

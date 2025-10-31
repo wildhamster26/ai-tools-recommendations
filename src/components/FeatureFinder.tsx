@@ -85,7 +85,21 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-full p-0" align="start">
-              <Command>
+              <Command
+                filter={(value, search) => {
+                  if (!search) return 1;
+                  const searchLower = search.toLowerCase();
+                  const valueLower = value.toLowerCase();
+                  
+                  // Split the feature name into words
+                  const words = valueLower.split(/\s+/);
+                  
+                  // Check if any word starts with the search term
+                  const hasWordStartingWithSearch = words.some(word => word.startsWith(searchLower));
+                  
+                  return hasWordStartingWithSearch ? 1 : 0;
+                }}
+              >
                 <CommandInput placeholder="Search features..." />
                 <CommandList>
                   <CommandEmpty>No feature found.</CommandEmpty>

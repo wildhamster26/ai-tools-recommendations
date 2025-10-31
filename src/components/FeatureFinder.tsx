@@ -45,8 +45,8 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
     });
   });
 
-  // Get all unique features sorted alphabetically
-  const allFeatures = Object.keys(featureToApps).sort();
+  // Get all unique features sorted alphabetically (case-insensitive)
+  const allFeatures = Object.keys(featureToApps).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 
   const appsForSelectedFeature = selectedFeature ? featureToApps[selectedFeature] || [] : [];
 
@@ -101,8 +101,8 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                     allFeatures = appData.features;
                   }
                   
-                  // Sort features alphabetically
-                  allFeatures = allFeatures.sort();
+                  // Sort features alphabetically (case-insensitive)
+                  allFeatures = allFeatures.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
                   
                   const colors = ['#7346C3', '#008995', '#2262D5'];
                   const bgColor = colors[index % colors.length];

@@ -101,6 +101,9 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                     allFeatures = appData.features;
                   }
                   
+                  // Sort features alphabetically
+                  allFeatures = allFeatures.sort();
+                  
                   const colors = ['#7346C3', '#008995', '#2262D5'];
                   const bgColor = colors[index % colors.length];
                   

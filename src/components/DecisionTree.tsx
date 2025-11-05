@@ -29,7 +29,6 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
   ) : [];
   const hasDirectFeatures = selectedAppData?.features && selectedAppData.features.length > 0;
   const hasChildren = selectedAppData?.children && Array.isArray(selectedAppData.children) && selectedAppData.children.length > 0;
-  const features = selectedNestedApp && selectedAppData ? (selectedAppData[selectedNestedApp] as string[]) : (hasDirectFeatures ? selectedAppData?.features : []);
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-8">
@@ -123,12 +122,16 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                           const isNestedSelected = selectedNestedApp === nestedApp;
                           const nestedData = selectedAppData![nestedApp];
                           let nestedFeatures: string[] = [];
+                          let nestedChildren: any[] = [];
                           
                           // Handle both string arrays and object arrays
                           if (Array.isArray(nestedData)) {
                             nestedFeatures = nestedData
                               .filter(item => typeof item === 'string')
                               .concat(nestedData.filter(item => typeof item === 'object' && item.name).map(item => item.name));
+                          } else if (typeof nestedData === 'object' && nestedData.children && Array.isArray(nestedData.children)) {
+                            // Handle nested objects with children (like "WAB Learns" or "Parent Portal")
+                            nestedChildren = nestedData.children;
                           }
                           
                           return (
@@ -144,21 +147,68 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                                 {nestedApp}
                               </button>
                               
-                              {/* Features displayed directly below nested app */}
-                              {isNestedSelected && nestedFeatures.length > 0 && (
-                                <div className="mt-3 p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
-                                  <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
-                                  <div className="grid gap-2">
-                                    {nestedFeatures.map((feature, index) => (
-                                      <div
-                                        key={index}
-                                        className="text-xs text-center py-2 px-3 bg-white rounded-lg border border-gray-200 shadow-sm"
-                                      >
-                                        {feature}
+                              {isNestedSelected && (
+                                <>
+                                  {/* Features displayed directly below nested app */}
+                                  {nestedFeatures.length > 0 && (
+                                    <div className="mt-3 p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
+                                      <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
+                                      <div className="grid gap-2">
+                                        {nestedFeatures.map((feature, index) => (
+                                          <div
+                                            key={index}
+                                            className="text-xs text-center py-2 px-3 bg-white rounded-lg border border-gray-200 shadow-sm"
+                                          >
+                                            {feature}
+                                          </div>
+                                        ))}
                                       </div>
-                                    ))}
-                                  </div>
-                                </div>
+                                    </div>
+                                  )}
+                                  
+                                  {/* Children displayed as features */}
+                                  {nestedChildren.length > 0 && (
+                                    <div className="mt-3 p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
+                                      <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
+                                      <div className="grid gap-2">
+                                        {nestedChildren.map((child, index) => (
+                                          <div key={index} className="flex flex-col items-center">
+                                            <div className="text-xs text-center py-2 px-3 bg-white rounded-lg border border-gray-200 shadow-sm w-full">
+                                              {child.name}
+                                            </div>
+                                            {(child.directLink || child.directLinks) && (
+                                              <div className="flex flex-col gap-1 text-xs mt-2">
+                                                {child.directLink && (
+                                                  <a 
+                                                    href={child.directLink} 
+                                                    target="_blank" 
+                                                    rel="noopener noreferrer"
+                                                    className="text-primary hover:text-primary/80 underline flex items-center gap-1"
+                                                  >
+                                                    Go to app
+                                                    <ExternalLink className="w-3 h-3" />
+                                                  </a>
+                                                )}
+                                                {child.directLinks && Object.entries(child.directLinks).map(([label, url]) => (
+                                                  <a 
+                                                    key={label}
+                                                    href={url as string} 
+                                                    target="_blank" 
+                                                    rel="noopener noreferrer"
+                                                    className="text-primary hover:text-primary/80 underline flex items-center gap-1"
+                                                  >
+                                                    Go to app ({label})
+                                                    <ExternalLink className="w-3 h-3" />
+                                                  </a>
+                                                ))}
+                                              </div>
+                                            )}
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  )}
+                                </>
                               )}
                             </div>
                           );

@@ -68,6 +68,23 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
               });
             }
           });
+        } else if (typeof value === 'object' && value.children && Array.isArray(value.children)) {
+          // Handle nested objects with children (like "WAB Learns" or "Parent Portal")
+          value.children.forEach((child: any) => {
+            if (child.name) {
+              if (!featureToApps[child.name]) {
+                featureToApps[child.name] = [];
+              }
+              featureToApps[child.name].push({ 
+                app, 
+                nestedApp: key,
+                childName: child.name, 
+                directLink: child.directLink || value.directLink || directLink, 
+                directLinks: child.directLinks || value.directLinks || directLinks, 
+                logInTutorialLink 
+              });
+            }
+          });
         }
       }
     });

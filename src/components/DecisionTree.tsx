@@ -61,7 +61,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                   
                   {/* Links for the app */}
                   {(appData.logInTutorialLink || appData.directLink || appData.directLinks) && (
-                    <div className="flex flex-wrap gap-2 text-xs">
+                    <div className="flex flex-col gap-2 text-xs">
                       {appData.logInTutorialLink && (
                         <a 
                           href={appData.logInTutorialLink} 
@@ -82,7 +82,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                           className="text-primary hover:text-primary/80 underline flex items-center gap-1"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          Link
+                          Go to app
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
@@ -95,7 +95,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                           className="text-primary hover:text-primary/80 underline flex items-center gap-1"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          Link ({label})
+                          Go to app ({label})
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       ))}

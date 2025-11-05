@@ -181,7 +181,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                       
                       {/* Links at bottom */}
                       {(item.logInTutorialLink || item.directLink || item.directLinks) && (
-                        <div className="mt-3 pt-3 border-t border-white/20 flex flex-wrap gap-2 text-sm">
+                        <div className="mt-3 pt-3 border-t border-white/20 flex flex-col gap-2 text-sm">
                           {item.logInTutorialLink && (
                             <a 
                               href={item.logInTutorialLink} 
@@ -199,7 +199,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                               rel="noopener noreferrer"
                               className="text-white hover:text-white/80 underline"
                             >
-                              Link
+                              Go to app
                             </a>
                           )}
                           {item.directLinks && Object.entries(item.directLinks).map(([label, url]) => (
@@ -210,7 +210,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                               rel="noopener noreferrer"
                               className="text-white hover:text-white/80 underline"
                             >
-                              Link ({label})
+                              Go to app ({label})
                             </a>
                           ))}
                         </div>

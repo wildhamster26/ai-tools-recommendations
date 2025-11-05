@@ -19,8 +19,16 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
 
   const apps = Object.keys(data);
   const selectedAppData = selectedApp ? data[selectedApp] : null;
-  const nestedApps = selectedAppData ? Object.keys(selectedAppData).filter(k => k !== 'directLink' && k !== 'directLinks' && k !== 'logInTutorialLink' && k !== 'features') : [];
+  const nestedApps = selectedAppData ? Object.keys(selectedAppData).filter(k => 
+    k !== 'directLink' && 
+    k !== 'directLinks' && 
+    k !== 'logInTutorialLink' && 
+    k !== 'features' && 
+    k !== 'children' &&
+    typeof selectedAppData[k] !== 'string'
+  ) : [];
   const hasDirectFeatures = selectedAppData?.features && selectedAppData.features.length > 0;
+  const hasChildren = selectedAppData?.children && Array.isArray(selectedAppData.children) && selectedAppData.children.length > 0;
   const features = selectedNestedApp && selectedAppData ? (selectedAppData[selectedNestedApp] as string[]) : (hasDirectFeatures ? selectedAppData?.features : []);
 
   return (
@@ -103,16 +111,25 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                   )}
                 </div>
 
-                {/* Nested Apps or Direct Features */}
+                {/* Nested Apps, Children, or Direct Features */}
                 {isSelected && (
                   <div className="flex flex-col items-center space-y-2">
                     <div className="w-px h-6 bg-connection"></div>
                     
-                    {nestedApps.length > 0 ? (
+                    {/* Show nested apps if they exist */}
+                    {nestedApps.length > 0 && (
                       <div className="grid gap-2 max-w-xs">
                         {nestedApps.map((nestedApp) => {
                           const isNestedSelected = selectedNestedApp === nestedApp;
-                          const nestedFeatures = selectedAppData![nestedApp] as string[];
+                          const nestedData = selectedAppData![nestedApp];
+                          let nestedFeatures: string[] = [];
+                          
+                          // Handle both string arrays and object arrays
+                          if (Array.isArray(nestedData)) {
+                            nestedFeatures = nestedData
+                              .filter(item => typeof item === 'string')
+                              .concat(nestedData.filter(item => typeof item === 'object' && item.name).map(item => item.name));
+                          }
                           
                           return (
                             <div key={nestedApp} className="flex flex-col items-center">
@@ -128,7 +145,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                               </button>
                               
                               {/* Features displayed directly below nested app */}
-                              {isNestedSelected && (
+                              {isNestedSelected && nestedFeatures.length > 0 && (
                                 <div className="mt-3 p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
                                   <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
                                   <div className="grid gap-2">
@@ -147,7 +164,34 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                           );
                         })}
                       </div>
-                    ) : hasDirectFeatures && (
+                    )}
+                    
+                    {/* Show children if they exist and no nested apps */}
+                    {nestedApps.length === 0 && hasChildren && (
+                      <div className="grid gap-2 max-w-xs">
+                        {selectedAppData!.children.map((child: any, index: number) => (
+                          <div key={index} className="flex flex-col items-center">
+                            <div className="px-4 py-3 rounded-xl font-semibold text-sm bg-white border-2 border-gray-200 shadow-sm">
+                              {child.name}
+                            </div>
+                            {child.directLink && (
+                              <a 
+                                href={child.directLink} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="text-xs text-primary hover:text-primary/80 underline flex items-center gap-1 mt-2"
+                              >
+                                Go to app
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    
+                    {/* Show direct features if no nested apps and no children */}
+                    {nestedApps.length === 0 && !hasChildren && hasDirectFeatures && (
                       <div className="p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
                         <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
                         <div className="grid gap-2">

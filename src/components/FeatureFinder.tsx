@@ -23,7 +23,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [open, setOpen] = useState(false);
 
   // Create a reverse mapping: feature -> app(s) and links
-  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, directLink?: string, directLinks?: Record<string, string>, logInTutorialLink?: string}>> = {};
+  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, childName?: string, directLink?: string, directLinks?: Record<string, string>, logInTutorialLink?: string}>> = {};
   
   Object.entries(data).forEach(([app, appData]) => {
     const logInTutorialLink = appData.logInTutorialLink;
@@ -40,17 +40,55 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
       });
     }
     
-    // Check for nested apps
+    // Check for nested apps and children
     Object.keys(appData).forEach(key => {
-      if (key !== 'directLink' && key !== 'directLinks' && key !== 'logInTutorialLink' && key !== 'features' && Array.isArray(appData[key])) {
-        (appData[key] as string[]).forEach(feature => {
-          if (!featureToApps[feature]) {
-            featureToApps[feature] = [];
-          }
-          featureToApps[feature].push({ app, nestedApp: key, directLink, directLinks, logInTutorialLink });
-        });
+      if (key !== 'directLink' && key !== 'directLinks' && key !== 'logInTutorialLink' && key !== 'features' && key !== 'children') {
+        const value = appData[key];
+        
+        // Handle arrays that contain strings (features)
+        if (Array.isArray(value)) {
+          value.forEach(item => {
+            // Only process if it's a string (feature), skip objects
+            if (typeof item === 'string') {
+              if (!featureToApps[item]) {
+                featureToApps[item] = [];
+              }
+              featureToApps[item].push({ app, nestedApp: key, directLink, directLinks, logInTutorialLink });
+            } else if (typeof item === 'object' && item.name) {
+              // Handle objects with name property (like in Vidigami)
+              if (!featureToApps[item.name]) {
+                featureToApps[item.name] = [];
+              }
+              featureToApps[item.name].push({ 
+                app, 
+                nestedApp: key, 
+                directLink: item.directLink || directLink, 
+                directLinks: item.directLinks || directLinks, 
+                logInTutorialLink 
+              });
+            }
+          });
+        }
       }
     });
+    
+    // Handle children separately
+    if (appData.children && Array.isArray(appData.children)) {
+      appData.children.forEach((child: any) => {
+        if (child.name) {
+          if (!featureToApps[child.name]) {
+            featureToApps[child.name] = [];
+          }
+          featureToApps[child.name].push({ 
+            app, 
+            childName: child.name, 
+            directLink: child.directLink || directLink, 
+            directLinks: child.directLinks || directLinks, 
+            logInTutorialLink 
+          });
+        }
+      });
+    }
   });
 
   // Get all unique features sorted alphabetically (case-insensitive)
@@ -156,8 +194,16 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   const appData = data[item.app];
                   let allFeatures: string[] = [];
                   
-                  if (item.nestedApp) {
-                    allFeatures = appData[item.nestedApp] as string[];
+                  if (item.childName) {
+                    // For children, just show the child name as the feature
+                    allFeatures = [item.childName];
+                  } else if (item.nestedApp) {
+                    const nestedData = appData[item.nestedApp];
+                    if (Array.isArray(nestedData)) {
+                      allFeatures = nestedData
+                        .filter(f => typeof f === 'string')
+                        .concat(nestedData.filter(f => typeof f === 'object' && f.name).map(f => f.name));
+                    }
                   } else if (appData.features) {
                     allFeatures = appData.features;
                   }
@@ -172,10 +218,10 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                     <div key={`${item.app}-${index}`} className="p-4 rounded-xl shadow-sm flex flex-col" style={{ backgroundColor: bgColor, color: 'white' }}>
                       <div>
                         <h3 className="font-bold">
-                          {item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
+                          {item.childName ? `${item.app} > ${item.childName}` : item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
                         </h3>
                         <p className="text-sm mt-2">
-                          Available features: {allFeatures.join(", ")}
+                          {item.childName ? 'Feature' : 'Available features'}: {allFeatures.join(", ")}
                         </p>
                       </div>
                       

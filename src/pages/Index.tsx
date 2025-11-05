@@ -1,73 +1,11 @@
-import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MindMap } from "@/components/MindMap";
 import { DecisionTree } from "@/components/DecisionTree";
 import { FeatureFinder } from "@/components/FeatureFinder";
 import { Brain, TreePine, Search } from "lucide-react";
+import { dataStructure } from "@/data/wabDataStructure";
 
 const Index = () => {
-
-  const dataStructure = {
-    "Single Sign On": {
-      "link": "https://resources.finalsite.net/images/v1633930084/wabedu/qhzna2q85quvtmkbhnpx/ParentSSOProcessFlow.pdf",
-      "Parent Portal": [
-        "calendars",
-        "policies",
-        "staff directory",
-        "health info",
-        "WAB Weekly",
-        "special email archive"
-      ],
-      "MyTime (HS)": [
-        "class feedback",
-        "assignments",
-        "reports",
-        "timetables"
-      ],
-      "Vidigami": [
-        "photos sharing platform",
-        "albums"
-      ],
-      "PickATime": [
-        "parent, student, teacher conferences booking system"
-      ],
-      "SchoolsBuddy": [
-        "WABX sports and activity sign-up"
-      ]
-    },
-    "WAB Mobile Connect": {
-      "link": "https://www.wab-edu.cn/wab-mobile-connect",
-      "features": [
-        "events",
-        "student absences",
-        "bus changes",
-        "report cards",
-        "trip permissions",
-        "health info",
-        "parent ID cards",
-        "staff directory",
-        "WAB Weekly",
-        "special email archive",
-        "MAP results"
-      ]
-    },
-    "Toddle (ES + MS)": {
-      "link": "https://learn.wab.edu/EdTech/Parents/Toddle",
-      "features": [
-        "classroom learning",
-        "activities",
-        "assignments"
-      ]
-    },
-    "Sodexo": {
-      "link": "https://parents.wab-edu.cn/daily-life/food-service",
-      "features": [
-        "top up",
-        "menu",
-        "nutrition"
-      ]
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gradient-bg">

@@ -6,6 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Button } from "@/components/ui/button";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface AppData {
   link?: string;
@@ -68,6 +69,16 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
       </div>
 
       <div className="space-y-4">
+        <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950 dark:border-blue-800">
+          <AlertDescription className="text-sm text-foreground">
+            <strong>Can't find what you're looking for?</strong>
+            <ol className="mt-2 ml-4 list-decimal space-y-1">
+              <li>Go over the list and look for similar names. E.G. Teacher's emails are listed as "Staff directory".</li>
+              <li>Request missing information via the feedback form linked at the top.</li>
+            </ol>
+          </AlertDescription>
+        </Alert>
+
         <div>
           <label className="block text-sm font-medium text-foreground mb-2">
             What do you need to do?

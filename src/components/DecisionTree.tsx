@@ -2,7 +2,9 @@ import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 
 interface AppData {
-  link?: string;
+  directLink?: string;
+  directLinks?: Record<string, string>;
+  logInTutorialLink?: string;
   features?: string[];
   [key: string]: any;
 }
@@ -17,7 +19,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
 
   const apps = Object.keys(data);
   const selectedAppData = selectedApp ? data[selectedApp] : null;
-  const nestedApps = selectedAppData ? Object.keys(selectedAppData).filter(k => k !== 'link' && k !== 'features') : [];
+  const nestedApps = selectedAppData ? Object.keys(selectedAppData).filter(k => k !== 'directLink' && k !== 'directLinks' && k !== 'logInTutorialLink' && k !== 'features') : [];
   const hasDirectFeatures = selectedAppData?.features && selectedAppData.features.length > 0;
   const features = selectedNestedApp && selectedAppData ? (selectedAppData[selectedNestedApp] as string[]) : (hasDirectFeatures ? selectedAppData?.features : []);
 
@@ -42,28 +44,64 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                 {/* Connection line */}
                 <div className="w-px h-8 bg-connection"></div>
                 
-                <button
-                  onClick={() => {
-                    setSelectedApp(app);
-                    setSelectedNestedApp("");
-                  }}
-                  className={`px-6 py-4 rounded-xl font-semibold transition-all flex items-center gap-2 shadow-md hover:shadow-lg ${
-                    isSelected
-                      ? 'bg-primary text-white border-0'
-                      : 'bg-white hover:bg-gray-50 border-2 border-gray-200'
-                  }`}
-                >
-                  {app}
-                  {appData.link && (
-                    <ExternalLink 
-                      className="w-4 h-4 cursor-pointer" 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        window.open(appData.link, '_blank');
-                      }}
-                    />
+                <div className="flex flex-col items-center gap-2">
+                  <button
+                    onClick={() => {
+                      setSelectedApp(app);
+                      setSelectedNestedApp("");
+                    }}
+                    className={`px-6 py-4 rounded-xl font-semibold transition-all shadow-md hover:shadow-lg ${
+                      isSelected
+                        ? 'bg-primary text-white border-0'
+                        : 'bg-white hover:bg-gray-50 border-2 border-gray-200'
+                    }`}
+                  >
+                    {app}
+                  </button>
+                  
+                  {/* Links for the app */}
+                  {(appData.logInTutorialLink || appData.directLink || appData.directLinks) && (
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      {appData.logInTutorialLink && (
+                        <a 
+                          href={appData.logInTutorialLink} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-primary hover:text-primary/80 underline flex items-center gap-1"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          How to access this app
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      {appData.directLink && (
+                        <a 
+                          href={appData.directLink} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-primary hover:text-primary/80 underline flex items-center gap-1"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          Link
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      {appData.directLinks && Object.entries(appData.directLinks).map(([label, url]) => (
+                        <a 
+                          key={label}
+                          href={url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-primary hover:text-primary/80 underline flex items-center gap-1"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          Link ({label})
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ))}
+                    </div>
                   )}
-                </button>
+                </div>
 
                 {/* Nested Apps or Direct Features */}
                 {isSelected && (

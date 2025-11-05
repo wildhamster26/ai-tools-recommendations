@@ -23,10 +23,12 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [open, setOpen] = useState(false);
 
   // Create a reverse mapping: feature -> app(s) and links
-  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, link?: string}>> = {};
+  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, directLink?: string, directLinks?: Record<string, string>, logInTutorialLink?: string}>> = {};
   
   Object.entries(data).forEach(([app, appData]) => {
-    const link = appData.link;
+    const logInTutorialLink = appData.logInTutorialLink;
+    const directLink = appData.directLink;
+    const directLinks = appData.directLinks;
     
     // Check for direct features
     if (appData.features && appData.features.length > 0) {
@@ -34,18 +36,18 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
         if (!featureToApps[feature]) {
           featureToApps[feature] = [];
         }
-        featureToApps[feature].push({ app, link });
+        featureToApps[feature].push({ app, directLink, directLinks, logInTutorialLink });
       });
     }
     
     // Check for nested apps
     Object.keys(appData).forEach(key => {
-      if (key !== 'link' && key !== 'features' && Array.isArray(appData[key])) {
+      if (key !== 'directLink' && key !== 'directLinks' && key !== 'logInTutorialLink' && key !== 'features' && Array.isArray(appData[key])) {
         (appData[key] as string[]).forEach(feature => {
           if (!featureToApps[feature]) {
             featureToApps[feature] = [];
           }
-          featureToApps[feature].push({ app, nestedApp: key, link });
+          featureToApps[feature].push({ app, nestedApp: key, directLink, directLinks, logInTutorialLink });
         });
       }
     });
@@ -167,25 +169,52 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   const bgColor = colors[index % colors.length];
                   
                   return (
-                    <div key={`${item.app}-${index}`} className="p-4 rounded-xl shadow-sm" style={{ backgroundColor: bgColor, color: 'white' }}>
-                      <div className="flex items-center gap-2">
+                    <div key={`${item.app}-${index}`} className="p-4 rounded-xl shadow-sm flex flex-col" style={{ backgroundColor: bgColor, color: 'white' }}>
+                      <div>
                         <h3 className="font-bold">
                           {item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
                         </h3>
-                        {item.link && (
-                          <a 
-                            href={item.link} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="text-white hover:text-white/80"
-                          >
-                            <Search className="w-4 h-4" />
-                          </a>
-                        )}
+                        <p className="text-sm mt-2">
+                          Available features: {allFeatures.join(", ")}
+                        </p>
                       </div>
-                      <p className="text-sm mt-2">
-                        Available features: {allFeatures.join(", ")}
-                      </p>
+                      
+                      {/* Links at bottom */}
+                      {(item.logInTutorialLink || item.directLink || item.directLinks) && (
+                        <div className="mt-3 pt-3 border-t border-white/20 flex flex-wrap gap-2 text-sm">
+                          {item.logInTutorialLink && (
+                            <a 
+                              href={item.logInTutorialLink} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-white hover:text-white/80 underline"
+                            >
+                              How to access this app
+                            </a>
+                          )}
+                          {item.directLink && (
+                            <a 
+                              href={item.directLink} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-white hover:text-white/80 underline"
+                            >
+                              Link
+                            </a>
+                          )}
+                          {item.directLinks && Object.entries(item.directLinks).map(([label, url]) => (
+                            <a 
+                              key={label}
+                              href={url} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-white hover:text-white/80 underline"
+                            >
+                              Link ({label})
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   );
                 })}

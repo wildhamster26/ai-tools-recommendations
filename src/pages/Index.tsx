@@ -1,8 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MindMap } from "@/components/MindMap";
 import { DecisionTree } from "@/components/DecisionTree";
 import { FeatureFinder } from "@/components/FeatureFinder";
-import { Brain, TreePine, Search } from "lucide-react";
+import { TreePine, Search } from "lucide-react";
 import { appsData } from "@/data/appsData";
 
 const Index = () => {
@@ -33,7 +32,7 @@ const Index = () => {
 
         {/* Main Content with Tabs */}
         <Tabs defaultValue="finder" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-8">
+          <TabsList className="grid w-full grid-cols-2 mb-8">
             <TabsTrigger value="finder" className="flex items-center gap-2">
               <Search className="w-4 h-4" />
               <span className="hidden md:inline">Feature Finder</span>
@@ -41,10 +40,6 @@ const Index = () => {
             <TabsTrigger value="tree" className="flex items-center gap-2">
               <TreePine className="w-4 h-4" />
               <span className="hidden md:inline">Decision Tree</span>
-            </TabsTrigger>
-            <TabsTrigger value="mindmap" className="flex items-center gap-2">
-              <Brain className="w-4 h-4" />
-              <span className="hidden md:inline">Mind Map</span>
             </TabsTrigger>
           </TabsList>
           
@@ -54,10 +49,6 @@ const Index = () => {
           
           <TabsContent value="tree" className="mt-0">
             <DecisionTree data={appsData} />
-          </TabsContent>
-          
-          <TabsContent value="mindmap" className="mt-0">
-            <MindMap data={appsData} />
           </TabsContent>
         </Tabs>
       </div>

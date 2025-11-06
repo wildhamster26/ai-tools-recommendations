@@ -99,9 +99,12 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                 {selectedPath.map((itemIndex, level) => {
                   let items = data;
                   for (let i = 0; i < level; i++) {
-                    items = items[selectedPath[i]].children!;
+                    const currentItem = items[selectedPath[i]];
+                    if (!currentItem?.children) return null;
+                    items = currentItem.children;
                   }
                   const item = items[itemIndex];
+                  if (!item) return null;
                   
                   return (
                     <div key={level} className="flex items-center gap-2">

@@ -7,15 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-
-interface AppData {
-  link?: string;
-  features?: string[];
-  [key: string]: any;
-}
+import { AppItem } from "@/data/appsData";
 
 interface FeatureFinderProps {
-  data: Record<string, AppData>;
+  data: AppItem[];
+}
+
+interface FeatureMapping {
+  featureName: string;
+  appPath: string[];
+  link?: string;
 }
 
 export const FeatureFinder = ({ data }: FeatureFinderProps) => {
@@ -23,39 +24,49 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [open, setOpen] = useState(false);
   const [hasClosedDropdown, setHasClosedDropdown] = useState(false);
 
-  // Create a reverse mapping: feature -> app(s) and links
-  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, link?: string}>> = {};
-  
-  Object.entries(data).forEach(([app, appData]) => {
-    const link = appData.link;
+  // Build a flat list of all features with their app paths
+  const buildFeatureMapping = (items: AppItem[], path: string[] = []): FeatureMapping[] => {
+    const features: FeatureMapping[] = [];
     
-    // Check for direct features
-    if (appData.features && appData.features.length > 0) {
-      appData.features.forEach(feature => {
-        if (!featureToApps[feature]) {
-          featureToApps[feature] = [];
-        }
-        featureToApps[feature].push({ app, link });
+    items.forEach(item => {
+      const currentPath = [...path, item.name];
+      
+      // Add this item as a feature
+      features.push({
+        featureName: item.name,
+        appPath: currentPath,
+        link: item.links?.primary || Object.values(item.links || {})[0]
       });
-    }
-    
-    // Check for nested apps
-    Object.keys(appData).forEach(key => {
-      if (key !== 'link' && key !== 'features' && Array.isArray(appData[key])) {
-        (appData[key] as string[]).forEach(feature => {
-          if (!featureToApps[feature]) {
-            featureToApps[feature] = [];
-          }
-          featureToApps[feature].push({ app, nestedApp: key, link });
-        });
+      
+      // Recursively add children
+      if (item.children && item.children.length > 0) {
+        features.push(...buildFeatureMapping(item.children, currentPath));
       }
     });
+    
+    return features;
+  };
+
+  const allFeatures = buildFeatureMapping(data);
+  
+  // Group features by name (case-insensitive)
+  const featureGroups: Record<string, FeatureMapping[]> = {};
+  allFeatures.forEach(feature => {
+    const key = feature.featureName.toLowerCase();
+    if (!featureGroups[key]) {
+      featureGroups[key] = [];
+    }
+    featureGroups[key].push(feature);
   });
 
-  // Get all unique features sorted alphabetically (case-insensitive)
-  const allFeatures = Object.keys(featureToApps).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  // Get unique feature names sorted alphabetically (case-insensitive)
+  const uniqueFeatureNames = Object.keys(featureGroups)
+    .map(key => featureGroups[key][0].featureName)
+    .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 
-  const appsForSelectedFeature = selectedFeature ? featureToApps[selectedFeature] || [] : [];
+  const selectedFeatureMappings = selectedFeature 
+    ? featureGroups[selectedFeature.toLowerCase()] || []
+    : [];
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 bg-white p-6 rounded-lg">
@@ -109,7 +120,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                 <CommandList>
                   <CommandEmpty>No feature found.</CommandEmpty>
                   <CommandGroup>
-                    {allFeatures.map((feature) => (
+                    {uniqueFeatureNames.map((feature) => (
                       <CommandItem
                         key={feature}
                         value={feature}
@@ -146,41 +157,29 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
           </Alert>
         )}
 
-        {selectedFeature && appsForSelectedFeature.length > 0 && (
+        {selectedFeature && selectedFeatureMappings.length > 0 && (
           <Card variant="default" className="border-2 border-primary/20">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2 text-headline">
                 <span className="text-primary">→</span>
-                Use {appsForSelectedFeature.length === 1 ? 'this app' : 'these apps'}:
+                Use {selectedFeatureMappings.length === 1 ? 'this app' : 'these apps'}:
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {appsForSelectedFeature.map((item, index) => {
-                  const appData = data[item.app];
-                  let allFeatures: string[] = [];
-                  
-                  if (item.nestedApp) {
-                    allFeatures = appData[item.nestedApp] as string[];
-                  } else if (appData.features) {
-                    allFeatures = appData.features;
-                  }
-                  
-                  // Sort features alphabetically (case-insensitive)
-                  allFeatures = allFeatures.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-                  
+                {selectedFeatureMappings.map((mapping, index) => {
                   const colors = ['#7346C3', '#008995', '#2262D5'];
                   const bgColor = colors[index % colors.length];
                   
                   return (
-                    <div key={`${item.app}-${index}`} className="p-4 rounded-xl shadow-sm" style={{ backgroundColor: bgColor, color: 'white' }}>
+                    <div key={`${mapping.appPath.join('-')}-${index}`} className="p-4 rounded-xl shadow-sm" style={{ backgroundColor: bgColor, color: 'white' }}>
                       <div className="flex items-center gap-2">
                         <h3 className="font-bold">
-                          {item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
+                          {mapping.appPath.join(' > ')}
                         </h3>
-                        {item.link && (
+                        {mapping.link && (
                           <a 
-                            href={item.link} 
+                            href={mapping.link} 
                             target="_blank" 
                             rel="noopener noreferrer"
                             className="text-white hover:text-white/80"
@@ -189,9 +188,6 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                           </a>
                         )}
                       </div>
-                      <p className="text-sm mt-2">
-                        Available features: {allFeatures.join(", ")}
-                      </p>
                     </div>
                   );
                 })}

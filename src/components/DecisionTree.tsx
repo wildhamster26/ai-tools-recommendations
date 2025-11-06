@@ -1,136 +1,182 @@
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
-
-interface AppData {
-  link?: string;
-  features?: string[];
-  [key: string]: any;
-}
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChevronRight, ExternalLink } from "lucide-react";
+import { AppItem } from "@/data/appsData";
 
 interface DecisionTreeProps {
-  data: Record<string, AppData>;
+  data: AppItem[];
 }
 
 export const DecisionTree = ({ data }: DecisionTreeProps) => {
-  const [selectedApp, setSelectedApp] = useState<string>("");
-  const [selectedNestedApp, setSelectedNestedApp] = useState<string>("");
+  const [selectedPath, setSelectedPath] = useState<number[]>([]);
 
-  const apps = Object.keys(data);
-  const selectedAppData = selectedApp ? data[selectedApp] : null;
-  const nestedApps = selectedAppData ? Object.keys(selectedAppData).filter(k => k !== 'link' && k !== 'features') : [];
-  const hasDirectFeatures = selectedAppData?.features && selectedAppData.features.length > 0;
-  const features = selectedNestedApp && selectedAppData ? (selectedAppData[selectedNestedApp] as string[]) : (hasDirectFeatures ? selectedAppData?.features : []);
+  const handleSelect = (level: number, index: number) => {
+    const newPath = selectedPath.slice(0, level);
+    newPath[level] = index;
+    setSelectedPath(newPath);
+  };
+
+  const getCurrentLevel = (): AppItem[] => {
+    let current = data;
+    for (const index of selectedPath) {
+      if (current[index]?.children) {
+        current = current[index].children!;
+      } else {
+        break;
+      }
+    }
+    return current;
+  };
+
+  const getSelectedItem = (): AppItem | null => {
+    if (selectedPath.length === 0) return null;
+    
+    let current: AppItem | null = null;
+    let items = data;
+    
+    for (const index of selectedPath) {
+      current = items[index];
+      if (current?.children) {
+        items = current.children;
+      }
+    }
+    
+    return current;
+  };
+
+  const currentLevel = getCurrentLevel();
+  const selectedItem = getSelectedItem();
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8">
-      <div className="space-y-8">
-        {/* Root Node */}
-        <div className="flex justify-center">
-          <div className="bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg shadow-md">
-            WAB Apps
-          </div>
-        </div>
-
-        {/* App Level */}
-        <div className="flex justify-center gap-4 flex-wrap">
-          {apps.map((app) => {
-            const isSelected = selectedApp === app;
-            const appData = data[app];
-            
-            return (
-              <div key={app} className="flex flex-col items-center space-y-4">
-                {/* Connection line */}
-                <div className="w-px h-8 bg-connection"></div>
+    <div className="max-w-4xl mx-auto space-y-6">
+      <Card className="bg-white shadow-lg">
+        <CardHeader className="text-center bg-primary text-white rounded-t-lg">
+          <CardTitle className="text-2xl">WAB Apps</CardTitle>
+        </CardHeader>
+        <CardContent className="p-6 space-y-6">
+          {/* Current Level Selection */}
+          <div>
+            <h3 className="text-lg font-semibold mb-3 text-foreground">
+              {selectedPath.length === 0 ? 'Select a category or app:' : 'Select an option:'}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {currentLevel.map((item, index) => {
+                const isSelected = selectedPath[selectedPath.length - 1] === index;
+                const hasChildren = item.children && item.children.length > 0;
                 
-                <button
-                  onClick={() => {
-                    setSelectedApp(app);
-                    setSelectedNestedApp("");
-                  }}
-                  className={`px-6 py-4 rounded-xl font-semibold transition-all flex items-center gap-2 shadow-md hover:shadow-lg ${
-                    isSelected
-                      ? 'bg-primary text-white border-0'
-                      : 'bg-white hover:bg-gray-50 border-2 border-gray-200'
-                  }`}
-                >
-                  {app}
-                  {appData.link && (
-                    <ExternalLink 
-                      className="w-4 h-4 cursor-pointer" 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        window.open(appData.link, '_blank');
-                      }}
-                    />
-                  )}
-                </button>
+                return (
+                  <Button
+                    key={item.name}
+                    variant={isSelected ? "default" : "outline"}
+                    className="justify-between h-auto py-3 px-4"
+                    onClick={() => handleSelect(selectedPath.length, index)}
+                  >
+                    <span className="text-left flex-1">{item.name}</span>
+                    <div className="flex items-center gap-2">
+                      {item.links?.primary && (
+                        <ExternalLink 
+                          className="w-4 h-4" 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            window.open(item.links!.primary, '_blank');
+                          }}
+                        />
+                      )}
+                      {hasChildren && <ChevronRight className="w-4 h-4" />}
+                    </div>
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
 
-                {/* Nested Apps or Direct Features */}
-                {isSelected && (
-                  <div className="flex flex-col items-center space-y-2">
-                    <div className="w-px h-6 bg-connection"></div>
-                    
-                    {nestedApps.length > 0 ? (
-                      <div className="grid gap-2 max-w-xs">
-                        {nestedApps.map((nestedApp) => {
-                          const isNestedSelected = selectedNestedApp === nestedApp;
-                          const nestedFeatures = selectedAppData![nestedApp] as string[];
-                          
-                          return (
-                            <div key={nestedApp} className="flex flex-col items-center">
-                              <button
-                                onClick={() => setSelectedNestedApp(nestedApp)}
-                                className={`px-4 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm ${
-                                  isNestedSelected
-                                    ? 'bg-secondary text-white'
-                                    : 'bg-white hover:bg-gray-50 border-2 border-gray-200'
-                                }`}
-                              >
-                                {nestedApp}
-                              </button>
-                              
-                              {/* Features displayed directly below nested app */}
-                              {isNestedSelected && (
-                                <div className="mt-3 p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
-                                  <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
-                                  <div className="grid gap-2">
-                                    {nestedFeatures.map((feature, index) => (
-                                      <div
-                                        key={index}
-                                        className="text-xs text-center py-2 px-3 bg-white rounded-lg border border-gray-200 shadow-sm"
-                                      >
-                                        {feature}
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : hasDirectFeatures && (
-                      <div className="p-4 bg-gray-50 rounded-xl border-2 border-gray-200 max-w-64 shadow-sm">
-                        <div className="text-xs font-bold text-headline text-center mb-2">Features:</div>
-                        <div className="grid gap-2">
-                          {selectedAppData!.features!.map((feature, index) => (
-                            <div
-                              key={index}
-                              className="text-xs text-center py-2 px-3 bg-white rounded-lg border border-gray-200 shadow-sm"
-                            >
-                              {feature}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
+          {/* Selected Path Breadcrumb */}
+          {selectedPath.length > 0 && (
+            <div className="border-t pt-4">
+              <p className="text-sm text-muted-foreground mb-2">Current path:</p>
+              <div className="flex flex-wrap gap-2 items-center">
+                {selectedPath.map((itemIndex, level) => {
+                  let items = data;
+                  for (let i = 0; i < level; i++) {
+                    items = items[selectedPath[i]].children!;
+                  }
+                  const item = items[itemIndex];
+                  
+                  return (
+                    <div key={level} className="flex items-center gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setSelectedPath(selectedPath.slice(0, level + 1))}
+                        className="text-primary hover:text-primary/80"
+                      >
+                        {item.name}
+                      </Button>
+                      {level < selectedPath.length - 1 && <ChevronRight className="w-4 h-4 text-muted-foreground" />}
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
-      </div>
+            </div>
+          )}
+
+          {/* Selected Item Details */}
+          {selectedItem && (
+            <div className="border-t pt-4 space-y-3">
+              <h3 className="text-lg font-semibold text-foreground">Details:</h3>
+              
+              {selectedItem.tutorialLink && (
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Tutorial:</p>
+                  <a 
+                    href={selectedItem.tutorialLink} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline flex items-center gap-1"
+                  >
+                    View tutorial <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+              
+              {selectedItem.links && (
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">
+                    {Object.keys(selectedItem.links).length > 1 ? 'Links:' : 'Link:'}
+                  </p>
+                  <div className="space-y-1">
+                    {Object.entries(selectedItem.links).map(([key, url]) => (
+                      <a 
+                        key={key}
+                        href={url} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline flex items-center gap-1"
+                      >
+                        {key === 'primary' ? 'Open app' : `Open ${key}`} <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Reset Button */}
+          {selectedPath.length > 0 && (
+            <div className="border-t pt-4">
+              <Button
+                variant="outline"
+                onClick={() => setSelectedPath([])}
+                className="w-full"
+              >
+                Start Over
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 };

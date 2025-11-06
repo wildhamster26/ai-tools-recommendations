@@ -1,105 +1,152 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronRight, Expand, Minimize, ExternalLink } from "lucide-react";
-
-interface AppData {
-  link?: string;
-  features?: string[];
-  [key: string]: any; // for nested apps
-}
+import { AppItem } from "@/data/appsData";
 
 interface MindMapProps {
-  data: Record<string, AppData>;
+  data: AppItem[];
 }
 
 export const MindMap = ({ data }: MindMapProps) => {
-  const [expandedApps, setExpandedApps] = useState<Set<string>>(new Set());
-  const [expandedNestedApps, setExpandedNestedApps] = useState<Set<string>>(new Set());
+  const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
 
-  const toggleApp = (app: string) => {
-    const newExpanded = new Set(expandedApps);
-    if (newExpanded.has(app)) {
-      newExpanded.delete(app);
-      // Also collapse all nested apps
-      const newExpandedNested = new Set(expandedNestedApps);
-      Object.keys(data[app]).forEach(key => {
-        if (key !== 'link' && key !== 'features') {
-          newExpandedNested.delete(`${app}-${key}`);
-        }
-      });
-      setExpandedNestedApps(newExpandedNested);
+  const toggleNode = (path: string) => {
+    const newExpanded = new Set(expandedNodes);
+    if (newExpanded.has(path)) {
+      // When collapsing, also collapse all children
+      const toRemove = Array.from(newExpanded).filter(p => p.startsWith(path + '/'));
+      toRemove.forEach(p => newExpanded.delete(p));
+      newExpanded.delete(path);
     } else {
-      newExpanded.add(app);
+      newExpanded.add(path);
     }
-    setExpandedApps(newExpanded);
-  };
-
-  const toggleNestedApp = (app: string, nestedApp: string) => {
-    const key = `${app}-${nestedApp}`;
-    const newExpanded = new Set(expandedNestedApps);
-    if (newExpanded.has(key)) {
-      newExpanded.delete(key);
-    } else {
-      newExpanded.add(key);
-    }
-    setExpandedNestedApps(newExpanded);
+    setExpandedNodes(newExpanded);
   };
 
   const expandAll = () => {
-    const allApps = new Set(Object.keys(data));
-    const allNestedApps = new Set<string>();
-    
-    Object.entries(data).forEach(([app, appData]) => {
-      Object.keys(appData).forEach(key => {
-        if (key !== 'link' && key !== 'features') {
-          allNestedApps.add(`${app}-${key}`);
+    const allPaths = new Set<string>();
+    const collectPaths = (items: AppItem[], parentPath: string = '') => {
+      items.forEach(item => {
+        const currentPath = parentPath ? `${parentPath}/${item.name}` : item.name;
+        if (item.children && item.children.length > 0) {
+          allPaths.add(currentPath);
+          collectPaths(item.children, currentPath);
         }
       });
-    });
-    
-    setExpandedApps(allApps);
-    setExpandedNestedApps(allNestedApps);
+    };
+    collectPaths(data);
+    setExpandedNodes(allPaths);
   };
 
   const collapseAll = () => {
-    setExpandedApps(new Set());
-    setExpandedNestedApps(new Set());
+    setExpandedNodes(new Set());
   };
 
-  // Calculate layout dimensions
-  const rootX = 100;
-  const rootY = 600;
-  const appSpacing = 250;
-  const nestedAppSpacing = 200;
-  const featureSpacing = 150;
+  // Recursive function to render nodes
+  const renderNodes = (items: AppItem[], parentPath: string = '', level: number = 0) => {
+    const baseX = 100 + level * 250;
+    const spacing = 120;
 
-  // Calculate total width needed
-  let maxWidth = rootX + 200;
-  Object.entries(data).forEach(([app, appData]) => {
-    const appX = rootX + appSpacing;
-    if (expandedApps.has(app)) {
-      const hasDirectFeatures = appData.features && appData.features.length > 0;
-      const nestedApps = Object.keys(appData).filter(k => k !== 'link' && k !== 'features');
-      
-      if (hasDirectFeatures) {
-        const featureX = appX + featureSpacing;
-        maxWidth = Math.max(maxWidth, featureX + 200);
-      }
-      
-      if (nestedApps.length > 0) {
-        const nestedAppX = appX + nestedAppSpacing;
-        maxWidth = Math.max(maxWidth, nestedAppX + 200);
-        
-        nestedApps.forEach(nestedApp => {
-          const key = `${app}-${nestedApp}`;
-          if (expandedNestedApps.has(key)) {
-            const nestedFeatureX = nestedAppX + featureSpacing;
-            maxWidth = Math.max(maxWidth, nestedFeatureX + 200);
-          }
-        });
-      }
-    }
-  });
+    return items.map((item, index) => {
+      const currentPath = parentPath ? `${parentPath}/${item.name}` : item.name;
+      const isExpanded = expandedNodes.has(currentPath);
+      const hasChildren = item.children && item.children.length > 0;
+      const y = 600 + (index - (items.length - 1) / 2) * spacing;
+
+      return (
+        <g key={currentPath}>
+          {/* Node */}
+          <rect
+            x={baseX - 80}
+            y={y - 30}
+            width="160"
+            height="60"
+            rx="16"
+            fill={level === 0 ? "hsl(var(--primary))" : "hsl(var(--secondary))"}
+            className="cursor-pointer hover:opacity-90 drop-shadow-lg"
+            onClick={() => hasChildren && toggleNode(currentPath)}
+          />
+
+          {/* Expand/Collapse Icon */}
+          {hasChildren && (
+            <g 
+              className="cursor-pointer"
+              onClick={() => toggleNode(currentPath)}
+            >
+              {isExpanded ? (
+                <ChevronDown 
+                  x={baseX + 60} 
+                  y={y - 20} 
+                  width="16" 
+                  height="16" 
+                  className="fill-muted-foreground" 
+                />
+              ) : (
+                <ChevronRight 
+                  x={baseX + 60} 
+                  y={y - 20} 
+                  width="16" 
+                  height="16" 
+                  className="fill-muted-foreground" 
+                />
+              )}
+            </g>
+          )}
+
+          {/* External Link Icon */}
+          {item.links?.primary && (
+            <ExternalLink 
+              x={baseX + 60} 
+              y={y + 5} 
+              width="12" 
+              height="12" 
+              className="fill-primary cursor-pointer" 
+              onClick={() => window.open(item.links!.primary, '_blank')}
+            />
+          )}
+
+          <text
+            x={baseX}
+            y={y + 5}
+            textAnchor="middle"
+            className="fill-white font-bold text-sm cursor-pointer pointer-events-none"
+          >
+            {item.name.length > 20 ? item.name.substring(0, 18) + '...' : item.name}
+          </text>
+
+          {/* Render children if expanded */}
+          {isExpanded && hasChildren && (
+            <>
+              {item.children!.map((child, childIndex) => {
+                const childPath = `${currentPath}/${child.name}`;
+                const childY = y + (childIndex - (item.children!.length - 1) / 2) * 80;
+                const childX = baseX + 250;
+
+                return (
+                  <g key={childPath}>
+                    {/* Connection line */}
+                    <line
+                      x1={baseX + 80}
+                      y1={y}
+                      x2={childX - 80}
+                      y2={childY}
+                      stroke="hsl(var(--connection))"
+                      strokeWidth="2"
+                    />
+                  </g>
+                );
+              })}
+              {renderNodes(item.children!, currentPath, level + 1)}
+            </>
+          )}
+        </g>
+      );
+    });
+  };
+
+  // Calculate SVG dimensions
+  const maxDepth = expandedNodes.size > 0 ? 4 : 1;
+  const svgWidth = Math.max(1200, 100 + maxDepth * 250 + 200);
 
   return (
     <div className="w-full bg-card rounded-lg border shadow-node">
@@ -128,11 +175,11 @@ export const MindMap = ({ data }: MindMapProps) => {
       {/* Mind Map SVG */}
       <div className="overflow-auto p-6 max-h-[1200px]">
         <svg 
-          width={Math.max(1200, maxWidth)} 
+          width={svgWidth} 
           height="1200" 
-          viewBox={`0 0 ${Math.max(1200, maxWidth)} 1200`}
+          viewBox={`0 0 ${svgWidth} 1200`}
           className="w-full"
-          style={{ minWidth: `${Math.max(1200, maxWidth)}px` }}
+          style={{ minWidth: `${svgWidth}px` }}
         >
           {/* Grid Background */}
           <defs>
@@ -144,8 +191,8 @@ export const MindMap = ({ data }: MindMapProps) => {
 
           {/* Root Node */}
           <rect
-            x={rootX - 60}
-            y={rootY - 30}
+            x={20}
+            y={570}
             width="120"
             height="60"
             rx="16"
@@ -153,252 +200,32 @@ export const MindMap = ({ data }: MindMapProps) => {
             className="drop-shadow-lg"
           />
           <text
-            x={rootX}
-            y={rootY + 4}
+            x={80}
+            y={605}
             textAnchor="middle"
             className="fill-white font-bold text-base"
           >
             WAB Apps
           </text>
 
-          {/* Apps */}
-          {Object.entries(data).map(([appName, appData], appIndex) => {
-            const appX = rootX + appSpacing;
-            const appY = rootY + (appIndex - (Object.keys(data).length - 1) / 2) * 120;
-            const isExpanded = expandedApps.has(appName);
-            const hasDirectFeatures = appData.features && appData.features.length > 0;
-            const nestedApps = Object.keys(appData).filter(k => k !== 'link' && k !== 'features');
-
+          {/* Connection lines to root */}
+          {data.map((_, index) => {
+            const y = 600 + (index - (data.length - 1) / 2) * 120;
             return (
-              <g key={appName}>
-                {/* Connection line to root */}
-                <line
-                  x1={rootX + 50}
-                  y1={rootY}
-                  x2={appX - 80}
-                  y2={appY}
-                  stroke="hsl(var(--connection))"
-                  strokeWidth="2"
-                />
-
-                {/* App Node */}
-                <rect
-                  x={appX - 80}
-                  y={appY - 30}
-                  width="160"
-                  height="60"
-                  rx="16"
-                  fill="hsl(var(--primary))"
-                  className="cursor-pointer hover:opacity-90 drop-shadow-lg"
-                  onClick={() => toggleApp(appName)}
-                />
-                
-                {/* Expand/Collapse Icon (only if not just a link) */}
-                {(hasDirectFeatures || nestedApps.length > 0) && (
-                  <g 
-                    className="cursor-pointer"
-                    onClick={() => toggleApp(appName)}
-                  >
-                    {isExpanded ? (
-                      <ChevronDown 
-                        x={appX + 60} 
-                        y={appY - 20} 
-                        width="16" 
-                        height="16" 
-                        className="fill-muted-foreground" 
-                      />
-                    ) : (
-                      <ChevronRight 
-                        x={appX + 60} 
-                        y={appY - 20} 
-                        width="16" 
-                        height="16" 
-                        className="fill-muted-foreground" 
-                      />
-                    )}
-                  </g>
-                )}
-
-                {/* External Link Icon */}
-                {appData.link && (
-                  <ExternalLink 
-                    x={appX + 60} 
-                    y={appY + 5} 
-                    width="12" 
-                    height="12" 
-                    className="fill-primary cursor-pointer" 
-                    onClick={() => window.open(appData.link, '_blank')}
-                  />
-                )}
-
-                <text
-                  x={appX}
-                  y={appY + 5}
-                  textAnchor="middle"
-                  className="fill-white font-bold text-sm cursor-pointer"
-                  onClick={() => toggleApp(appName)}
-                >
-                  {appName}
-                </text>
-
-                {/* Direct Features (horizontal from app) */}
-                {isExpanded && hasDirectFeatures && appData.features!.map((feature, featureIndex) => {
-                  const featureX = appX + featureSpacing;
-                  const featureY = appY + (featureIndex - (appData.features!.length - 1) / 2) * 30;
-                  const featureWidth = Math.max(80, feature.length * 7 + 16);
-
-                  return (
-                    <g key={`feature-${featureIndex}`}>
-                      {/* Connection line to app */}
-                      <line
-                        x1={appX + 80}
-                        y1={appY}
-                        x2={featureX - featureWidth / 2}
-                        y2={featureY}
-                        stroke="hsl(var(--connection))"
-                        strokeWidth="1"
-                        opacity="0.5"
-                      />
-
-                      {/* Feature Node */}
-                      <rect
-                        x={featureX - featureWidth / 2}
-                        y={featureY - 14}
-                        width={featureWidth}
-                        height="28"
-                        rx="10"
-                        fill="white"
-                        stroke="hsl(var(--border))"
-                        strokeWidth="2"
-                        className="drop-shadow-md"
-                      />
-                      <text
-                        x={featureX}
-                        y={featureY + 3}
-                        textAnchor="middle"
-                        className="fill-foreground text-xs font-medium"
-                      >
-                        {feature}
-                      </text>
-                    </g>
-                  );
-                })}
-
-                {/* Nested Apps (horizontal from app) */}
-                {isExpanded && nestedApps.map((nestedAppName, nestedIndex) => {
-                  const nestedAppX = appX + nestedAppSpacing;
-                  const nestedAppY = appY + (nestedIndex - (nestedApps.length - 1) / 2) * 100;
-                  const nestedAppKey = `${appName}-${nestedAppName}`;
-                  const isNestedExpanded = expandedNestedApps.has(nestedAppKey);
-                  const nestedFeatures = appData[nestedAppName] as string[];
-
-                  return (
-                    <g key={nestedAppName}>
-                      {/* Connection line to app */}
-                      <line
-                        x1={appX + 80}
-                        y1={appY}
-                        x2={nestedAppX - 60}
-                        y2={nestedAppY}
-                        stroke="hsl(var(--connection))"
-                        strokeWidth="1.5"
-                        opacity="0.7"
-                      />
-
-                      {/* Nested App Node */}
-                      <rect
-                        x={nestedAppX - 60}
-                        y={nestedAppY - 25}
-                        width="120"
-                        height="50"
-                        rx="14"
-                        fill="hsl(var(--secondary))"
-                        className="cursor-pointer hover:opacity-90 drop-shadow-lg"
-                        onClick={() => toggleNestedApp(appName, nestedAppName)}
-                      />
-
-                      {/* Nested App Expand/Collapse Icon */}
-                      <g 
-                        className="cursor-pointer"
-                        onClick={() => toggleNestedApp(appName, nestedAppName)}
-                      >
-                        {isNestedExpanded ? (
-                          <ChevronDown 
-                            x={nestedAppX + 40} 
-                            y={nestedAppY - 15} 
-                            width="12" 
-                            height="12" 
-                            className="fill-muted-foreground" 
-                          />
-                        ) : (
-                          <ChevronRight 
-                            x={nestedAppX + 40} 
-                            y={nestedAppY - 15} 
-                            width="12" 
-                            height="12" 
-                            className="fill-muted-foreground" 
-                          />
-                        )}
-                      </g>
-
-                      <text
-                        x={nestedAppX}
-                        y={nestedAppY + 2}
-                        textAnchor="middle"
-                        className="fill-white font-bold text-xs cursor-pointer"
-                        onClick={() => toggleNestedApp(appName, nestedAppName)}
-                      >
-                        {nestedAppName}
-                      </text>
-
-                      {/* Nested App Features (horizontal from nested app) */}
-                      {isNestedExpanded && nestedFeatures.map((feature, featureIndex) => {
-                        const featureX = nestedAppX + featureSpacing;
-                        const featureY = nestedAppY + (featureIndex - (nestedFeatures.length - 1) / 2) * 30;
-                        const featureWidth = Math.max(80, feature.length * 7 + 16);
-
-                        return (
-                          <g key={`nested-feature-${featureIndex}`}>
-                            {/* Connection line to nested app */}
-                            <line
-                              x1={nestedAppX + 60}
-                              y1={nestedAppY}
-                              x2={featureX - featureWidth / 2}
-                              y2={featureY}
-                              stroke="hsl(var(--connection))"
-                              strokeWidth="1"
-                              opacity="0.5"
-                            />
-
-                            {/* Feature Node */}
-                            <rect
-                              x={featureX - featureWidth / 2}
-                              y={featureY - 14}
-                              width={featureWidth}
-                              height="28"
-                              rx="10"
-                              fill="white"
-                              stroke="hsl(var(--border))"
-                              strokeWidth="2"
-                              className="drop-shadow-md"
-                            />
-                            <text
-                              x={featureX}
-                              y={featureY + 3}
-                              textAnchor="middle"
-                              className="fill-foreground text-xs font-medium"
-                            >
-                              {feature}
-                            </text>
-                          </g>
-                        );
-                      })}
-                    </g>
-                  );
-                })}
-              </g>
+              <line
+                key={index}
+                x1={140}
+                y1={600}
+                x2={20}
+                y2={y}
+                stroke="hsl(var(--connection))"
+                strokeWidth="2"
+              />
             );
           })}
+
+          {/* Render all nodes */}
+          {renderNodes(data)}
         </svg>
       </div>
     </div>

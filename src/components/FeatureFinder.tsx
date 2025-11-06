@@ -17,6 +17,7 @@ interface FeatureMapping {
   featureName: string;
   appPath: string[];
   tutorialLink?: string;
+  parentTutorialLink?: string;
   appLinks: Array<{ url: string; label: string }>;
 }
 
@@ -26,11 +27,14 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [hasClosedDropdown, setHasClosedDropdown] = useState(false);
 
   // Build a flat list of only leaf features with their app paths
-  const buildFeatureMapping = (items: AppItem[], path: string[] = []): FeatureMapping[] => {
+  const buildFeatureMapping = (items: AppItem[], path: string[] = [], parentTutorialLink?: string): FeatureMapping[] => {
     const features: FeatureMapping[] = [];
     
     items.forEach(item => {
       const currentPath = [...path, item.name];
+      
+      // Update parent tutorial link if current item has one
+      const currentParentTutorial = item.tutorialLink || parentTutorialLink;
       
       // Only add leaf nodes (items with no children or type === "feature")
       const isLeaf = !item.children || item.children.length === 0;
@@ -64,13 +68,14 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
           featureName: item.name,
           appPath: currentPath,
           tutorialLink: item.tutorialLink,
+          parentTutorialLink: currentParentTutorial,
           appLinks: appLinks
         });
       }
       
       // Recursively process children
       if (item.children && item.children.length > 0) {
-        features.push(...buildFeatureMapping(item.children, currentPath));
+        features.push(...buildFeatureMapping(item.children, currentPath, currentParentTutorial));
       }
     });
     
@@ -210,10 +215,10 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                       
                       {/* Links Section - Column Layout */}
                       <div className="flex flex-col gap-2 mt-3">
-                        {/* Tutorial Link */}
-                        {mapping.tutorialLink && (
+                        {/* Tutorial Link - Show own tutorial or parent tutorial if no direct links */}
+                        {(mapping.tutorialLink || (mapping.appLinks.length === 0 && mapping.parentTutorialLink)) && (
                           <a 
-                            href={mapping.tutorialLink} 
+                            href={mapping.tutorialLink || mapping.parentTutorialLink} 
                             target="_blank" 
                             rel="noopener noreferrer"
                             className="flex items-center justify-between bg-white/20 hover:bg-white/30 px-3 py-2 rounded transition-colors"
@@ -241,13 +246,6 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                               </a>
                             ))}
                           </>
-                        )}
-                        
-                        {/* No Links Available */}
-                        {!mapping.tutorialLink && mapping.appLinks.length === 0 && (
-                          <div className="text-sm opacity-80 italic">
-                            No links available for this item
-                          </div>
                         )}
                       </div>
                     </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Search } from "lucide-react";
+import { Search, ExternalLink } from "lucide-react";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,8 @@ interface FeatureFinderProps {
 interface FeatureMapping {
   featureName: string;
   appPath: string[];
-  link?: string;
+  tutorialLink?: string;
+  appLinks: Array<{ url: string; label: string }>;
 }
 
 export const FeatureFinder = ({ data }: FeatureFinderProps) => {
@@ -24,21 +25,50 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [open, setOpen] = useState(false);
   const [hasClosedDropdown, setHasClosedDropdown] = useState(false);
 
-  // Build a flat list of all features with their app paths
+  // Build a flat list of only leaf features with their app paths
   const buildFeatureMapping = (items: AppItem[], path: string[] = []): FeatureMapping[] => {
     const features: FeatureMapping[] = [];
     
     items.forEach(item => {
       const currentPath = [...path, item.name];
       
-      // Add this item as a feature
-      features.push({
-        featureName: item.name,
-        appPath: currentPath,
-        link: item.links?.primary || Object.values(item.links || {})[0]
-      });
+      // Only add leaf nodes (items with no children or type === "feature")
+      const isLeaf = !item.children || item.children.length === 0;
       
-      // Recursively add children
+      if (isLeaf) {
+        // Build app links array from the links object
+        const appLinks: Array<{ url: string; label: string }> = [];
+        
+        if (item.links) {
+          // Add primary link first
+          if (item.links.primary) {
+            appLinks.push({ 
+              url: item.links.primary, 
+              label: 'Primary' 
+            });
+          }
+          
+          // Add other links (MS, ES, etc.)
+          Object.entries(item.links).forEach(([key, value]) => {
+            if (key !== 'primary' && value) {
+              appLinks.push({ 
+                url: value, 
+                label: key.toUpperCase() 
+              });
+            }
+          });
+        }
+        
+        // Add this item as a feature
+        features.push({
+          featureName: item.name,
+          appPath: currentPath,
+          tutorialLink: item.tutorialLink,
+          appLinks: appLinks
+        });
+      }
+      
+      // Recursively process children
       if (item.children && item.children.length > 0) {
         features.push(...buildFeatureMapping(item.children, currentPath));
       }
@@ -172,20 +202,52 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   const bgColor = colors[index % colors.length];
                   
                   return (
-                    <div key={`${mapping.appPath.join('-')}-${index}`} className="p-4 rounded-xl shadow-sm" style={{ backgroundColor: bgColor, color: 'white' }}>
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-bold">
-                          {mapping.appPath.join(' > ')}
-                        </h3>
-                        {mapping.link && (
+                    <div key={`${mapping.appPath.join('-')}-${index}`} className="p-4 rounded-xl shadow-sm space-y-3" style={{ backgroundColor: bgColor, color: 'white' }}>
+                      {/* App Path */}
+                      <h3 className="font-bold text-lg">
+                        {mapping.appPath.join(' > ')}
+                      </h3>
+                      
+                      {/* Links Section - Column Layout */}
+                      <div className="flex flex-col gap-2 mt-3">
+                        {/* Tutorial Link */}
+                        {mapping.tutorialLink && (
                           <a 
-                            href={mapping.link} 
+                            href={mapping.tutorialLink} 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="text-white hover:text-white/80"
+                            className="flex items-center justify-between bg-white/20 hover:bg-white/30 px-3 py-2 rounded transition-colors"
                           >
-                            <Search className="w-4 h-4" />
+                            <span className="text-sm font-medium">How to access the app</span>
+                            <ExternalLink className="w-4 h-4" />
                           </a>
+                        )}
+                        
+                        {/* App Links */}
+                        {mapping.appLinks.length > 0 && (
+                          <>
+                            {mapping.appLinks.map((link, linkIndex) => (
+                              <a 
+                                key={linkIndex}
+                                href={link.url} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="flex items-center justify-between bg-white/20 hover:bg-white/30 px-3 py-2 rounded transition-colors"
+                              >
+                                <span className="text-sm font-medium">
+                                  Go there {link.label !== 'Primary' ? `(${link.label})` : ''}
+                                </span>
+                                <ExternalLink className="w-4 h-4" />
+                              </a>
+                            ))}
+                          </>
+                        )}
+                        
+                        {/* No Links Available */}
+                        {!mapping.tutorialLink && mapping.appLinks.length === 0 && (
+                          <div className="text-sm opacity-80 italic">
+                            No links available for this item
+                          </div>
                         )}
                       </div>
                     </div>

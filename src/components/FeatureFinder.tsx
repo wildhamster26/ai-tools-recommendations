@@ -23,12 +23,10 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [open, setOpen] = useState(false);
 
   // Create a reverse mapping: feature -> app(s) and links
-  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, childName?: string, directLink?: string, directLinks?: Record<string, string>, logInTutorialLink?: string}>> = {};
+  const featureToApps: Record<string, Array<{app: string, nestedApp?: string, link?: string}>> = {};
   
   Object.entries(data).forEach(([app, appData]) => {
-    const logInTutorialLink = appData.logInTutorialLink;
-    const directLink = appData.directLink;
-    const directLinks = appData.directLinks;
+    const link = appData.link;
     
     // Check for direct features
     if (appData.features && appData.features.length > 0) {
@@ -36,76 +34,21 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
         if (!featureToApps[feature]) {
           featureToApps[feature] = [];
         }
-        featureToApps[feature].push({ app, directLink, directLinks, logInTutorialLink });
+        featureToApps[feature].push({ app, link });
       });
     }
     
-    // Check for nested apps and children
+    // Check for nested apps
     Object.keys(appData).forEach(key => {
-      if (key !== 'directLink' && key !== 'directLinks' && key !== 'logInTutorialLink' && key !== 'features' && key !== 'children') {
-        const value = appData[key];
-        
-        // Handle arrays that contain strings (features)
-        if (Array.isArray(value)) {
-          value.forEach(item => {
-            // Only process if it's a string (feature), skip objects
-            if (typeof item === 'string') {
-              if (!featureToApps[item]) {
-                featureToApps[item] = [];
-              }
-              featureToApps[item].push({ app, nestedApp: key, directLink, directLinks, logInTutorialLink });
-            } else if (typeof item === 'object' && item.name) {
-              // Handle objects with name property (like in Vidigami)
-              if (!featureToApps[item.name]) {
-                featureToApps[item.name] = [];
-              }
-              featureToApps[item.name].push({ 
-                app, 
-                nestedApp: key, 
-                directLink: item.directLink || directLink, 
-                directLinks: item.directLinks || directLinks, 
-                logInTutorialLink 
-              });
-            }
-          });
-        } else if (typeof value === 'object' && value.children && Array.isArray(value.children)) {
-          // Handle nested objects with children (like "WAB Learns" or "Parent Portal")
-          value.children.forEach((child: any) => {
-            if (child.name) {
-              if (!featureToApps[child.name]) {
-                featureToApps[child.name] = [];
-              }
-              featureToApps[child.name].push({ 
-                app, 
-                nestedApp: key,
-                childName: child.name, 
-                directLink: child.directLink || value.directLink || directLink, 
-                directLinks: child.directLinks || value.directLinks || directLinks, 
-                logInTutorialLink 
-              });
-            }
-          });
-        }
+      if (key !== 'link' && key !== 'features' && Array.isArray(appData[key])) {
+        (appData[key] as string[]).forEach(feature => {
+          if (!featureToApps[feature]) {
+            featureToApps[feature] = [];
+          }
+          featureToApps[feature].push({ app, nestedApp: key, link });
+        });
       }
     });
-    
-    // Handle children separately
-    if (appData.children && Array.isArray(appData.children)) {
-      appData.children.forEach((child: any) => {
-        if (child.name) {
-          if (!featureToApps[child.name]) {
-            featureToApps[child.name] = [];
-          }
-          featureToApps[child.name].push({ 
-            app, 
-            childName: child.name, 
-            directLink: child.directLink || directLink, 
-            directLinks: child.directLinks || directLinks, 
-            logInTutorialLink 
-          });
-        }
-      });
-    }
   });
 
   // Get all unique features sorted alphabetically (case-insensitive)
@@ -211,16 +154,8 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   const appData = data[item.app];
                   let allFeatures: string[] = [];
                   
-                  if (item.childName) {
-                    // For children, just show the child name as the feature
-                    allFeatures = [item.childName];
-                  } else if (item.nestedApp) {
-                    const nestedData = appData[item.nestedApp];
-                    if (Array.isArray(nestedData)) {
-                      allFeatures = nestedData
-                        .filter(f => typeof f === 'string')
-                        .concat(nestedData.filter(f => typeof f === 'object' && f.name).map(f => f.name));
-                    }
+                  if (item.nestedApp) {
+                    allFeatures = appData[item.nestedApp] as string[];
                   } else if (appData.features) {
                     allFeatures = appData.features;
                   }
@@ -232,52 +167,25 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   const bgColor = colors[index % colors.length];
                   
                   return (
-                    <div key={`${item.app}-${index}`} className="p-4 rounded-xl shadow-sm flex flex-col" style={{ backgroundColor: bgColor, color: 'white' }}>
-                      <div>
+                    <div key={`${item.app}-${index}`} className="p-4 rounded-xl shadow-sm" style={{ backgroundColor: bgColor, color: 'white' }}>
+                      <div className="flex items-center gap-2">
                         <h3 className="font-bold">
-                          {item.childName ? `${item.app} > ${item.childName}` : item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
+                          {item.nestedApp ? `${item.app} > ${item.nestedApp}` : item.app}
                         </h3>
-                        <p className="text-sm mt-2">
-                          {item.childName ? 'Feature' : 'Available features'}: {allFeatures.join(", ")}
-                        </p>
+                        {item.link && (
+                          <a 
+                            href={item.link} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-white hover:text-white/80"
+                          >
+                            <Search className="w-4 h-4" />
+                          </a>
+                        )}
                       </div>
-                      
-                      {/* Links at bottom */}
-                      {(item.logInTutorialLink || item.directLink || item.directLinks) && (
-                        <div className="mt-3 pt-3 border-t border-white/20 flex flex-col gap-2 text-sm">
-                          {item.logInTutorialLink && (
-                            <a 
-                              href={item.logInTutorialLink} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="text-white hover:text-white/80 underline"
-                            >
-                              How to access this app
-                            </a>
-                          )}
-                          {item.directLink && (
-                            <a 
-                              href={item.directLink} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="text-white hover:text-white/80 underline"
-                            >
-                              Go to app
-                            </a>
-                          )}
-                          {item.directLinks && Object.entries(item.directLinks).map(([label, url]) => (
-                            <a 
-                              key={label}
-                              href={url} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="text-white hover:text-white/80 underline"
-                            >
-                              Go to app ({label})
-                            </a>
-                          ))}
-                        </div>
-                      )}
+                      <p className="text-sm mt-2">
+                        Available features: {allFeatures.join(", ")}
+                      </p>
                     </div>
                   );
                 })}

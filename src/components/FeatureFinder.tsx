@@ -21,6 +21,7 @@ interface FeatureFinderProps {
 export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [selectedFeature, setSelectedFeature] = useState<string>("");
   const [open, setOpen] = useState(false);
+  const [hasClosedDropdown, setHasClosedDropdown] = useState(false);
 
   // Create a reverse mapping: feature -> app(s) and links
   const featureToApps: Record<string, Array<{app: string, nestedApp?: string, link?: string}>> = {};
@@ -69,21 +70,14 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
       </div>
 
       <div className="space-y-4">
-        <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950 dark:border-blue-800">
-          <AlertDescription className="text-sm text-foreground">
-            <strong>Can't find what you're looking for?</strong>
-            <ol className="mt-2 ml-4 list-decimal space-y-1">
-              <li>Go over the list and look for similar names. E.G. Teacher's emails are listed as "Staff directory".</li>
-              <li>Request missing information via the feedback form linked at the top.</li>
-            </ol>
-          </AlertDescription>
-        </Alert>
-
         <div>
           <label className="block text-sm font-medium text-foreground mb-2">
             What do you need to do?
           </label>
-          <Popover open={open} onOpenChange={setOpen}>
+          <Popover open={open} onOpenChange={(isOpen) => {
+            setOpen(isOpen);
+            if (!isOpen) setHasClosedDropdown(true);
+          }}>
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
@@ -139,6 +133,18 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
             </PopoverContent>
           </Popover>
         </div>
+
+        {hasClosedDropdown && (
+          <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950 dark:border-blue-800">
+            <AlertDescription className="text-sm text-foreground">
+              <strong>Can't find what you're looking for?</strong>
+              <ol className="mt-2 ml-4 list-decimal space-y-1">
+                <li>Go over the list and look for similar names. E.G. Teacher's emails are listed as "Staff directory".</li>
+                <li>Request missing information via the feedback form linked at the top.</li>
+              </ol>
+            </AlertDescription>
+          </Alert>
+        )}
 
         {selectedFeature && appsForSelectedFeature.length > 0 && (
           <Card variant="default" className="border-2 border-primary/20">

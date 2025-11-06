@@ -129,25 +129,25 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
             <div className="border-t pt-4 space-y-3">
               <h3 className="text-lg font-semibold text-foreground">Details:</h3>
               
-              {selectedItem.tutorialLink && (
+              {/* Always show tutorial link for specific apps, or if it exists */}
+              {(selectedItem.tutorialLink || 
+                ['toddle', 'sodexo', 'wab mobile connect'].some(name => 
+                  selectedItem.name.toLowerCase().includes(name)
+                )) && selectedItem.tutorialLink && (
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1">Tutorial:</p>
                   <a 
                     href={selectedItem.tutorialLink} 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-primary hover:underline flex items-center gap-1"
                   >
-                    View tutorial <ExternalLink className="w-3 h-3" />
+                    How to access the app <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               )}
               
-              {selectedItem.links && (
+              {selectedItem.links && Object.keys(selectedItem.links).length > 0 && (
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1">
-                    {Object.keys(selectedItem.links).length > 1 ? 'Links:' : 'Link:'}
-                  </p>
                   <div className="space-y-1">
                     {Object.entries(selectedItem.links).map(([key, url]) => (
                       <a 
@@ -157,7 +157,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                         rel="noopener noreferrer"
                         className="text-primary hover:underline flex items-center gap-1"
                       >
-                        {key === 'primary' ? 'Open app' : `Open ${key}`} <ExternalLink className="w-3 h-3" />
+                        {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
                       </a>
                     ))}
                   </div>

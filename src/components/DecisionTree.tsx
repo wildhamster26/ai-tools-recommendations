@@ -45,8 +45,27 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
     return current;
   };
 
+  const getParentApp = (): AppItem | null => {
+    if (selectedPath.length <= 1) return null;
+    
+    let items = data;
+    let parent: AppItem | null = null;
+    
+    // Navigate to the first level (the main app)
+    parent = items[selectedPath[0]];
+    
+    return parent;
+  };
+
   const currentLevel = getCurrentLevel();
   const selectedItem = getSelectedItem();
+  const parentApp = getParentApp();
+  
+  // Check if we're viewing children of special apps that should always show parent links
+  const specialApps = ['toddle', 'sodexo', 'wab mobile connect'];
+  const isSpecialAppChild = parentApp && specialApps.some(name => 
+    parentApp.name.toLowerCase().includes(name)
+  );
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -129,39 +148,76 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
             <div className="border-t pt-4 space-y-3">
               <h3 className="text-lg font-semibold text-foreground">Details:</h3>
               
-              {/* Always show tutorial link for specific apps, or if it exists */}
-              {(selectedItem.tutorialLink || 
-                ['toddle', 'sodexo', 'wab mobile connect'].some(name => 
-                  selectedItem.name.toLowerCase().includes(name)
-                )) && selectedItem.tutorialLink && (
-                <div>
-                  <a 
-                    href={selectedItem.tutorialLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline flex items-center gap-1"
-                  >
-                    How to access the app <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              )}
-              
-              {selectedItem.links && Object.keys(selectedItem.links).length > 0 && (
-                <div>
-                  <div className="space-y-1">
-                    {Object.entries(selectedItem.links).map(([key, url]) => (
+              {/* Show parent app links if viewing children of special apps */}
+              {isSpecialAppChild && parentApp && (
+                <div className="space-y-2">
+                  {parentApp.tutorialLink && (
+                    <div>
                       <a 
-                        key={key}
-                        href={url} 
+                        href={parentApp.tutorialLink} 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="text-primary hover:underline flex items-center gap-1"
                       >
-                        {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
+                        How to access the app <ExternalLink className="w-3 h-3" />
                       </a>
-                    ))}
-                  </div>
+                    </div>
+                  )}
+                  
+                  {parentApp.links && Object.keys(parentApp.links).length > 0 && (
+                    <div>
+                      <div className="space-y-1">
+                        {Object.entries(parentApp.links).map(([key, url]) => (
+                          <a 
+                            key={key}
+                            href={url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline flex items-center gap-1"
+                          >
+                            {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
+              )}
+              
+              {/* Show current item's own links if not a special app child or if it has its own links */}
+              {!isSpecialAppChild && (
+                <>
+                  {selectedItem.tutorialLink && (
+                    <div>
+                      <a 
+                        href={selectedItem.tutorialLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline flex items-center gap-1"
+                      >
+                        How to access the app <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  )}
+                  
+                  {selectedItem.links && Object.keys(selectedItem.links).length > 0 && (
+                    <div>
+                      <div className="space-y-1">
+                        {Object.entries(selectedItem.links).map(([key, url]) => (
+                          <a 
+                            key={key}
+                            href={url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline flex items-center gap-1"
+                          >
+                            {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}

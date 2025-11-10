@@ -88,7 +88,7 @@ export const appsData: AppItem[] = [
         "name": "SchoolsBuddy",
         "type": "app",
         "children": [
-          { "name": "WABX sports and activity sign-up", "links": { "primary": "https://wabx.schoolsbuddy.cn/" }, "type": "feature" }
+          { "name": "WABX sports and activity sign-up (ASA)", "links": { "primary": "https://wabx.schoolsbuddy.cn/" }, "type": "feature" }
         ]
       },
       {

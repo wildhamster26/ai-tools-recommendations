@@ -66,6 +66,9 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
   const isSpecialAppChild = parentApp && specialApps.some(name => 
     parentApp.name.toLowerCase().includes(name)
   );
+  
+  // Check if selected item has exactly one child
+  const singleChild = selectedItem?.children?.length === 1 ? selectedItem.children[0] : null;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -184,7 +187,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                 </div>
               )}
               
-              {/* Show current item's own links if not a special app child or if it has its own links */}
+              {/* Show current item's own links if not a special app child */}
               {!isSpecialAppChild && (
                 <>
                   {selectedItem.tutorialLink && (
@@ -200,7 +203,28 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                     </div>
                   )}
                   
-                  {selectedItem.links && Object.keys(selectedItem.links).length > 0 && (
+                  {/* Show single child's links if it has only one child */}
+                  {singleChild?.links && Object.keys(singleChild.links).length > 0 && (
+                    <div>
+                      <p className="text-sm text-muted-foreground mb-1">{singleChild.name}:</p>
+                      <div className="space-y-1">
+                        {Object.entries(singleChild.links).map(([key, url]) => (
+                          <a 
+                            key={key}
+                            href={url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline flex items-center gap-1"
+                          >
+                            {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Show own links if no single child or single child has no links */}
+                  {!singleChild && selectedItem.links && Object.keys(selectedItem.links).length > 0 && (
                     <div>
                       <div className="space-y-1">
                         {Object.entries(selectedItem.links).map(([key, url]) => (

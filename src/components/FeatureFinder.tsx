@@ -142,11 +142,16 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   const searchLower = search.toLowerCase();
                   const valueLower = value.toLowerCase();
                   
-                  // Split the feature name into words
-                  const words = valueLower.split(/\s+/);
+                  // First check: simple contains check (catches acronyms in parentheses)
+                  if (valueLower.includes(searchLower)) return 1;
                   
-                  // Check if any word starts with the search term
-                  const hasWordStartingWithSearch = words.some(word => word.startsWith(searchLower));
+                  // Second check: word starts with (better UX for word matching)
+                  const words = valueLower.split(/\s+/);
+                  const hasWordStartingWithSearch = words.some(word => {
+                    // Strip leading punctuation from the word
+                    const cleanedWord = word.replace(/^[^\w]+/, '');
+                    return cleanedWord.startsWith(searchLower);
+                  });
                   
                   return hasWordStartingWithSearch ? 1 : 0;
                 }}

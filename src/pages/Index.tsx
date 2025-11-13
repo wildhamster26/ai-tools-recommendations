@@ -3,12 +3,18 @@ import { DecisionTree } from "@/components/DecisionTree";
 import { FeatureFinder } from "@/components/FeatureFinder";
 import { TreePine, Search } from "lucide-react";
 import { appsData } from "@/data/appsData";
+import wabLogo from "@/assets/wab-logo.png";
 
 const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-bg">
       <div className="container mx-auto px-4 py-8">
+        {/* Logo */}
+        <div className="mb-6">
+          <img src={wabLogo} alt="WAB Logo" className="h-16 w-auto" />
+        </div>
+        
         {/* Feedback Link */}
         <div className="text-center mb-4">
           <p className="text-sm text-muted-foreground">

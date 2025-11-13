@@ -24,12 +24,9 @@ const Index = () => {
           </p>
         </div>
 
-        {/* Header with Logo */}
-        <div className="flex items-center justify-center gap-4 mb-8">
-          <img src={wabLogo} alt="WAB Logo" className="h-12 w-auto" />
-          <h1 className="text-4xl font-bold" style={{ color: '#2262D5' }}>
-            Data Structure MVP
-          </h1>
+        {/* Logo */}
+        <div className="flex justify-center mb-8">
+          <img src={wabLogo} alt="WAB Logo" className="h-16 w-auto" />
         </div>
 
         {/* Main Content with Tabs */}

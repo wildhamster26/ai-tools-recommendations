@@ -1,6 +1,8 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import commonEN from '../locales/en/common.json';
+import appsEN from '../locales/en/apps.json';
 
 i18n
   .use(LanguageDetector)
@@ -8,12 +10,12 @@ i18n
   .init({
     resources: {
       en: {
-        common: require('../locales/en/common.json'),
-        apps: require('../locales/en/apps.json'),
+        common: commonEN,
+        apps: appsEN,
       },
       zh: {
-        common: require('../locales/en/common.json'), // Fallback to English until Phase 3
-        apps: require('../locales/en/apps.json'),
+        common: commonEN, // Fallback to English until Phase 3
+        apps: appsEN,
       },
     },
     fallbackLng: 'en',

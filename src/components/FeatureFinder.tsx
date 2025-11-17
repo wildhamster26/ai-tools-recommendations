@@ -8,6 +8,7 @@ import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AppItem } from "@/data/appsData";
+import { useTranslation } from "react-i18next";
 
 interface FeatureFinderProps {
   data: AppItem[];
@@ -22,48 +23,34 @@ interface FeatureMapping {
 }
 
 export const FeatureFinder = ({ data }: FeatureFinderProps) => {
+  const { t } = useTranslation('common');
   const [selectedFeature, setSelectedFeature] = useState<string>("");
   const [open, setOpen] = useState(false);
   const [hasClosedDropdown, setHasClosedDropdown] = useState(false);
 
-  // Build a flat list of only leaf features with their app paths
   const buildFeatureMapping = (items: AppItem[], path: string[] = [], parentTutorialLink?: string): FeatureMapping[] => {
     const features: FeatureMapping[] = [];
     
     items.forEach(item => {
       const currentPath = [...path, item.name];
-      
-      // Update parent tutorial link if current item has one
       const currentParentTutorial = item.tutorialLink || parentTutorialLink;
-      
-      // Only add leaf nodes (items with no children or type === "feature")
       const isLeaf = !item.children || item.children.length === 0;
       
       if (isLeaf) {
-        // Build app links array from the links object
         const appLinks: Array<{ url: string; label: string }> = [];
         
         if (item.links) {
-          // Add primary link first
           if (item.links.primary) {
-            appLinks.push({ 
-              url: item.links.primary, 
-              label: 'Primary' 
-            });
+            appLinks.push({ url: item.links.primary, label: 'Primary' });
           }
           
-          // Add other links (MS, ES, etc.)
           Object.entries(item.links).forEach(([key, value]) => {
             if (key !== 'primary' && value) {
-              appLinks.push({ 
-                url: value, 
-                label: key.toUpperCase() 
-              });
+              appLinks.push({ url: value, label: key.toUpperCase() });
             }
           });
         }
         
-        // Add this item as a feature
         features.push({
           featureName: item.name,
           appPath: currentPath,
@@ -73,7 +60,6 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
         });
       }
       
-      // Recursively process children
       if (item.children && item.children.length > 0) {
         features.push(...buildFeatureMapping(item.children, currentPath, currentParentTutorial));
       }
@@ -84,7 +70,6 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
 
   const allFeatures = buildFeatureMapping(data);
   
-  // Group features by name (case-insensitive)
   const featureGroups: Record<string, FeatureMapping[]> = {};
   allFeatures.forEach(feature => {
     const key = feature.featureName.toLowerCase();
@@ -94,7 +79,6 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
     featureGroups[key].push(feature);
   });
 
-  // Get unique feature names sorted alphabetically (case-insensitive)
   const uniqueFeatureNames = Object.keys(featureGroups)
     .map(key => featureGroups[key][0].featureName)
     .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
@@ -103,164 +87,137 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
     ? featureGroups[selectedFeature.toLowerCase()] || []
     : [];
 
+  const customFilter = (value: string, search: string) => {
+    const normalizedValue = value.toLowerCase();
+    const normalizedSearch = search.toLowerCase();
+    
+    if (normalizedValue.includes(normalizedSearch)) return 1;
+    
+    const searchWords = normalizedSearch.split(' ').filter(word => word.length > 0);
+    const allWordsMatch = searchWords.every(word => normalizedValue.includes(word));
+    
+    return allWordsMatch ? 1 : 0;
+  };
+
   return (
     <div className="max-w-2xl mx-auto space-y-6 bg-white p-6 rounded-lg">
       <div className="text-center">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Search className="w-5 h-5 text-primary" />
-          <h2 className="text-xl font-semibold" style={{ color: '#2262D5' }}>Find Your App</h2>
+          <h2 className="text-2xl font-bold text-foreground">{t('featureFinder.title')}</h2>
         </div>
-        <p className="text-muted-foreground text-sm">
-          Select what you need to do, and we'll show you which app to use.
-        </p>
+        <p className="text-muted-foreground mb-6">{t('featureFinder.description')}</p>
+        
+        <Popover open={open} onOpenChange={(isOpen) => {
+          setOpen(isOpen);
+          if (!isOpen) setHasClosedDropdown(true);
+        }}>
+          <PopoverTrigger asChild>
+            <Button variant="outline" role="combobox" aria-expanded={open} className="w-full justify-between">
+              {selectedFeature || t('featureFinder.selectPlaceholder')}
+              <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-full p-0">
+            <Command filter={customFilter}>
+              <CommandInput placeholder={t('featureFinder.searchPrompt')} />
+              <CommandList>
+                <CommandEmpty>{t('featureFinder.noResults')}</CommandEmpty>
+                <CommandGroup>
+                  {uniqueFeatureNames.map((featureName) => (
+                    <CommandItem
+                      key={featureName}
+                      value={featureName}
+                      onSelect={(currentValue) => {
+                        setSelectedFeature(currentValue === selectedFeature.toLowerCase() ? "" : featureName);
+                        setOpen(false);
+                      }}
+                    >
+                      <Check className={cn("mr-2 h-4 w-4", selectedFeature.toLowerCase() === featureName.toLowerCase() ? "opacity-100" : "opacity-0")} />
+                      {featureName}
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              </CommandList>
+            </Command>
+          </PopoverContent>
+        </Popover>
       </div>
 
-      <div className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-2">
-            What do you need to do?
-          </label>
-          <Popover open={open} onOpenChange={(isOpen) => {
-            setOpen(isOpen);
-            if (!isOpen) setHasClosedDropdown(true);
-          }}>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                role="combobox"
-                aria-expanded={open}
-                className="w-full justify-between"
-              >
-                {selectedFeature || "Select a feature or task..."}
-                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-full p-0" align="start">
-              <Command
-                filter={(value, search) => {
-                  if (!search) return 1;
-                  const searchLower = search.toLowerCase();
-                  const valueLower = value.toLowerCase();
-                  
-                  // First check: simple contains check (catches acronyms in parentheses)
-                  if (valueLower.includes(searchLower)) return 1;
-                  
-                  // Second check: word starts with (better UX for word matching)
-                  const words = valueLower.split(/\s+/);
-                  const hasWordStartingWithSearch = words.some(word => {
-                    // Strip leading punctuation from the word
-                    const cleanedWord = word.replace(/^[^\w]+/, '');
-                    return cleanedWord.startsWith(searchLower);
-                  });
-                  
-                  return hasWordStartingWithSearch ? 1 : 0;
-                }}
-              >
-                <CommandInput placeholder="Search features..." />
-                <CommandList>
-                  <CommandEmpty>No feature found.</CommandEmpty>
-                  <CommandGroup>
-                    {uniqueFeatureNames.map((feature) => (
-                      <CommandItem
-                        key={feature}
-                        value={feature}
-                        onSelect={(currentValue) => {
-                          setSelectedFeature(currentValue === selectedFeature ? "" : currentValue);
-                          setOpen(false);
-                        }}
-                      >
-                        <Check
-                          className={cn(
-                            "mr-2 h-4 w-4",
-                            selectedFeature === feature ? "opacity-100" : "opacity-0"
-                          )}
-                        />
-                        {feature}
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                </CommandList>
-              </Command>
-            </PopoverContent>
-          </Popover>
-        </div>
+      {!selectedFeature && hasClosedDropdown && (
+        <Alert>
+          <AlertDescription>{t('featureFinder.selectPlaceholder')}</AlertDescription>
+        </Alert>
+      )}
 
-        {hasClosedDropdown && (
-          <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950 dark:border-blue-800">
-            <AlertDescription className="text-sm text-foreground">
-              <strong>Can't find what you're looking for?</strong>
-              <ol className="mt-2 ml-4 list-decimal space-y-1">
-                <li>Go over the list and look for similar names. E.G. Teacher's emails are listed as "Staff directory".</li>
-                <li>Request missing information via the feedback form linked at the top.</li>
-              </ol>
-            </AlertDescription>
-          </Alert>
-        )}
-
-        {selectedFeature && selectedFeatureMappings.length > 0 && (
-          <Card variant="default" className="border-2 border-primary/20">
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2 text-headline">
-                <span className="text-primary">→</span>
-                Use {selectedFeatureMappings.length === 1 ? 'this app' : 'these apps'}:
-              </CardTitle>
+      {selectedFeature && selectedFeatureMappings.length > 0 && (
+        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader className="bg-primary text-white rounded-t-lg">
+              <CardTitle className="text-xl">{selectedFeature}</CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {selectedFeatureMappings.map((mapping, index) => {
-                  const colors = ['#7346C3', '#008995', '#2262D5'];
-                  const bgColor = colors[index % colors.length];
-                  
-                  return (
-                    <div key={`${mapping.appPath.join('-')}-${index}`} className="p-4 rounded-xl shadow-sm space-y-3" style={{ backgroundColor: bgColor, color: 'white' }}>
-                      {/* App Path */}
-                      <h3 className="font-bold text-lg">
-                        {mapping.appPath.join(' > ')}
-                      </h3>
+            <CardContent className="p-6 space-y-4">
+              {selectedFeatureMappings.map((featureMapping, idx) => (
+                <div key={idx} className="pb-4 last:pb-0 border-b last:border-b-0">
+                  <div className="text-sm text-muted-foreground mb-3">{t('featureFinder.availableIn')}:</div>
+                  <div className="flex items-center gap-2 mb-3 text-foreground">
+                    {featureMapping.appPath.map((app, i) => (
+                      <span key={i} className="flex items-center">
+                        <span className="font-medium">{app}</span>
+                        {i < featureMapping.appPath.length - 1 && <span className="mx-2 text-muted-foreground">›</span>}
+                      </span>
+                    ))}
+                  </div>
+
+                  {featureMapping.appLinks.length > 0 && (
+                    <div className="space-y-2">
+                      <a href={featureMapping.appLinks[0].url} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline inline-flex items-center gap-1">
+                        {t('featureFinder.goThere')}
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
                       
-                      {/* Links Section - Column Layout */}
-                      <div className="flex flex-col gap-2 mt-3">
-                        {/* Tutorial Link - Show own tutorial or parent tutorial if no direct links */}
-                        {(mapping.tutorialLink || (mapping.appLinks.length === 0 && mapping.parentTutorialLink)) && (
-                          <a 
-                            href={mapping.tutorialLink || mapping.parentTutorialLink} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between bg-white/20 hover:bg-white/30 px-3 py-2 rounded transition-colors"
-                          >
-                            <span className="text-sm font-medium">How to access the app</span>
-                            <ExternalLink className="w-4 h-4" />
-                          </a>
+                      {featureMapping.appLinks.length > 1 && (
+                        <div className="flex flex-wrap gap-2 mt-2">
+                          {featureMapping.appLinks.slice(1).map((link, linkIdx) => (
+                            <a key={linkIdx} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-secondary text-secondary-foreground rounded hover:bg-secondary/80 transition-colors">
+                              {link.label}
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {(featureMapping.tutorialLink || featureMapping.parentTutorialLink) && (
+                    <div className="mt-4 pt-4 border-t">
+                      <h4 className="font-semibold mb-2 text-sm">{t('featureFinder.tutorial')}:</h4>
+                      <div className="space-y-2">
+                        {featureMapping.tutorialLink && (
+                          <div>
+                            <span className="text-xs text-muted-foreground">{t('featureFinder.tutorial')}:</span>
+                            <a href={featureMapping.tutorialLink} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline block">
+                              {featureMapping.tutorialLink}
+                            </a>
+                          </div>
                         )}
-                        
-                        {/* App Links */}
-                        {mapping.appLinks.length > 0 && (
-                          <>
-                            {mapping.appLinks.map((link, linkIndex) => (
-                              <a 
-                                key={linkIndex}
-                                href={link.url} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-between bg-white/20 hover:bg-white/30 px-3 py-2 rounded transition-colors"
-                              >
-                                <span className="text-sm font-medium">
-                                  Go there {link.label !== 'Primary' ? `(${link.label})` : ''}
-                                </span>
-                                <ExternalLink className="w-4 h-4" />
-                              </a>
-                            ))}
-                          </>
+                        {featureMapping.parentTutorialLink && (
+                          <div>
+                            <span className="text-xs text-muted-foreground">{t('featureFinder.parentTutorial')}:</span>
+                            <a href={featureMapping.parentTutorialLink} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline block">
+                              {featureMapping.parentTutorialLink}
+                            </a>
+                          </div>
                         )}
                       </div>
                     </div>
-                  );
-                })}
-              </div>
+                  )}
+                </div>
+              ))}
             </CardContent>
           </Card>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

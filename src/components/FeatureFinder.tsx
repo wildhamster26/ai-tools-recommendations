@@ -197,7 +197,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                           <div>
                             <span className="text-xs text-muted-foreground">{t('featureFinder.tutorial')}:</span>
                             <a href={featureMapping.tutorialLink} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline block">
-                              {featureMapping.tutorialLink}
+                              {t('featureFinder.goThere')}
                             </a>
                           </div>
                         )}
@@ -205,7 +205,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                           <div>
                             <span className="text-xs text-muted-foreground">{t('featureFinder.parentTutorial')}:</span>
                             <a href={featureMapping.parentTutorialLink} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline block">
-                              {featureMapping.parentTutorialLink}
+                              {t('featureFinder.goThere')}
                             </a>
                           </div>
                         )}

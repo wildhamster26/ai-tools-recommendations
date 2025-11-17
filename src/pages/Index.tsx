@@ -5,8 +5,10 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { TreePine, Search } from "lucide-react";
 import { appsData } from "@/data/appsData";
 import wabLogo from "@/assets/wab-logo-horizontal.png";
+import { useTranslation } from "react-i18next";
 
 const Index = () => {
+  const { t } = useTranslation('common');
 
   return (
     <div className="min-h-screen bg-gradient-bg">
@@ -25,7 +27,7 @@ const Index = () => {
               rel="noopener noreferrer"
               className="hover:text-foreground transition-colors underline"
             >
-              Please take a minute to help improve this app
+              {t('feedback.prompt')}
             </a>
           </p>
         </div>
@@ -40,11 +42,11 @@ const Index = () => {
           <TabsList className="grid w-full grid-cols-2 mb-8">
             <TabsTrigger value="finder" className="flex items-center gap-2">
               <Search className="w-4 h-4" />
-              <span className="hidden md:inline">Feature Finder</span>
+              <span className="hidden md:inline">{t('navigation.featureFinder')}</span>
             </TabsTrigger>
             <TabsTrigger value="tree" className="flex items-center gap-2">
               <TreePine className="w-4 h-4" />
-              <span className="hidden md:inline">Decision Tree</span>
+              <span className="hidden md:inline">{t('navigation.decisionTree')}</span>
             </TabsTrigger>
           </TabsList>
           

@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DecisionTree } from "@/components/DecisionTree";
 import { FeatureFinder } from "@/components/FeatureFinder";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { TreePine, Search } from "lucide-react";
 import { appsData } from "@/data/appsData";
 import wabLogo from "@/assets/wab-logo-horizontal.png";
@@ -10,6 +11,11 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-bg">
       <div className="container mx-auto px-4 py-8">
+        {/* Language Switcher */}
+        <div className="flex justify-end mb-4">
+          <LanguageSwitcher />
+        </div>
+
         {/* Feedback Link */}
         <div className="text-center mb-4">
           <p className="text-sm text-muted-foreground">

@@ -4,7 +4,7 @@ import { FeatureFinder } from "@/components/FeatureFinder";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { TreePine, Search } from "lucide-react";
 import { appsData } from "@/data/appsData";
-import wabLogo from "@/assets/wab-logo-horizontal.png";
+import wabLogo from "@/assets/WAB Acronym_FullC_vertical.png";
 import { useTranslation } from "react-i18next";
 
 const Index = () => {
@@ -34,7 +34,7 @@ const Index = () => {
 
         {/* Logo */}
         <div className="flex justify-center mb-8">
-          <img src={wabLogo} alt={t("common.wabLogo")} className="h-16 w-auto" />
+          <img src={wabLogo} alt={t("common.wabLogo")} className="h-16 w-auto rotate-90" />
         </div>
 
         {/* Main Content with Tabs */}

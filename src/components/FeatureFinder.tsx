@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AppItem } from "@/data/appsData";
+import { AppItem, AppLink } from "@/data/appsData";
 import { useTranslation } from "react-i18next";
 
 interface FeatureFinderProps {
@@ -37,7 +37,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   };
 
   // Build a flat list of only leaf features with their app paths
-  const buildFeatureMapping = (items: AppItem[], path: string[] = [], parentTutorialLink?: string): FeatureMapping[] => {
+  const buildFeatureMapping = (items: AppItem[], path: string[] = [], parentTutorialLink?: string, parentLinks?: AppLink): FeatureMapping[] => {
     const features: FeatureMapping[] = [];
     
     items.forEach(item => {
@@ -47,6 +47,9 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
       // Update parent tutorial link if current item has one
       const currentParentTutorial = item.tutorialLink || parentTutorialLink;
       
+      // Merge parent links with current item's links (current item takes precedence)
+      const currentParentLinks = item.links || parentLinks;
+      
       // Only add leaf nodes (items with no children or type === "feature")
       const isLeaf = !item.children || item.children.length === 0;
       
@@ -54,17 +57,20 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
         // Build app links array from the links object
         const appLinks: Array<{ url: string; label: string }> = [];
         
-        if (item.links) {
+        // Use current item's links if available, otherwise use parent links
+        const linksToUse = item.links || parentLinks;
+        
+        if (linksToUse) {
           // Add primary link first
-          if (item.links.primary) {
+          if (linksToUse.primary) {
             appLinks.push({ 
-              url: item.links.primary, 
+              url: linksToUse.primary, 
               label: 'Primary' 
             });
           }
           
           // Add other links (MS, ES, etc.)
-          Object.entries(item.links).forEach(([key, value]) => {
+          Object.entries(linksToUse).forEach(([key, value]) => {
             if (key !== 'primary' && value) {
               appLinks.push({ 
                 url: value, 
@@ -86,7 +92,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
       
       // Recursively process children
       if (item.children && item.children.length > 0) {
-        features.push(...buildFeatureMapping(item.children, currentPath, currentParentTutorial));
+        features.push(...buildFeatureMapping(item.children, currentPath, currentParentTutorial, currentParentLinks));
       }
     });
     
@@ -231,8 +237,8 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                       
                       {/* Links Section - Column Layout */}
                       <div className="flex flex-col gap-2 mt-3">
-                        {/* Tutorial Link - Show own tutorial or parent tutorial if no direct links */}
-                        {(mapping.tutorialLink || (mapping.appLinks.length === 0 && mapping.parentTutorialLink)) && (
+                        {/* Tutorial Link - Show own tutorial or parent tutorial */}
+                        {(mapping.tutorialLink || mapping.parentTutorialLink) && (
                           <a 
                             href={mapping.tutorialLink || mapping.parentTutorialLink} 
                             target="_blank" 

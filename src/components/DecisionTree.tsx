@@ -27,6 +27,22 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
     setSelectedPath(newPath);
   };
 
+  // Calculate the depth of the current level being displayed
+  // This is the number of items in the path that have children
+  const getCurrentLevelDepth = (): number => {
+    let depth = 0;
+    let current = data;
+    for (const index of selectedPath) {
+      if (current[index]?.children) {
+        current = current[index].children!;
+        depth++;
+      } else {
+        break;
+      }
+    }
+    return depth;
+  };
+
   const getCurrentLevel = (): AppItem[] => {
     let current = data;
     for (const index of selectedPath) {
@@ -94,7 +110,8 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {currentLevel.map((item, index) => {
-                const isSelected = selectedPath[selectedPath.length - 1] === index;
+                const currentDepth = getCurrentLevelDepth();
+                const isSelected = selectedPath[currentDepth] === index;
                 const hasChildren = item.children && item.children.length > 0;
                 
                 return (
@@ -102,7 +119,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                     key={item.name}
                     variant={isSelected ? "default" : "outline"}
                     className="justify-between h-auto py-3 px-4"
-                    onClick={() => handleSelect(selectedPath.length, index)}
+                    onClick={() => handleSelect(getCurrentLevelDepth(), index)}
                   >
                     <span className="text-left flex-1">{translateName(item.name)}</span>
                     <div className="flex items-center gap-2">

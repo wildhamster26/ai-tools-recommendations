@@ -13,7 +13,7 @@ export interface AppItem {
 
 export const appsData: AppItem[] = [
   {
-    "name": "Single Sign On",
+    "name": "apps.singleSignOn",
     "tutorialLink": "https://resources.finalsite.net/images/v1633930084/wabedu/qhzna2q85quvtmkbhnpx/ParentSSOProcessFlow.pdf",
     "links": {
       "primary": "https://myapps.microsoft.com/"
@@ -21,14 +21,14 @@ export const appsData: AppItem[] = [
     "type": "category",
     "children": [
       {
-        "name": "WAB Learns",
+        "name": "apps.wabLearns",
         "links": {
           "primary": "https://learn.wab.edu/learn"
         },
         "type": "app",
         "children": [
           {
-            "name": "Library",
+            "name": "apps.library",
             "links": {
               "primary": "https://learn.wab.edu/ws/libtech"
             },
@@ -37,45 +37,45 @@ export const appsData: AppItem[] = [
         ]
       },
       {
-        "name": "Parent Portal",
+        "name": "apps.parentPortal",
         "links": {
           "primary": "https://parents.wab-edu.cn/"
         },
         "type": "app",
         "children": [
-          { "name": "calendars", "links": { "primary": "https://parents.wab-edu.cn/get-involved/calendars" }, "type": "feature" },
-          { "name": "policies", "links": { "primary": "https://parents.wab-edu.cn/information/policies" }, "type": "feature" },
-          { "name": "staff directory", "links": { "primary": "https://parents.wab-edu.cn/daily-life/staff-directory" }, "type": "feature" },
-          { "name": "health info", "links": { "primary": "https://parents.wab-edu.cn/daily-life/health-service" }, "type": "feature" },
-          { "name": "WAB Weekly", "links": { "primary": "https://parents.wab-edu.cn/wab-weekly" }, "type": "feature" },
-          { "name": "special email archive", "links": { "primary": "https://parents.wab-edu.cn/latest-news/special-email-archives" }, "type": "feature" },
-          { "name": "attendance", "links": { "primary": "https://parents.wab-edu.cn/daily-life/attendance" }, "type": "feature" }
+          { "name": "apps.calendars", "links": { "primary": "https://parents.wab-edu.cn/get-involved/calendars" }, "type": "feature" },
+          { "name": "apps.policies", "links": { "primary": "https://parents.wab-edu.cn/information/policies" }, "type": "feature" },
+          { "name": "apps.staffDirectory", "links": { "primary": "https://parents.wab-edu.cn/daily-life/staff-directory" }, "type": "feature" },
+          { "name": "apps.healthInfo", "links": { "primary": "https://parents.wab-edu.cn/daily-life/health-service" }, "type": "feature" },
+          { "name": "apps.wabWeekly", "links": { "primary": "https://parents.wab-edu.cn/wab-weekly" }, "type": "feature" },
+          { "name": "apps.specialEmailArchive", "links": { "primary": "https://parents.wab-edu.cn/latest-news/special-email-archives" }, "type": "feature" },
+          { "name": "apps.attendance", "links": { "primary": "https://parents.wab-edu.cn/daily-life/attendance" }, "type": "feature" }
         ]
       },
       {
-        "name": "MyTime (HS)",
+        "name": "apps.myTimeHS",
         "type": "app",
         "children": [
-          { "name": "class feedback", "type": "feature" },
-          { "name": "assignments", "type": "feature" },
-          { "name": "reports", "type": "feature" },
-          { "name": "timetables", "type": "feature" }
+          { "name": "apps.classFeedback", "type": "feature" },
+          { "name": "apps.assignments", "type": "feature" },
+          { "name": "apps.reports", "type": "feature" },
+          { "name": "apps.timetables", "type": "feature" }
         ]
       },
       {
-        "name": "Vidigami",
+        "name": "apps.vidigami",
         "type": "app",
         "children": [
-          { "name": "photos sharing platform", "links": { "primary": "https://accounts.vidigami.com/" }, "type": "feature" },
-          { "name": "albums", "type": "feature" }
+          { "name": "apps.photosSharingPlatform", "links": { "primary": "https://accounts.vidigami.com/" }, "type": "feature" },
+          { "name": "apps.albums", "type": "feature" }
         ]
       },
       {
-        "name": "PickATime",
+        "name": "apps.pickATime",
         "type": "app",
         "children": [
           {
-            "name": "parent, student, teacher conferences booking system",
+            "name": "apps.parentStudentTeacherConferences",
             "links": {
               "MS": "https://pickatime.com/ui/events?azuressodone=on&vendorID=11603306",
               "ES": "https://pickatime.com/ui/events?azuressodone=on&vendorID=11606952"
@@ -85,58 +85,58 @@ export const appsData: AppItem[] = [
         ]
       },
       {
-        "name": "SchoolsBuddy",
+        "name": "apps.schoolsBuddy",
         "type": "app",
         "children": [
-          { "name": "WABX sports and activity sign-up (ASA)", "links": { "primary": "https://wabx.schoolsbuddy.cn/" }, "type": "feature" }
+          { "name": "apps.wabxSportsAndActivity", "links": { "primary": "https://wabx.schoolsbuddy.cn/" }, "type": "feature" }
         ]
       },
       {
-        "name": "PowerSchool",
+        "name": "apps.powerSchool",
         "type": "app",
         "children": [
-          { "name": "portal", "links": { "primary": "https://ps.wab-edu.cn/" }, "type": "feature" }
+          { "name": "apps.portal", "links": { "primary": "https://ps.wab-edu.cn/" }, "type": "feature" }
         ]
       }
     ]
   },
   {
-    "name": "WAB Mobile Connect",
+    "name": "apps.wabMobileConnect",
     "tutorialLink": "https://www.wab-edu.cn/wab-mobile-connect",
     "type": "app",
     "children": [
-      { "name": "events", "type": "feature" },
-      { "name": "student absences", "type": "feature" },
-      { "name": "bus changes", "type": "feature" },
-      { "name": "report cards", "type": "feature" },
-      { "name": "trip permissions", "type": "feature" },
-      { "name": "health info", "type": "feature" },
-      { "name": "parent ID cards", "type": "feature" },
-      { "name": "staff directory", "type": "feature" },
-      { "name": "WAB Weekly", "type": "feature" },
-      { "name": "special email archive", "type": "feature" },
-      { "name": "MAP results", "type": "feature" }
+      { "name": "apps.events", "type": "feature" },
+      { "name": "apps.studentAbsences", "type": "feature" },
+      { "name": "apps.busChanges", "type": "feature" },
+      { "name": "apps.reportCards", "type": "feature" },
+      { "name": "apps.tripPermissions", "type": "feature" },
+      { "name": "apps.healthInfo", "type": "feature" },
+      { "name": "apps.parentIDCards", "type": "feature" },
+      { "name": "apps.staffDirectory", "type": "feature" },
+      { "name": "apps.wabWeekly", "type": "feature" },
+      { "name": "apps.specialEmailArchive", "type": "feature" },
+      { "name": "apps.mapResults", "type": "feature" }
     ]
   },
   {
-    "name": "Toddle (ES + MS)",
+    "name": "apps.toddleESMS",
     "tutorialLink": "https://learn.wab.edu/EdTech/Parents/Toddle",
     "links": { "primary": "https://web.toddleapp.cn/" },
     "type": "app",
     "children": [
-      { "name": "classroom learning", "type": "feature" },
-      { "name": "activities", "type": "feature" },
-      { "name": "assignments", "type": "feature" }
+      { "name": "apps.classroomLearning", "type": "feature" },
+      { "name": "apps.activities", "type": "feature" },
+      { "name": "apps.assignments", "type": "feature" }
     ]
   },
   {
-    "name": "Sodexo",
+    "name": "apps.sodexo",
     "tutorialLink": "https://parents.wab-edu.cn/daily-life/food-service",
     "type": "app",
     "children": [
-      { "name": "top up", "type": "feature" },
-      { "name": "menu", "type": "feature" },
-      { "name": "nutrition", "type": "feature" }
+      { "name": "apps.topUp", "type": "feature" },
+      { "name": "apps.menu", "type": "feature" },
+      { "name": "apps.nutrition", "type": "feature" }
     ]
   }
 ];

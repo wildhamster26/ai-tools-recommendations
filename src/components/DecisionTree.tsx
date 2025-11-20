@@ -3,13 +3,23 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { AppItem } from "@/data/appsData";
+import { useTranslation } from "react-i18next";
 
 interface DecisionTreeProps {
   data: AppItem[];
 }
 
 export const DecisionTree = ({ data }: DecisionTreeProps) => {
+  const { t } = useTranslation();
   const [selectedPath, setSelectedPath] = useState<number[]>([]);
+
+  // Helper function to translate app/item names
+  const translateName = (name: string): string => {
+    if (name.startsWith("apps.")) {
+      return t(name);
+    }
+    return name;
+  };
 
   const handleSelect = (level: number, index: number) => {
     const newPath = selectedPath.slice(0, level);
@@ -62,9 +72,9 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
   const parentApp = getParentApp();
   
   // Check if we're viewing children of special apps that should always show parent links
-  const specialApps = ['toddle', 'sodexo', 'wab mobile connect'];
+  const specialApps = ['apps.toddleESMS', 'apps.sodexo', 'apps.wabMobileConnect'];
   const isSpecialAppChild = parentApp && specialApps.some(name => 
-    parentApp.name.toLowerCase().includes(name)
+    parentApp.name === name
   );
   
   // Check if selected item has exactly one child
@@ -74,13 +84,13 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
     <div className="max-w-4xl mx-auto space-y-6">
       <Card className="bg-white shadow-lg">
         <CardHeader className="text-center bg-primary text-white rounded-t-lg">
-          <CardTitle className="text-2xl">WAB Apps</CardTitle>
+          <CardTitle className="text-2xl">{t("common.wabApps")}</CardTitle>
         </CardHeader>
         <CardContent className="p-6 space-y-6">
           {/* Current Level Selection */}
           <div>
             <h3 className="text-lg font-semibold mb-3 text-foreground">
-              {selectedPath.length === 0 ? 'Select a category or app:' : 'Select an option:'}
+              {selectedPath.length === 0 ? t("common.selectCategoryOrApp") : t("common.selectOption")}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {currentLevel.map((item, index) => {
@@ -94,7 +104,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                     className="justify-between h-auto py-3 px-4"
                     onClick={() => handleSelect(selectedPath.length, index)}
                   >
-                    <span className="text-left flex-1">{item.name}</span>
+                    <span className="text-left flex-1">{translateName(item.name)}</span>
                     <div className="flex items-center gap-2">
                       {item.links?.primary && (
                         <ExternalLink 
@@ -116,7 +126,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
           {/* Selected Path Breadcrumb */}
           {selectedPath.length > 0 && (
             <div className="border-t pt-4">
-              <p className="text-sm text-muted-foreground mb-2">Current path:</p>
+              <p className="text-sm text-muted-foreground mb-2">{t("common.currentPath")}</p>
               <div className="flex flex-wrap gap-2 items-center">
                 {selectedPath.map((itemIndex, level) => {
                   let items = data;
@@ -136,7 +146,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                         onClick={() => setSelectedPath(selectedPath.slice(0, level + 1))}
                         className="text-primary hover:text-primary/80"
                       >
-                        {item.name}
+                        {translateName(item.name)}
                       </Button>
                       {level < selectedPath.length - 1 && <ChevronRight className="w-4 h-4 text-muted-foreground" />}
                     </div>
@@ -149,7 +159,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
           {/* Selected Item Details */}
           {selectedItem && (
             <div className="border-t pt-4 space-y-3">
-              <h3 className="text-lg font-semibold text-foreground">Details:</h3>
+              <h3 className="text-lg font-semibold text-foreground">{t("common.details")}</h3>
               
               {/* Show parent app links if viewing children of special apps */}
               {isSpecialAppChild && parentApp && (
@@ -162,7 +172,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                         rel="noopener noreferrer"
                         className="text-primary hover:underline flex items-center gap-1"
                       >
-                        How to access the app <ExternalLink className="w-3 h-3" />
+                        {t("common.howToAccessApp")} <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
                   )}
@@ -178,7 +188,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                             rel="noopener noreferrer"
                             className="text-primary hover:underline flex items-center gap-1"
                           >
-                            {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
+                            {key === 'primary' ? t("common.goThere") : `${t("common.goThere")} (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
                           </a>
                         ))}
                       </div>
@@ -198,7 +208,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                         rel="noopener noreferrer"
                         className="text-primary hover:underline flex items-center gap-1"
                       >
-                        How to access the app <ExternalLink className="w-3 h-3" />
+                        {t("common.howToAccessApp")} <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
                   )}
@@ -206,7 +216,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                   {/* Show single child's links if it has only one child */}
                   {singleChild?.links && Object.keys(singleChild.links).length > 0 && (
                     <div>
-                      <p className="text-sm text-muted-foreground mb-1">{singleChild.name}:</p>
+                      <p className="text-sm text-muted-foreground mb-1">{translateName(singleChild.name)}:</p>
                       <div className="space-y-1">
                         {Object.entries(singleChild.links).map(([key, url]) => (
                           <a 
@@ -216,7 +226,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                             rel="noopener noreferrer"
                             className="text-primary hover:underline flex items-center gap-1"
                           >
-                            {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
+                            {key === 'primary' ? t("common.goThere") : `${t("common.goThere")} (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
                           </a>
                         ))}
                       </div>
@@ -235,7 +245,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                             rel="noopener noreferrer"
                             className="text-primary hover:underline flex items-center gap-1"
                           >
-                            {key === 'primary' ? 'Go there' : `Go there (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
+                            {key === 'primary' ? t("common.goThere") : `${t("common.goThere")} (${key.toUpperCase()})`} <ExternalLink className="w-3 h-3" />
                           </a>
                         ))}
                       </div>
@@ -254,7 +264,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                 onClick={() => setSelectedPath([])}
                 className="w-full"
               >
-                Start Over
+                {t("common.startOver")}
               </Button>
             </div>
           )}

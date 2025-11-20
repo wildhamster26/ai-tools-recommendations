@@ -8,6 +8,7 @@ import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AppItem } from "@/data/appsData";
+import { useTranslation } from "react-i18next";
 
 interface FeatureFinderProps {
   data: AppItem[];
@@ -22,16 +23,26 @@ interface FeatureMapping {
 }
 
 export const FeatureFinder = ({ data }: FeatureFinderProps) => {
+  const { t } = useTranslation();
   const [selectedFeature, setSelectedFeature] = useState<string>("");
   const [open, setOpen] = useState(false);
   const [hasClosedDropdown, setHasClosedDropdown] = useState(false);
+
+  // Helper function to translate app/item names
+  const translateName = (name: string): string => {
+    if (name.startsWith("apps.")) {
+      return t(name);
+    }
+    return name;
+  };
 
   // Build a flat list of only leaf features with their app paths
   const buildFeatureMapping = (items: AppItem[], path: string[] = [], parentTutorialLink?: string): FeatureMapping[] => {
     const features: FeatureMapping[] = [];
     
     items.forEach(item => {
-      const currentPath = [...path, item.name];
+      const translatedName = translateName(item.name);
+      const currentPath = [...path, translatedName];
       
       // Update parent tutorial link if current item has one
       const currentParentTutorial = item.tutorialLink || parentTutorialLink;
@@ -65,7 +76,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
         
         // Add this item as a feature
         features.push({
-          featureName: item.name,
+          featureName: translatedName,
           appPath: currentPath,
           tutorialLink: item.tutorialLink,
           parentTutorialLink: currentParentTutorial,
@@ -108,17 +119,17 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
       <div className="text-center">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Search className="w-5 h-5 text-primary" />
-          <h2 className="text-xl font-semibold" style={{ color: '#2262D5' }}>Find Your App</h2>
+          <h2 className="text-xl font-semibold" style={{ color: '#2262D5' }}>{t("common.findYourApp")}</h2>
         </div>
         <p className="text-muted-foreground text-sm">
-          Select what you need to do, and we'll show you which app to use.
+          {t("common.selectWhatYouNeed")}
         </p>
       </div>
 
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-foreground mb-2">
-            What do you need to do?
+            {t("common.whatDoYouNeed")}
           </label>
           <Popover open={open} onOpenChange={(isOpen) => {
             setOpen(isOpen);
@@ -131,7 +142,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                 aria-expanded={open}
                 className="w-full justify-between"
               >
-                {selectedFeature || "Select a feature or task..."}
+                {selectedFeature || t("common.selectFeatureOrTask")}
                 <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
               </Button>
             </PopoverTrigger>
@@ -156,9 +167,9 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                   return hasWordStartingWithSearch ? 1 : 0;
                 }}
               >
-                <CommandInput placeholder="Search features..." />
+                <CommandInput placeholder={t("common.searchFeatures")} />
                 <CommandList>
-                  <CommandEmpty>No feature found.</CommandEmpty>
+                  <CommandEmpty>{t("common.noFeatureFound")}</CommandEmpty>
                   <CommandGroup>
                     {uniqueFeatureNames.map((feature) => (
                       <CommandItem
@@ -188,10 +199,10 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
         {hasClosedDropdown && (
           <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950 dark:border-blue-800">
             <AlertDescription className="text-sm text-foreground">
-              <strong>Can't find what you're looking for?</strong>
+              <strong>{t("common.cantFindWhatYoureLookingFor")}</strong>
               <ol className="mt-2 ml-4 list-decimal space-y-1">
-                <li>Go over the list and look for similar names. E.G. Teacher's emails are listed as "Staff directory".</li>
-                <li>Request missing information via the feedback form linked at the top.</li>
+                <li>{t("common.goOverList")}</li>
+                <li>{t("common.requestMissingInfo")}</li>
               </ol>
             </AlertDescription>
           </Alert>
@@ -202,7 +213,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2 text-headline">
                 <span className="text-primary">→</span>
-                Use {selectedFeatureMappings.length === 1 ? 'this app' : 'these apps'}:
+                {selectedFeatureMappings.length === 1 ? t("common.useThisApp") : t("common.useTheseApps")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -228,7 +239,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                             rel="noopener noreferrer"
                             className="flex items-center justify-between bg-white/20 hover:bg-white/30 px-3 py-2 rounded transition-colors"
                           >
-                            <span className="text-sm font-medium">How to access the app</span>
+                            <span className="text-sm font-medium">{t("common.howToAccessApp")}</span>
                             <ExternalLink className="w-4 h-4" />
                           </a>
                         )}
@@ -245,7 +256,7 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
                                 className="flex items-center justify-between bg-white/20 hover:bg-white/30 px-3 py-2 rounded transition-colors"
                               >
                                 <span className="text-sm font-medium">
-                                  Go there {link.label !== 'Primary' ? `(${link.label})` : ''}
+                                  {t("common.goThere")} {link.label !== 'Primary' ? `(${link.label})` : ''}
                                 </span>
                                 <ExternalLink className="w-4 h-4" />
                               </a>

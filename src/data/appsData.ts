@@ -56,10 +56,10 @@ export const appsData: AppItem[] = [
         "name": "apps.myTimeHS",
         "type": "app",
         "children": [
-          { "name": "apps.classFeedback", "type": "feature" },
-          { "name": "apps.assignments", "type": "feature" },
-          { "name": "apps.reports", "type": "feature" },
-          { "name": "apps.timetables", "type": "feature" }
+          { "name": "apps.classFeedback", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
+          { "name": "apps.assignments", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
+          { "name": "apps.reports", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
+          { "name": "apps.timetables", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" }
         ]
       },
       {
@@ -67,7 +67,7 @@ export const appsData: AppItem[] = [
         "type": "app",
         "children": [
           { "name": "apps.photosSharingPlatform", "links": { "primary": "https://accounts.vidigami.com/" }, "type": "feature" },
-          { "name": "apps.albums", "type": "feature" }
+          { "name": "apps.albums", "links": { "primary": "https://accounts.vidigami.com/" },  "type": "feature" }
         ]
       },
       {
@@ -77,8 +77,8 @@ export const appsData: AppItem[] = [
           {
             "name": "apps.parentStudentTeacherConferences",
             "links": {
-              "MS": "https://pickatime.com/ui/events?azuressodone=on&vendorID=11603306",
-              "ES": "https://pickatime.com/ui/events?azuressodone=on&vendorID=11606952"
+              "MS": "https://pickatime.com/ui/events?vendorID=11603306",
+              "ES": "https://pickatime.com/ui/events?vendorID=11606952",
             },
             "type": "feature"
           }

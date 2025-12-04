@@ -29,8 +29,8 @@
   },
   "apps": {
     "singleSignOn": "My Apps (SSO)",
-    "wabLearns": "WAB Learns",
-    "library": "Library",
+    "wabLearns": "WAB Learns (no log in necessary)",
+    "library": "Library (no log in necessary)",
     "parentPortal": "Parent Portal",
     "calendars": "calendars",
     "policies": "policies",

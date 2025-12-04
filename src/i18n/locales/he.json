@@ -29,8 +29,8 @@
   },
   "apps": {
     "singleSignOn": "האפליקציות שלי (SSO)",
-    "wabLearns": "WAB לומדים",
-    "library": "ספרייה",
+    "wabLearns": "WAB לומדים (אין צורך בהתחברות)",
+    "library": "ספרייה (אין צורך בהתחברות)",
     "parentPortal": "פורטל הורים",
     "calendars": "לוחות שנה",
     "policies": "מדיניות",

@@ -29,8 +29,8 @@
   },
   "apps": {
     "singleSignOn": "マイアプリ (SSO)",
-    "wabLearns": "WAB学習",
-    "library": "図書館",
+    "wabLearns": "WAB学習（ログイン不要）",
+    "library": "図書館（ログイン不要）",
     "parentPortal": "保護者ポータル",
     "calendars": "カレンダー",
     "policies": "ポリシー",

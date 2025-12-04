@@ -42,7 +42,7 @@
     "myTimeHS": "MyTime (고등학교)",
     "classFeedback": "수업 피드백 (중학교는 Toddle Gradebook, 고등학교는 MyTime)",
     "assignments": "과제",
-    "timetables": "시간표",
+    "timetables": "시간표 (중학교는 Toddle, 고등학교는 MyTime, 중학교-고등학교는 WAB Mobile Connect)",
     "vidigami": "Vidigami",
     "photosSharingPlatform": "사진 공유 플랫폼",
     "albums": "앨범",

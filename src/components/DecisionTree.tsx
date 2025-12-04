@@ -118,11 +118,11 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                   <Button
                     key={item.name}
                     variant={isSelected ? "default" : "outline"}
-                    className="justify-between h-auto py-3 px-4"
+                    className="justify-between h-auto py-3 px-4 whitespace-normal text-left"
                     onClick={() => handleSelect(getCurrentLevelDepth(), index)}
                   >
-                    <span className="text-left flex-1">{translateName(item.name)}</span>
-                    <div className="flex items-center gap-2">
+                    <span className="text-left flex-1 min-w-0 break-words">{translateName(item.name)}</span>
+                    <div className="flex items-center gap-2 flex-shrink-0 ml-2">
                       {item.links?.primary && (
                         <ExternalLink 
                           className="w-4 h-4" 
@@ -161,11 +161,11 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                         variant="ghost"
                         size="sm"
                         onClick={() => setSelectedPath(selectedPath.slice(0, level + 1))}
-                        className="text-primary hover:text-primary/80"
+                        className="text-primary hover:text-primary/80 whitespace-normal h-auto py-1 px-2 text-left"
                       >
                         {translateName(item.name)}
                       </Button>
-                      {level < selectedPath.length - 1 && <ChevronRight className="w-4 h-4 text-muted-foreground" />}
+                      {level < selectedPath.length - 1 && <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0" />}
                     </div>
                   );
                 })}

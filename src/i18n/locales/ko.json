@@ -38,7 +38,7 @@
     "healthInfo": "건강 정보",
     "wabWeekly": "WAB 주간",
     "specialEmailArchive": "특별 이메일 아카이브",
-    "attendance": "출석",
+    "attendance": "출석 (중학교는 Toddle, 고등학교는 MyTime, 초등학교는 PowerSchool)",
     "myTimeHS": "MyTime (고등학교)",
     "classFeedback": "수업 피드백",
     "assignments": "과제",

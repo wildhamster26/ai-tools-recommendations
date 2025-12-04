@@ -49,7 +49,7 @@ export const appsData: AppItem[] = [
           { "name": "apps.healthInfo", "links": { "primary": "https://parents.wab-edu.cn/daily-life/health-service" }, "type": "feature" },
           { "name": "apps.wabWeekly", "links": { "primary": "https://parents.wab-edu.cn/wab-weekly" }, "type": "feature" },
           { "name": "apps.specialEmailArchive", "links": { "primary": "https://parents.wab-edu.cn/latest-news/special-email-archives" }, "type": "feature" },
-          { "name": "apps.attendance", "links": { "primary": "https://parents.wab-edu.cn/daily-life/attendance" }, "type": "feature" }
+          { "name": "apps.attendance", "links": { "MS": "https://web.toddleapp.cn/", "HS": "https://mytime.wab-edu.cn/", "ES": "https://ps.wab-edu.cn/" }, "type": "feature" }
         ]
       },
       {

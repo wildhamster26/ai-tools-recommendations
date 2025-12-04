@@ -115,7 +115,8 @@ export const appsData: AppItem[] = [
       { "name": "apps.wabWeekly", "type": "feature" },
       { "name": "apps.specialEmailArchive", "type": "feature" },
       { "name": "apps.mapResults", "type": "feature" },
-      { "name": "apps.timetables", "links": { "MS": "https://www.wab-edu.cn/wab-mobile-connect", "HS": "https://www.wab-edu.cn/wab-mobile-connect" }, "type": "feature" }
+      { "name": "apps.timetables", "links": { "MS": "https://www.wab-edu.cn/wab-mobile-connect", "HS": "https://www.wab-edu.cn/wab-mobile-connect" }, "type": "feature" },
+      { "name": "apps.toddleFamilyCode", "links": { "ES": "https://www.wab-edu.cn/wab-mobile-connect", "MS": "https://www.wab-edu.cn/wab-mobile-connect" }, "type": "feature" }
     ]
   },
   {

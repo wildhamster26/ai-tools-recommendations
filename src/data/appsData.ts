@@ -58,7 +58,6 @@ export const appsData: AppItem[] = [
         "children": [
           { "name": "apps.classFeedback", "links": { "MS": "https://web.toddleapp.cn/", "HS": "https://mytime.wab-edu.cn/" }, "type": "feature" },
           { "name": "apps.assignments", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
-          { "name": "apps.reports", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
           { "name": "apps.timetables", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" }
         ]
       },
@@ -108,7 +107,7 @@ export const appsData: AppItem[] = [
       { "name": "apps.events", "type": "feature" },
       { "name": "apps.studentAbsences", "type": "feature" },
       { "name": "apps.busChanges", "type": "feature" },
-      { "name": "apps.reportCards", "type": "feature" },
+      { "name": "apps.reportCards", "links": { "ES": "https://www.wab-edu.cn/wab-mobile-connect", "HS": "https://www.wab-edu.cn/wab-mobile-connect", "MS": "https://web.toddleapp.cn/" }, "type": "feature" },
       { "name": "apps.tripPermissions", "type": "feature" },
       { "name": "apps.healthInfo", "type": "feature" },
       { "name": "apps.parentIDCards", "type": "feature" },

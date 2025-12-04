@@ -40,7 +40,7 @@
     "specialEmailArchive": "特殊邮件存档",
     "attendance": "出勤 (中学使用Toddle，高中使用MyTime，小学使用PowerSchool)",
     "myTimeHS": "MyTime (高中)",
-    "classFeedback": "课堂反馈",
+    "classFeedback": "课堂反馈 (中学使用Toddle Gradebook，高中使用MyTime)",
     "assignments": "作业",
     "reports": "报告",
     "timetables": "课程表",

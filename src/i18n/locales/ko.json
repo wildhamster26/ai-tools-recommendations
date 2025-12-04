@@ -40,7 +40,7 @@
     "specialEmailArchive": "특별 이메일 아카이브",
     "attendance": "출석 (중학교는 Toddle, 고등학교는 MyTime, 초등학교는 PowerSchool)",
     "myTimeHS": "MyTime (고등학교)",
-    "classFeedback": "수업 피드백",
+    "classFeedback": "수업 피드백 (중학교는 Toddle Gradebook, 고등학교는 MyTime)",
     "assignments": "과제",
     "reports": "보고서",
     "timetables": "시간표",

@@ -56,7 +56,7 @@ export const appsData: AppItem[] = [
         "name": "apps.myTimeHS",
         "type": "app",
         "children": [
-          { "name": "apps.classFeedback", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
+          { "name": "apps.classFeedback", "links": { "MS": "https://web.toddleapp.cn/", "HS": "https://mytime.wab-edu.cn/" }, "type": "feature" },
           { "name": "apps.assignments", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
           { "name": "apps.reports", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" },
           { "name": "apps.timetables", "links": { "primary": "https://mytime.wab-edu.cn/" }, "type": "feature" }

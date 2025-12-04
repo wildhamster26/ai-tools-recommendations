@@ -4,7 +4,7 @@ import { FeatureFinder } from "@/components/FeatureFinder";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { TreePine, Search } from "lucide-react";
 import { appsData } from "@/data/appsData";
-import wabLogo from "@/assets/WAB Acronym_FullC_vertical.png";
+import wabLogo from "@/assets/WAB_Acronym_FullC_vertical.png";
 import { useTranslation } from "react-i18next";
 
 const Index = () => {

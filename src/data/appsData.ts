@@ -94,7 +94,7 @@ export const appsData: AppItem[] = [
         "name": "apps.powerSchool",
         "type": "app",
         "children": [
-          { "name": "apps.portal", "links": { "primary": "https://ps.wab-edu.cn/" }, "type": "feature" }
+          { "name": "apps.portal", "links": { "primary": "https://parents.wab-edu.cn/" }, "type": "feature" }
         ]
       }
     ]

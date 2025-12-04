@@ -125,7 +125,7 @@ export const appsData: AppItem[] = [
     "type": "app",
     "children": [
       { "name": "apps.classroomLearning", "type": "feature" },
-      { "name": "apps.activities", "type": "feature" },
+      { "name": "apps.activities", "links": { "primary": "https://wabx.schoolsbuddy.cn/" }, "type": "feature" },
       { "name": "apps.assignments", "type": "feature" }
     ]
   },

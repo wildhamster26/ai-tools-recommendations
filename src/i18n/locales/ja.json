@@ -28,7 +28,7 @@
     "returnToHome": "ホームに戻る"
   },
   "apps": {
-    "singleSignOn": "シングルサインオン",
+    "singleSignOn": "マイアプリ (SSO)",
     "wabLearns": "WAB学習",
     "library": "図書館",
     "parentPortal": "保護者ポータル",

@@ -28,7 +28,7 @@
     "returnToHome": "返回首页"
   },
   "apps": {
-    "singleSignOn": "单点登录",
+    "singleSignOn": "我的应用 (SSO)",
     "wabLearns": "WAB 学习平台",
     "library": "图书馆",
     "parentPortal": "家长门户",

@@ -25,7 +25,8 @@
     "details": "פרטים:",
     "startOver": "התחל מחדש",
     "pageNotFound": "אופס! הדף לא נמצא",
-    "returnToHome": "חזור לדף הבית"
+    "returnToHome": "חזור לדף הבית",
+    "seeAppsOverview": "(ראה סקירת אפליקציות)"
   },
   "apps": {
     "singleSignOn": "האפליקציות שלי (SSO)",

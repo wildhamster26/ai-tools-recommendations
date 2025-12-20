@@ -25,7 +25,8 @@
     "details": "Details:",
     "startOver": "Start Over",
     "pageNotFound": "Oops! Page not found",
-    "returnToHome": "Return to Home"
+    "returnToHome": "Return to Home",
+    "seeAppsOverview": "(see apps overview)"
   },
   "apps": {
     "singleSignOn": "My Apps (SSO)",

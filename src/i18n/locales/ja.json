@@ -25,7 +25,8 @@
     "details": "詳細：",
     "startOver": "最初からやり直す",
     "pageNotFound": "おっと！ページが見つかりません",
-    "returnToHome": "ホームに戻る"
+    "returnToHome": "ホームに戻る",
+    "seeAppsOverview": "(アプリ概要を見る)"
   },
   "apps": {
     "singleSignOn": "マイアプリ (SSO)",

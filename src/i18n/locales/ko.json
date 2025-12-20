@@ -25,7 +25,8 @@
     "details": "세부 정보:",
     "startOver": "다시 시작",
     "pageNotFound": "앗! 페이지를 찾을 수 없습니다",
-    "returnToHome": "홈으로 돌아가기"
+    "returnToHome": "홈으로 돌아가기",
+    "seeAppsOverview": "(앱 개요 보기)"
   },
   "apps": {
     "singleSignOn": "내 앱 (SSO)",

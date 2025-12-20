@@ -100,7 +100,17 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
     <div className="max-w-4xl mx-auto space-y-6">
       <Card className="bg-white shadow-lg">
         <CardHeader className="text-center bg-primary text-white rounded-t-lg">
-          <CardTitle className="text-2xl">{t("common.wabApps")}</CardTitle>
+          <CardTitle className="text-2xl">
+            {t("common.wabApps")}{" "}
+            <a 
+              href="https://parents.wab-edu.cn/welcome-to-wab-25-26/wab-online-systems"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-white underline text-base font-normal"
+            >
+              {t("common.seeAppsOverview")}
+            </a>
+          </CardTitle>
         </CardHeader>
         <CardContent className="p-6 space-y-6">
           {/* Current Level Selection */}

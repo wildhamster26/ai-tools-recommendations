@@ -25,7 +25,8 @@
     "details": "详细信息：",
     "startOver": "重新开始",
     "pageNotFound": "糟糕！找不到页面",
-    "returnToHome": "返回首页"
+    "returnToHome": "返回首页",
+    "seeAppsOverview": "(查看应用概览)"
   },
   "apps": {
     "singleSignOn": "我的应用 (SSO)",

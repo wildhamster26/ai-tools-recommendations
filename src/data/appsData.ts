@@ -138,5 +138,12 @@ export const appsData: AppItem[] = [
       { "name": "apps.menu", "type": "feature" },
       { "name": "apps.nutrition", "type": "feature" }
     ]
+  },
+  {
+    "name": "apps.swissSchool",
+    "links": {
+      "primary": "https://ssbj.wab-edu.cn/en/home/"
+    },
+    "type": "app"
   }
 ];

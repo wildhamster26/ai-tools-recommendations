@@ -29,46 +29,143 @@
     "seeAppsOverview": "(ראה סקירת אפליקציות)"
   },
   "apps": {
-    "singleSignOn": "האפליקציות שלי (SSO)",
-    "wabLearns": "WAB לומדים (אין צורך בהתחברות)",
-    "library": "ספרייה (אין צורך בהתחברות)",
-    "parentPortal": "פורטל הורים",
-    "calendars": "לוחות שנה",
-    "policies": "מדיניות",
-    "staffDirectory": "ספריית צוות",
-    "healthInfo": "מידע בריאותי",
-    "wabWeekly": "WAB שבועי",
-    "specialEmailArchive": "ארכיון מיילים מיוחד",
-    "attendance": "נוכחות (Toddle לחטיבה, MyTime לתיכון, PowerSchool ליסודי)",
-    "myTimeHS": "MyTime (תיכון)",
-    "classFeedback": "משוב כיתה (Toddle Gradebook לחטיבה, MyTime לתיכון)",
-    "assignments": "משימות",
-    "timetables": "מערכות שעות (Toddle לחטיבה, MyTime לתיכון, WAB Mobile Connect לחטיבה-תיכון)",
-    "vidigami": "Vidigami",
-    "photosSharingPlatform": "פלטפורמת שיתוף תמונות",
-    "albums": "אלבומים",
-    "pickATime": "PickATime",
-    "parentStudentTeacherConferences": "מערכת הזמנת פגישות הורים, תלמידים ומורים",
-    "schoolsBuddy": "SchoolsBuddy",
-    "wabxSportsAndActivity": "הרשמה לספורט ופעילויות WABX (ASA)",
-    "powerSchool": "PowerSchool",
-    "portal": "פורטל הורים",
-    "wabMobileConnect": "חיבור נייד WAB",
-    "events": "אירועים",
-    "studentAbsences": "דיווח על היעדרות",
-    "busChanges": "שינויים באוטובוס",
-    "reportCards": "תעודות (WAB Mobile Connect ליסודי-תיכון, Toddle לחטיבה)",
-    "tripPermissions": "הרשאות טיול",
-    "parentIDCards": "כרטיסי זיהוי הורים",
-    "mapResults": "תוצאות MAP",
-    "toddleESMS": "Toddle (יסודי + חטיבה)",
-    "classroomLearning": "למידה בכיתה (תוכניות יחידה)",
-    "sodexo": "Sodexo",
-    "topUp": "טעינה",
-    "menu": "תפריט",
-    "nutrition": "תזונה",
-    "toddleFamilyCode": "קוד משפחתי Toddle",
-    "swissSchool": "בית ספר שוויצרי"
+    "chatGPT": {
+      "name": "ChatGPT",
+      "gpts": "GPTs",
+      "voiceMode": "מצב קול",
+      "agentMode": "מצב סוכן",
+      "sora": "Sora"
+    },
+    "imageGeneration": "יצירת תמונות",
+    "canvas": "קנבס",
+    "deepResearch": "מחקר מעמיק",
+    "webSearch": "חיפוש באינטרנט",
+    "memory": "זיכרון",
+    "projects": "פרויקטים",
+    "codex": {
+      "name": "Codex",
+      "desktopApp": "אפליקציית שולחן עבודה",
+      "cloudAgents": "סוכני ענן",
+      "cli": "ממשק שורת פקודה",
+      "skillsAndAutomations": "כישורים ואוטומציות"
+    },
+    "ideExtensions": "תוספות IDE",
+    "mcpIntegration": "אינטגרציית MCP",
+    "claude": {
+      "name": "Claude",
+      "artifacts": "ארטיפקטים",
+      "integrations": "אינטגרציות",
+      "visionAndFiles": "ראייה וקבצים",
+      "styles": "סגנונות מותאמים"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "terminalCLI": "טרמינל ו-CLI",
+      "autonomousCoding": "קידוד אוטונומי",
+      "githubActions": "GitHub Actions",
+      "multiAgentOrchestration": "תזמור רב-סוכנים"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "gems": "Gems",
+      "liveVoiceVideo": "קול ווידאו חיים",
+      "googleWorkspaceIntegration": "אינטגרציית Google Workspace",
+      "notebookLM": "NotebookLM",
+      "codeExecution": "הרצת קוד"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "aiPresentations": "מצגות AI",
+      "aiDocuments": "מסמכי AI",
+      "aiWebpages": "דפי AI",
+      "analytics": "אנליטיקה",
+      "export": "ייצוא"
+    },
+    "templates": "תבניות",
+    "teamCollaboration": "שיתוף פעולה בצוות",
+    "suno": {
+      "name": "Suno",
+      "musicAndSongs": "מוזיקה ושירים",
+      "lyricsGeneration": "יצירת מילות שירים",
+      "remix": "רמיקס",
+      "personas": "פרסונות",
+      "library": "ספרייה",
+      "explore": "חקור"
+    },
+    "kling": {
+      "name": "Kling",
+      "aiEffects": "אפקטי AI",
+      "virtualTryOn": "התאמה וירטואלית",
+      "lipSync": "סנכרון שפתיים"
+    },
+    "textToVideo": "טקסט לוידאו",
+    "imageToVideo": "תמונה לוידאו",
+    "runway": {
+      "name": "Runway",
+      "actOne": "Act One",
+      "motionBrush": "מברשת תנועה",
+      "inpainting": "צביעה מחדש",
+      "workflows": "זרימות עבודה"
+    },
+    "backgroundRemover": "הסרת רקע",
+    "textToSpeech": "טקסט לדיבור",
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "speechToSpeech": "דיבור לדיבור",
+      "voiceDesign": "עיצוב קול",
+      "soundEffects": "אפקטי קול",
+      "aiMusicGeneration": "יצירת מוזיקה AI",
+      "conversationalAI": "AI שיחתי",
+      "studio": "סטודיו",
+      "voiceLibrary": "ספריית קולות"
+    },
+    "voiceCloning": "שיבוט קול",
+    "dubbing": "דיבוב",
+    "capcut": {
+      "name": "CapCut",
+      "videoEditor": "עורך וידאו",
+      "autoSubtitles": "כתוביות אוטומטיות",
+      "scriptGenerator": "מחולל תסריטים"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "addSources": "הוספת מקורות",
+      "aiQandA": "שאלות ותשובות AI",
+      "audioPodcast": "פודקאסט אודיו",
+      "mindMaps": "מפות חשיבה",
+      "studyGuide": "מדריך לימוד",
+      "notebookPlus": "Notebook Plus"
+    },
+    "veo": {
+      "name": "Veo",
+      "cinematicControls": "בקרות קולנועיות",
+      "vertexAIAPI": "Vertex AI API"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "uiFromPrompt": "ממשק מפרומפט",
+      "uiFromImage": "ממשק מתמונה",
+      "figmaExport": "ייצוא Figma",
+      "designIteration": "איטרציית עיצוב"
+    },
+    "codeExport": "ייצוא קוד",
+    "perplexity": {
+      "name": "Perplexity",
+      "spaces": "Spaces",
+      "pages": "Pages",
+      "discover": "גילוי",
+      "finance": "פיננסים",
+      "labs": "מעבדות",
+      "comet": "Comet",
+      "api": "API"
+    },
+    "genspark": {
+      "name": "Genspark",
+      "sparkpages": "SparkPages",
+      "superAgent": "סוכן על",
+      "aiSlides": "שקופיות AI",
+      "aiSpreadsheets": "גיליונות AI",
+      "phoneAgent": "סוכן טלפון"
+    }
   }
 }
-

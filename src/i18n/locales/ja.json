@@ -29,46 +29,143 @@
     "seeAppsOverview": "(アプリ概要を見る)"
   },
   "apps": {
-    "singleSignOn": "マイアプリ (SSO)",
-    "wabLearns": "WAB学習（ログイン不要）",
-    "library": "図書館（ログイン不要）",
-    "parentPortal": "保護者ポータル",
-    "calendars": "カレンダー",
-    "policies": "ポリシー",
-    "staffDirectory": "スタッフディレクトリ",
-    "healthInfo": "健康情報",
-    "wabWeekly": "WAB週報",
-    "specialEmailArchive": "特別メールアーカイブ",
-    "attendance": "出席 (MSはToddle、HSはMyTime、ESはPowerSchool)",
-    "myTimeHS": "MyTime (高校)",
-    "classFeedback": "クラスフィードバック (MSはToddle Gradebook、HSはMyTime)",
-    "assignments": "課題",
-    "timetables": "時間割 (MSはToddle、HSはMyTime、MS-HSはWAB Mobile Connect)",
-    "vidigami": "Vidigami",
-    "photosSharingPlatform": "写真共有プラットフォーム",
-    "albums": "アルバム",
-    "pickATime": "PickATime",
-    "parentStudentTeacherConferences": "保護者、生徒、教師会議予約システム",
-    "schoolsBuddy": "SchoolsBuddy",
-    "wabxSportsAndActivity": "WABXスポーツ・活動登録 (ASA)",
-    "powerSchool": "PowerSchool",
-    "portal": "保護者ポータル",
-    "wabMobileConnect": "WABモバイル接続",
-    "events": "イベント",
-    "studentAbsences": "欠席報告",
-    "busChanges": "バス変更",
-    "reportCards": "成績表 (ES-HSはWAB Mobile Connect、MSはToddle)",
-    "tripPermissions": "旅行許可",
-    "parentIDCards": "保護者IDカード",
-    "mapResults": "MAP結果",
-    "toddleESMS": "Toddle (小学校 + 中学校)",
-    "classroomLearning": "教室での学習 (単元計画)",
-    "sodexo": "Sodexo",
-    "topUp": "チャージ",
-    "menu": "メニュー",
-    "nutrition": "栄養",
-    "toddleFamilyCode": "Toddle ファミリーコード",
-    "swissSchool": "スイス学校"
+    "chatGPT": {
+      "name": "ChatGPT",
+      "gpts": "GPTs",
+      "voiceMode": "ボイスモード",
+      "agentMode": "エージェントモード",
+      "sora": "Sora"
+    },
+    "imageGeneration": "画像生成",
+    "canvas": "キャンバス",
+    "deepResearch": "ディープリサーチ",
+    "webSearch": "ウェブ検索",
+    "memory": "メモリ",
+    "projects": "プロジェクト",
+    "codex": {
+      "name": "Codex",
+      "desktopApp": "デスクトップアプリ",
+      "cloudAgents": "クラウドエージェント",
+      "cli": "CLI",
+      "skillsAndAutomations": "スキルと自動化"
+    },
+    "ideExtensions": "IDE拡張",
+    "mcpIntegration": "MCP連携",
+    "claude": {
+      "name": "Claude",
+      "artifacts": "アーティファクト",
+      "integrations": "連携",
+      "visionAndFiles": "ビジョンとファイル",
+      "styles": "カスタムスタイル"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "terminalCLI": "ターミナルとCLI",
+      "autonomousCoding": "自律コーディング",
+      "githubActions": "GitHub Actions",
+      "multiAgentOrchestration": "マルチエージェントオーケストレーション"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "gems": "Gems",
+      "liveVoiceVideo": "ライブ音声とビデオ",
+      "googleWorkspaceIntegration": "Google Workspace連携",
+      "notebookLM": "NotebookLM",
+      "codeExecution": "コード実行"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "aiPresentations": "AIプレゼンテーション",
+      "aiDocuments": "AIドキュメント",
+      "aiWebpages": "AIウェブページ",
+      "analytics": "分析",
+      "export": "エクスポート"
+    },
+    "templates": "テンプレート",
+    "teamCollaboration": "チームコラボレーション",
+    "suno": {
+      "name": "Suno",
+      "musicAndSongs": "音楽と曲",
+      "lyricsGeneration": "歌詞生成",
+      "remix": "リミックス",
+      "personas": "ペルソナ",
+      "library": "ライブラリ",
+      "explore": "探索"
+    },
+    "kling": {
+      "name": "可灵",
+      "aiEffects": "AIエフェクト",
+      "virtualTryOn": "バーチャル試着",
+      "lipSync": "リップシンク"
+    },
+    "textToVideo": "テキストから動画",
+    "imageToVideo": "画像から動画",
+    "runway": {
+      "name": "Runway",
+      "actOne": "Act One",
+      "motionBrush": "モーションブラシ",
+      "inpainting": "インペインティング",
+      "workflows": "ワークフロー"
+    },
+    "backgroundRemover": "背景除去",
+    "textToSpeech": "テキスト読み上げ",
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "speechToSpeech": "音声変換",
+      "voiceDesign": "ボイスデザイン",
+      "soundEffects": "効果音",
+      "aiMusicGeneration": "AI音楽生成",
+      "conversationalAI": "会話型AI",
+      "studio": "スタジオ",
+      "voiceLibrary": "ボイスライブラリ"
+    },
+    "voiceCloning": "ボイスクローニング",
+    "dubbing": "吹き替え",
+    "capcut": {
+      "name": "CapCut",
+      "videoEditor": "動画エディター",
+      "autoSubtitles": "自動字幕",
+      "scriptGenerator": "スクリプト生成"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "addSources": "ソースを追加",
+      "aiQandA": "AI Q&A",
+      "audioPodcast": "オーディオポッドキャスト",
+      "mindMaps": "マインドマップ",
+      "studyGuide": "学習ガイド",
+      "notebookPlus": "Notebook Plus"
+    },
+    "veo": {
+      "name": "Veo",
+      "cinematicControls": "シネマティックコントロール",
+      "vertexAIAPI": "Vertex AI API"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "uiFromPrompt": "プロンプトからUI",
+      "uiFromImage": "画像からUI",
+      "figmaExport": "Figmaエクスポート",
+      "designIteration": "デザインイテレーション"
+    },
+    "codeExport": "コードエクスポート",
+    "perplexity": {
+      "name": "Perplexity",
+      "spaces": "Spaces",
+      "pages": "Pages",
+      "discover": "発見",
+      "finance": "金融",
+      "labs": "ラボ",
+      "comet": "Comet",
+      "api": "API"
+    },
+    "genspark": {
+      "name": "Genspark",
+      "sparkpages": "SparkPages",
+      "superAgent": "スーパーエージェント",
+      "aiSlides": "AIスライド",
+      "aiSpreadsheets": "AIスプレッドシート",
+      "phoneAgent": "電話エージェント"
+    }
   }
 }
-

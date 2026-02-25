@@ -29,46 +29,143 @@
     "seeAppsOverview": "(see apps overview)"
   },
   "apps": {
-    "singleSignOn": "My Apps (SSO)",
-    "wabLearns": "WAB Learns (no log in necessary)",
-    "library": "Library (no log in necessary)",
-    "parentPortal": "Parent Portal",
-    "calendars": "calendars",
-    "policies": "policies",
-    "staffDirectory": "staff directory",
-    "healthInfo": "health info",
-    "wabWeekly": "WAB Weekly",
-    "specialEmailArchive": "special email archive",
-    "attendance": "attendance (Toddle for MS, MyTime for HS, PowerSchool for ES)",
-    "myTimeHS": "MyTime (HS)",
-    "classFeedback": "class feedback (Toddle Gradebook for MS, MyTime for HS)",
-    "assignments": "assignments",
-    "timetables": "timetables (Toddle for MS, MyTime for HS, WAB Mobile Connect for MS-HS)",
-    "vidigami": "Vidigami",
-    "photosSharingPlatform": "photos sharing platform",
-    "albums": "albums",
-    "pickATime": "PickATime",
-    "parentStudentTeacherConferences": "parent, student, teacher conferences booking system",
-    "schoolsBuddy": "SchoolsBuddy",
-    "wabxSportsAndActivity": "WABX sports and activity sign-up (ASA)",
-    "powerSchool": "PowerSchool",
-    "portal": "Parent Portal",
-    "wabMobileConnect": "WAB Mobile Connect",
-    "events": "events",
-    "studentAbsences": "Report Absence",
-    "busChanges": "bus changes",
-    "reportCards": "report cards (WAB Mobile Connect for ES-HS, Toddle for MS)",
-    "tripPermissions": "trip permissions",
-    "parentIDCards": "parent ID cards",
-    "mapResults": "MAP results",
-    "toddleESMS": "Toddle (ES + MS)",
-    "classroomLearning": "Classroom Learning (Unit Plans)",
-    "sodexo": "Sodexo",
-    "topUp": "top up",
-    "menu": "menu",
-    "nutrition": "nutrition",
-    "toddleFamilyCode": "Toddle Family Code",
-    "swissSchool": "Swiss School"
+    "chatGPT": {
+      "name": "ChatGPT",
+      "gpts": "GPTs",
+      "voiceMode": "Voice Mode",
+      "agentMode": "Agent Mode",
+      "sora": "Sora"
+    },
+    "imageGeneration": "Image Generation",
+    "canvas": "Canvas",
+    "deepResearch": "Deep Research",
+    "webSearch": "Web Search",
+    "memory": "Memory",
+    "projects": "Projects",
+    "codex": {
+      "name": "Codex",
+      "desktopApp": "Desktop App",
+      "cloudAgents": "Cloud Agents",
+      "cli": "CLI",
+      "skillsAndAutomations": "Skills & Automations"
+    },
+    "ideExtensions": "IDE Extensions",
+    "mcpIntegration": "MCP Integration",
+    "claude": {
+      "name": "Claude",
+      "artifacts": "Artifacts",
+      "integrations": "Integrations",
+      "visionAndFiles": "Vision & Files",
+      "styles": "Custom Styles"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "terminalCLI": "Terminal & CLI",
+      "autonomousCoding": "Autonomous Coding",
+      "githubActions": "GitHub Actions",
+      "multiAgentOrchestration": "Multi-Agent Orchestration"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "gems": "Gems",
+      "liveVoiceVideo": "Live Voice & Video",
+      "googleWorkspaceIntegration": "Google Workspace Integration",
+      "notebookLM": "NotebookLM",
+      "codeExecution": "Code Execution"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "aiPresentations": "AI Presentations",
+      "aiDocuments": "AI Documents",
+      "aiWebpages": "AI Webpages",
+      "analytics": "Analytics",
+      "export": "Export"
+    },
+    "templates": "Templates",
+    "teamCollaboration": "Team Collaboration",
+    "suno": {
+      "name": "Suno",
+      "musicAndSongs": "Music & Songs",
+      "lyricsGeneration": "Lyrics Generation",
+      "remix": "Remix",
+      "personas": "Personas",
+      "library": "Library",
+      "explore": "Explore"
+    },
+    "kling": {
+      "name": "Kling",
+      "aiEffects": "AI Effects",
+      "virtualTryOn": "Virtual Try-On",
+      "lipSync": "Lip Sync"
+    },
+    "textToVideo": "Text to Video",
+    "imageToVideo": "Image to Video",
+    "runway": {
+      "name": "Runway",
+      "actOne": "Act One",
+      "motionBrush": "Motion Brush",
+      "inpainting": "Inpainting",
+      "workflows": "Workflows"
+    },
+    "backgroundRemover": "Background Remover",
+    "textToSpeech": "Text to Speech",
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "speechToSpeech": "Speech to Speech",
+      "voiceDesign": "Voice Design",
+      "soundEffects": "Sound Effects",
+      "aiMusicGeneration": "AI Music Generation",
+      "conversationalAI": "Conversational AI",
+      "studio": "Studio",
+      "voiceLibrary": "Voice Library"
+    },
+    "voiceCloning": "Voice Cloning",
+    "dubbing": "Dubbing",
+    "capcut": {
+      "name": "CapCut",
+      "videoEditor": "Video Editor",
+      "autoSubtitles": "Auto Subtitles",
+      "scriptGenerator": "Script Generator"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "addSources": "Add Sources",
+      "aiQandA": "AI Q&A",
+      "audioPodcast": "Audio Podcast",
+      "mindMaps": "Mind Maps",
+      "studyGuide": "Study Guide",
+      "notebookPlus": "Notebook Plus"
+    },
+    "veo": {
+      "name": "Veo",
+      "cinematicControls": "Cinematic Controls",
+      "vertexAIAPI": "Vertex AI API"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "uiFromPrompt": "UI from Prompt",
+      "uiFromImage": "UI from Image",
+      "figmaExport": "Figma Export",
+      "designIteration": "Design Iteration"
+    },
+    "codeExport": "Code Export",
+    "perplexity": {
+      "name": "Perplexity",
+      "spaces": "Spaces",
+      "pages": "Pages",
+      "discover": "Discover",
+      "finance": "Finance",
+      "labs": "Labs",
+      "comet": "Comet",
+      "api": "API"
+    },
+    "genspark": {
+      "name": "Genspark",
+      "sparkpages": "SparkPages",
+      "superAgent": "Super Agent",
+      "aiSlides": "AI Slides",
+      "aiSpreadsheets": "AI Spreadsheets",
+      "phoneAgent": "Phone Agent"
+    }
   }
 }
-

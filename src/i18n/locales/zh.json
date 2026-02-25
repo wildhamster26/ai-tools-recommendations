@@ -29,46 +29,143 @@
     "seeAppsOverview": "(查看应用概览)"
   },
   "apps": {
-    "singleSignOn": "我的应用 (SSO)",
-    "wabLearns": "WAB 学习平台（无需登录）",
-    "library": "图书馆（无需登录）",
-    "parentPortal": "家长门户",
-    "calendars": "日历",
-    "policies": "政策",
-    "staffDirectory": "员工目录",
-    "healthInfo": "健康信息",
-    "wabWeekly": "WAB 周报",
-    "specialEmailArchive": "特殊邮件存档",
-    "attendance": "出勤 (中学使用Toddle，高中使用MyTime，小学使用PowerSchool)",
-    "myTimeHS": "MyTime (高中)",
-    "classFeedback": "课堂反馈 (中学使用Toddle Gradebook，高中使用MyTime)",
-    "assignments": "作业",
-    "timetables": "课程表 (中学使用Toddle，高中使用MyTime，中学-高中使用WAB Mobile Connect)",
-    "vidigami": "Vidigami",
-    "photosSharingPlatform": "照片分享平台",
-    "albums": "相册",
-    "pickATime": "PickATime",
-    "parentStudentTeacherConferences": "家长、学生、教师会议预订系统",
-    "schoolsBuddy": "SchoolsBuddy",
-    "wabxSportsAndActivity": "WABX 体育和活动报名 (ASA)",
-    "powerSchool": "PowerSchool",
-    "portal": "家长门户",
-    "wabMobileConnect": "WAB 移动连接",
-    "events": "活动",
-    "studentAbsences": "报告缺勤",
-    "busChanges": "校车变更",
-    "reportCards": "成绩单 (小学-高中使用WAB Mobile Connect，中学使用Toddle)",
-    "tripPermissions": "旅行许可",
-    "parentIDCards": "家长身份证",
-    "mapResults": "MAP 成绩",
-    "toddleESMS": "Toddle (小学 + 中学)",
-    "classroomLearning": "课堂学习 (单元计划)",
-    "sodexo": "Sodexo",
-    "topUp": "充值",
-    "menu": "菜单",
-    "nutrition": "营养",
-    "toddleFamilyCode": "Toddle 家庭代码",
-    "swissSchool": "瑞士学校"
+    "chatGPT": {
+      "name": "ChatGPT",
+      "gpts": "GPTs",
+      "voiceMode": "语音模式",
+      "agentMode": "代理模式",
+      "sora": "Sora"
+    },
+    "imageGeneration": "图像生成",
+    "canvas": "画布",
+    "deepResearch": "深度研究",
+    "webSearch": "网络搜索",
+    "memory": "记忆",
+    "projects": "项目",
+    "codex": {
+      "name": "Codex",
+      "desktopApp": "桌面应用",
+      "cloudAgents": "云代理",
+      "cli": "命令行",
+      "skillsAndAutomations": "技能与自动化"
+    },
+    "ideExtensions": "IDE 扩展",
+    "mcpIntegration": "MCP 集成",
+    "claude": {
+      "name": "Claude",
+      "artifacts": "工件",
+      "integrations": "集成",
+      "visionAndFiles": "视觉与文件",
+      "styles": "自定义样式"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "terminalCLI": "终端与 CLI",
+      "autonomousCoding": "自主编码",
+      "githubActions": "GitHub Actions",
+      "multiAgentOrchestration": "多代理编排"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "gems": "Gems",
+      "liveVoiceVideo": "实时语音与视频",
+      "googleWorkspaceIntegration": "Google Workspace 集成",
+      "notebookLM": "NotebookLM",
+      "codeExecution": "代码执行"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "aiPresentations": "AI 演示文稿",
+      "aiDocuments": "AI 文档",
+      "aiWebpages": "AI 网页",
+      "analytics": "分析",
+      "export": "导出"
+    },
+    "templates": "模板",
+    "teamCollaboration": "团队协作",
+    "suno": {
+      "name": "Suno",
+      "musicAndSongs": "音乐与歌曲",
+      "lyricsGeneration": "歌词生成",
+      "remix": "混音",
+      "personas": "角色",
+      "library": "曲库",
+      "explore": "探索"
+    },
+    "kling": {
+      "name": "可灵",
+      "aiEffects": "AI 特效",
+      "virtualTryOn": "虚拟试穿",
+      "lipSync": "唇形同步"
+    },
+    "textToVideo": "文生视频",
+    "imageToVideo": "图生视频",
+    "runway": {
+      "name": "Runway",
+      "actOne": "Act One",
+      "motionBrush": "动态笔刷",
+      "inpainting": "局部重绘",
+      "workflows": "工作流"
+    },
+    "backgroundRemover": "背景移除",
+    "textToSpeech": "文字转语音",
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "speechToSpeech": "语音转语音",
+      "voiceDesign": "语音设计",
+      "soundEffects": "音效",
+      "aiMusicGeneration": "AI 音乐生成",
+      "conversationalAI": "对话式 AI",
+      "studio": "工作室",
+      "voiceLibrary": "语音库"
+    },
+    "voiceCloning": "语音克隆",
+    "dubbing": "配音",
+    "capcut": {
+      "name": "剪映",
+      "videoEditor": "视频编辑器",
+      "autoSubtitles": "自动字幕",
+      "scriptGenerator": "脚本生成"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "addSources": "添加来源",
+      "aiQandA": "AI 问答",
+      "audioPodcast": "音频播客",
+      "mindMaps": "思维导图",
+      "studyGuide": "学习指南",
+      "notebookPlus": "Notebook Plus"
+    },
+    "veo": {
+      "name": "Veo",
+      "cinematicControls": "电影级控制",
+      "vertexAIAPI": "Vertex AI API"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "uiFromPrompt": "提示生成 UI",
+      "uiFromImage": "图片生成 UI",
+      "figmaExport": "Figma 导出",
+      "designIteration": "设计迭代"
+    },
+    "codeExport": "代码导出",
+    "perplexity": {
+      "name": "Perplexity",
+      "spaces": "Spaces",
+      "pages": "Pages",
+      "discover": "发现",
+      "finance": "金融",
+      "labs": "实验室",
+      "comet": "Comet",
+      "api": "API"
+    },
+    "genspark": {
+      "name": "Genspark",
+      "sparkpages": "SparkPages",
+      "superAgent": "超级代理",
+      "aiSlides": "AI 幻灯片",
+      "aiSpreadsheets": "AI 电子表格",
+      "phoneAgent": "电话代理"
+    }
   }
 }
-

@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AppItem, AppLink } from "@/data/appsData";
 import { useTranslation } from "react-i18next";
+import { translateAppName } from "@/lib/utils";
 
 interface FeatureFinderProps {
   data: AppItem[];
@@ -28,20 +29,12 @@ export const FeatureFinder = ({ data }: FeatureFinderProps) => {
   const [open, setOpen] = useState(false);
   const [hasClosedDropdown, setHasClosedDropdown] = useState(false);
 
-  // Helper function to translate app/item names
-  const translateName = (name: string): string => {
-    if (name.startsWith("apps.")) {
-      return t(name);
-    }
-    return name;
-  };
-
   // Build a flat list of only leaf features with their app paths
   const buildFeatureMapping = (items: AppItem[], path: string[] = [], parentTutorialLink?: string, parentLinks?: AppLink): FeatureMapping[] => {
     const features: FeatureMapping[] = [];
     
     items.forEach(item => {
-      const translatedName = translateName(item.name);
+      const translatedName = translateAppName(item, t);
       const currentPath = [...path, translatedName];
       
       // Update parent tutorial link if current item has one

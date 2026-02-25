@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { AppItem } from "@/data/appsData";
 import { useTranslation } from "react-i18next";
+import { translateAppName } from "@/lib/utils";
 
 interface DecisionTreeProps {
   data: AppItem[];
@@ -12,14 +13,6 @@ interface DecisionTreeProps {
 export const DecisionTree = ({ data }: DecisionTreeProps) => {
   const { t } = useTranslation();
   const [selectedPath, setSelectedPath] = useState<number[]>([]);
-
-  // Helper function to translate app/item names
-  const translateName = (name: string): string => {
-    if (name.startsWith("apps.")) {
-      return t(name);
-    }
-    return name;
-  };
 
   const handleSelect = (level: number, index: number) => {
     const newPath = selectedPath.slice(0, level);
@@ -87,11 +80,8 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
   const selectedItem = getSelectedItem();
   const parentApp = getParentApp();
   
-  // Check if we're viewing children of special apps that should always show parent links
-  const specialApps = ['apps.toddleESMS', 'apps.sodexo', 'apps.wabMobileConnect'];
-  const isSpecialAppChild = parentApp && specialApps.some(name => 
-    parentApp.name === name
-  );
+  // Check if we're viewing children of apps that should show parent links
+  const isSpecialAppChild = false;
   
   // Check if selected item has exactly one child
   const singleChild = selectedItem?.children?.length === 1 ? selectedItem.children[0] : null;
@@ -131,7 +121,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                     className="justify-between h-auto py-3 px-4 whitespace-normal text-left"
                     onClick={() => handleSelect(getCurrentLevelDepth(), index)}
                   >
-                    <span className="text-left flex-1 min-w-0 break-words">{translateName(item.name)}</span>
+                    <span className="text-left flex-1 min-w-0 break-words">{translateAppName(item, t)}</span>
                     <div className="flex items-center gap-2 flex-shrink-0 ml-2">
                       {item.links?.primary && (
                         <ExternalLink 
@@ -173,7 +163,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                         onClick={() => setSelectedPath(selectedPath.slice(0, level + 1))}
                         className="text-primary hover:text-primary/80 whitespace-normal h-auto py-1 px-2 text-left"
                       >
-                        {translateName(item.name)}
+                        {translateAppName(item, t)}
                       </Button>
                       {level < selectedPath.length - 1 && <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0" />}
                     </div>
@@ -243,7 +233,7 @@ export const DecisionTree = ({ data }: DecisionTreeProps) => {
                   {/* Show single child's links if it has only one child */}
                   {singleChild?.links && Object.keys(singleChild.links).length > 0 && (
                     <div>
-                      <p className="text-sm text-muted-foreground mb-1">{translateName(singleChild.name)}:</p>
+                      <p className="text-sm text-muted-foreground mb-1">{translateAppName(singleChild, t)}:</p>
                       <div className="space-y-1">
                         {Object.entries(singleChild.links).map(([key, url]) => (
                           <a 

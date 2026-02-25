@@ -306,7 +306,7 @@ export const appsData: AppItem[] = [
     type: "app",
     children: [
       {
-        name: "apps.suno.aiMusicGeneration",
+        name: "apps.suno.musicAndSongs",
         links: { primary: "https://suno.com/create" },
         type: "feature",
       },

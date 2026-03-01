@@ -6,7 +6,7 @@ import ko from './locales/ko.json';
 import ja from './locales/ja.json';
 import he from './locales/he.json';
 
-const STORAGE_KEY = 'wab-app-language';
+const STORAGE_KEY = 'brainstorm-app-language';
 
 // Get saved language from localStorage or default to English
 const getSavedLanguage = (): string => {

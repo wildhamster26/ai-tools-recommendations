@@ -290,17 +290,17 @@ export const appsData: AppItem[] = [
     children: [
       {
         name: "apps.createAPresentation",
-        links: { primary: "https://gamma.app/create/presentation" },
+        links: { primary: "https://gamma.app/create/generate" },
         type: "feature",
       },
       {
         name: "apps.gamma.createADocument",
-        links: { primary: "https://gamma.app/create/document" },
+        links: { primary: "https://gamma.app/create/generate" },
         type: "feature",
       },
       {
         name: "apps.gamma.createAWebpage",
-        links: { primary: "https://gamma.app/create/webpage" },
+        links: { primary: "https://gamma.app/create/generate" },
         type: "feature",
       },
       {

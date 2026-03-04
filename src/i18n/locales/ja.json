@@ -15,7 +15,7 @@
     "requestMissingInfo": "上部にリンクされているフィードバックフォームから、不足している情報をリクエストしてください。",
     "useThisApp": "このアプリを使用：",
     "useTheseApps": "これらのアプリを使用：",
-    "howToAccessApp": "アプリへのアクセス方法",
+    "howToAccessApp": "詳細を学ぶ",
     "goThere": "移動",
     "primary": "プライマリ",
     "brainstormApps": "Brainstormが推奨するアプリ",
@@ -31,141 +31,105 @@
   "apps": {
     "chatGPT": {
       "name": "ChatGPT",
-      "gpts": "GPTs",
-      "voiceMode": "ボイスモード",
-      "agentMode": "エージェントモード",
-      "sora": "Sora"
+      "useCustomGPTs": "カスタムGPTを使用"
     },
-    "imageGeneration": "画像生成",
-    "canvas": "キャンバス",
-    "deepResearch": "ディープリサーチ",
-    "webSearch": "ウェブ検索",
-    "memory": "メモリ",
-    "projects": "プロジェクト",
-    "codex": {
-      "name": "Codex",
-      "desktopApp": "デスクトップアプリ",
-      "cloudAgents": "クラウドエージェント",
-      "cli": "CLI",
-      "skillsAndAutomations": "スキルと自動化"
-    },
-    "ideExtensions": "IDE拡張",
-    "mcpIntegration": "MCP連携",
     "claude": {
       "name": "Claude",
-      "artifacts": "アーティファクト",
-      "integrations": "連携",
-      "visionAndFiles": "ビジョンとファイル",
-      "styles": "カスタムスタイル"
-    },
-    "claudeCode": {
-      "name": "Claude Code",
-      "terminalCLI": "ターミナルとCLI",
-      "autonomousCoding": "自律コーディング",
-      "githubActions": "GitHub Actions",
-      "multiAgentOrchestration": "マルチエージェントオーケストレーション"
+      "buildMiniApps": "ミニアプリを作成（Artifacts）",
+      "organizeWorkInProjects": "プロジェクトで作業を整理"
     },
     "gemini": {
-      "name": "Gemini",
-      "gems": "Gems",
-      "liveVoiceVideo": "ライブ音声とビデオ",
-      "googleWorkspaceIntegration": "Google Workspace連携",
-      "notebookLM": "NotebookLM",
-      "codeExecution": "コード実行"
+      "name": "Gemini"
     },
-    "gamma": {
-      "name": "Gamma",
-      "aiPresentations": "AIプレゼンテーション",
-      "aiDocuments": "AIドキュメント",
-      "aiWebpages": "AIウェブページ",
-      "analytics": "分析",
-      "export": "エクスポート"
-    },
-    "templates": "テンプレート",
-    "teamCollaboration": "チームコラボレーション",
-    "suno": {
-      "name": "Suno",
-      "musicAndSongs": "音楽と曲",
-      "lyricsGeneration": "歌詞生成",
-      "remix": "リミックス",
-      "personas": "ペルソナ",
-      "library": "ライブラリ",
-      "explore": "探索"
-    },
-    "kling": {
-      "name": "可灵",
-      "aiEffects": "AIエフェクト",
-      "virtualTryOn": "バーチャル試着",
-      "lipSync": "リップシンク"
-    },
-    "textToVideo": "テキストから動画",
-    "imageToVideo": "画像から動画",
-    "runway": {
-      "name": "Runway",
-      "actOne": "Act One",
-      "motionBrush": "モーションブラシ",
-      "inpainting": "インペインティング",
-      "workflows": "ワークフロー"
-    },
-    "backgroundRemover": "背景除去",
-    "textToSpeech": "テキスト読み上げ",
-    "elevenLabs": {
-      "name": "ElevenLabs",
-      "speechToSpeech": "音声変換",
-      "voiceDesign": "ボイスデザイン",
-      "soundEffects": "効果音",
-      "aiMusicGeneration": "AI音楽生成",
-      "conversationalAI": "会話型AI",
-      "studio": "スタジオ",
-      "voiceLibrary": "ボイスライブラリ"
-    },
-    "voiceCloning": "ボイスクローニング",
-    "dubbing": "吹き替え",
-    "capcut": {
-      "name": "CapCut",
-      "videoEditor": "動画エディター",
-      "autoSubtitles": "自動字幕",
-      "scriptGenerator": "スクリプト生成"
-    },
-    "notebookLM": {
-      "name": "NotebookLM",
-      "addSources": "ソースを追加",
-      "aiQandA": "AI Q&A",
-      "audioPodcast": "オーディオポッドキャスト",
-      "mindMaps": "マインドマップ",
-      "studyGuide": "学習ガイド",
-      "notebookPlus": "Notebook Plus"
-    },
-    "veo": {
-      "name": "Veo",
-      "cinematicControls": "シネマティックコントロール",
-      "vertexAIAPI": "Vertex AI API"
-    },
-    "stitch": {
-      "name": "Stitch",
-      "uiFromPrompt": "プロンプトからUI",
-      "uiFromImage": "画像からUI",
-      "figmaExport": "Figmaエクスポート",
-      "designIteration": "デザインイテレーション"
-    },
-    "codeExport": "コードエクスポート",
     "perplexity": {
       "name": "Perplexity",
-      "spaces": "Spaces",
-      "pages": "Pages",
-      "discover": "発見",
-      "finance": "金融",
-      "labs": "ラボ",
-      "comet": "Comet",
-      "api": "API"
+      "browseLatestNews": "最新ニュースを閲覧",
+      "trackStocksAndFinance": "株価と金融を追跡",
+      "publishAResearchPage": "リサーチページを公開"
     },
     "genspark": {
       "name": "Genspark",
-      "sparkpages": "SparkPages",
-      "superAgent": "スーパーエージェント",
-      "aiSlides": "AIスライド",
-      "aiSpreadsheets": "AIスプレッドシート",
-      "phoneAgent": "電話エージェント"
-    }
+      "createASpreadsheet": "スプレッドシートを作成"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "createADocument": "ドキュメントを作成",
+      "createAWebpage": "ウェブページを作成",
+      "exportToPowerPoint": "PowerPointにエクスポート"
+    },
+    "codex": {
+      "name": "Codex",
+      "runInTheCloud": "クラウドで実行"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "reviewPullRequests": "プルリクエストをレビュー"
+    },
+    "suno": {
+      "name": "Suno",
+      "generateASongFromText": "テキストから曲を生成",
+      "remixAnExistingSong": "既存の曲をリミックス",
+      "browseOtherPeoplesSongs": "他の人の曲を閲覧"
+    },
+    "sora": {
+      "name": "Sora",
+      "remixAVideo": "動画をリミックス"
+    },
+    "kling": {
+      "name": "可灵",
+      "tryOnClothesVirtually": "仮想試着"
+    },
+    "runway": {
+      "name": "Runway",
+      "animateACharacterWithYourFace": "自分の顔でキャラクターをアニメ化"
+    },
+    "veo": {
+      "name": "Veo"
+    },
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "cloneAVoice": "声をクローン",
+      "changeYourVoice": "声を変える",
+      "translateAndDubAVideo": "動画を翻訳・吹き替え",
+      "generateSoundEffects": "効果音を生成",
+      "generateMusic": "音楽を生成"
+    },
+    "capcut": {
+      "name": "CapCut",
+      "editAVideo": "動画を編集",
+      "addSubtitlesAutomatically": "字幕を自動追加"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "summarizeYourDocuments": "ドキュメントを要約",
+      "askQuestionsAboutYourFiles": "ファイルについて質問",
+      "turnDocsIntoAPodcast": "ドキュメントをポッドキャストに",
+      "createAStudyGuide": "学習ガイドを作成",
+      "createAMindMap": "マインドマップを作成"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "designAnAppFromADescription": "説明からアプリをデザイン",
+      "designAnAppFromASketch": "スケッチからアプリをデザイン",
+      "exportToFigma": "Figmaにエクスポート",
+      "exportTheCode": "コードをエクスポート"
+    },
+    "askAnyQuestion": "質問する",
+    "createImages": "画像を作成",
+    "searchTheWeb": "ウェブ検索",
+    "doDeepResearch": "ディープリサーチ",
+    "talkToItByVoice": "音声で会話",
+    "letItDoTasksForYou": "タスクを代行させる",
+    "writeAndEditTogether": "一緒に執筆・編集",
+    "analyzeFilesAndImages": "ファイルと画像を分析",
+    "connectsToYourApps": "アプリと連携",
+    "createAPresentation": "プレゼンを作成",
+    "writeCodeFromADescription": "説明からコードを書く",
+    "findAndFixBugs": "バグを発見・修正",
+    "createVideoFromText": "テキストから動画を作成",
+    "createVideoFromImage": "画像から動画を作成",
+    "syncLipsToAudio": "リップシンク",
+    "turnTextIntoSpeech": "テキストを音声に変換",
+    "removeTheBackground": "背景を削除"
   }
 }

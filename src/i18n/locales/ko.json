@@ -15,7 +15,7 @@
     "requestMissingInfo": "상단에 링크된 피드백 양식을 통해 누락된 정보를 요청하세요.",
     "useThisApp": "이 앱 사용:",
     "useTheseApps": "이 앱들 사용:",
-    "howToAccessApp": "앱에 액세스하는 방법",
+    "howToAccessApp": "자세히 알아보기",
     "goThere": "이동",
     "primary": "기본",
     "brainstormApps": "Brainstorm이 추천하는 앱",
@@ -31,141 +31,105 @@
   "apps": {
     "chatGPT": {
       "name": "ChatGPT",
-      "gpts": "GPTs",
-      "voiceMode": "음성 모드",
-      "agentMode": "에이전트 모드",
-      "sora": "Sora"
+      "useCustomGPTs": "맞춤형 GPT 사용"
     },
-    "imageGeneration": "이미지 생성",
-    "canvas": "캔버스",
-    "deepResearch": "딥 리서치",
-    "webSearch": "웹 검색",
-    "memory": "메모리",
-    "projects": "프로젝트",
-    "codex": {
-      "name": "Codex",
-      "desktopApp": "데스크톱 앱",
-      "cloudAgents": "클라우드 에이전트",
-      "cli": "CLI",
-      "skillsAndAutomations": "스킬 및 자동화"
-    },
-    "ideExtensions": "IDE 확장",
-    "mcpIntegration": "MCP 통합",
     "claude": {
       "name": "Claude",
-      "artifacts": "아티팩트",
-      "integrations": "통합",
-      "visionAndFiles": "비전 및 파일",
-      "styles": "맞춤 스타일"
-    },
-    "claudeCode": {
-      "name": "Claude Code",
-      "terminalCLI": "터미널 및 CLI",
-      "autonomousCoding": "자율 코딩",
-      "githubActions": "GitHub Actions",
-      "multiAgentOrchestration": "다중 에이전트 오케스트레이션"
+      "buildMiniApps": "미니 앱 만들기 (Artifacts)",
+      "organizeWorkInProjects": "프로젝트로 작업 정리"
     },
     "gemini": {
-      "name": "Gemini",
-      "gems": "Gems",
-      "liveVoiceVideo": "실시간 음성 및 비디오",
-      "googleWorkspaceIntegration": "Google Workspace 통합",
-      "notebookLM": "NotebookLM",
-      "codeExecution": "코드 실행"
+      "name": "Gemini"
     },
-    "gamma": {
-      "name": "Gamma",
-      "aiPresentations": "AI 프레젠테이션",
-      "aiDocuments": "AI 문서",
-      "aiWebpages": "AI 웹페이지",
-      "analytics": "분석",
-      "export": "내보내기"
-    },
-    "templates": "템플릿",
-    "teamCollaboration": "팀 협업",
-    "suno": {
-      "name": "Suno",
-      "musicAndSongs": "음악 및 노래",
-      "lyricsGeneration": "가사 생성",
-      "remix": "리믹스",
-      "personas": "페르소나",
-      "library": "라이브러리",
-      "explore": "탐색"
-    },
-    "kling": {
-      "name": "클링",
-      "aiEffects": "AI 효과",
-      "virtualTryOn": "가상 피팅",
-      "lipSync": "립싱크"
-    },
-    "textToVideo": "텍스트 투 비디오",
-    "imageToVideo": "이미지 투 비디오",
-    "runway": {
-      "name": "Runway",
-      "actOne": "Act One",
-      "motionBrush": "모션 브러시",
-      "inpainting": "인페인팅",
-      "workflows": "워크플로우"
-    },
-    "backgroundRemover": "배경 제거",
-    "textToSpeech": "텍스트 투 스피치",
-    "elevenLabs": {
-      "name": "ElevenLabs",
-      "speechToSpeech": "스피치 투 스피치",
-      "voiceDesign": "음성 디자인",
-      "soundEffects": "사운드 효과",
-      "aiMusicGeneration": "AI 음악 생성",
-      "conversationalAI": "대화형 AI",
-      "studio": "스튜디오",
-      "voiceLibrary": "음성 라이브러리"
-    },
-    "voiceCloning": "음성 복제",
-    "dubbing": "더빙",
-    "capcut": {
-      "name": "캡컷",
-      "videoEditor": "비디오 편집기",
-      "autoSubtitles": "자동 자막",
-      "scriptGenerator": "스크립트 생성"
-    },
-    "notebookLM": {
-      "name": "NotebookLM",
-      "addSources": "소스 추가",
-      "aiQandA": "AI Q&A",
-      "audioPodcast": "오디오 팟캐스트",
-      "mindMaps": "마인드맵",
-      "studyGuide": "학습 가이드",
-      "notebookPlus": "Notebook Plus"
-    },
-    "veo": {
-      "name": "Veo",
-      "cinematicControls": "시네마틱 컨트롤",
-      "vertexAIAPI": "Vertex AI API"
-    },
-    "stitch": {
-      "name": "Stitch",
-      "uiFromPrompt": "프롬프트에서 UI",
-      "uiFromImage": "이미지에서 UI",
-      "figmaExport": "Figma 내보내기",
-      "designIteration": "디자인 반복"
-    },
-    "codeExport": "코드 내보내기",
     "perplexity": {
       "name": "Perplexity",
-      "spaces": "Spaces",
-      "pages": "Pages",
-      "discover": "발견",
-      "finance": "금융",
-      "labs": "랩",
-      "comet": "Comet",
-      "api": "API"
+      "browseLatestNews": "최신 뉴스 둘러보기",
+      "trackStocksAndFinance": "주식 및 금융 추적",
+      "publishAResearchPage": "리서치 페이지 게시"
     },
     "genspark": {
       "name": "Genspark",
-      "sparkpages": "SparkPages",
-      "superAgent": "슈퍼 에이전트",
-      "aiSlides": "AI 슬라이드",
-      "aiSpreadsheets": "AI 스프레드시트",
-      "phoneAgent": "전화 에이전트"
-    }
+      "createASpreadsheet": "스프레드시트 만들기"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "createADocument": "문서 만들기",
+      "createAWebpage": "웹페이지 만들기",
+      "exportToPowerPoint": "PowerPoint로 내보내기"
+    },
+    "codex": {
+      "name": "Codex",
+      "runInTheCloud": "클라우드에서 실행"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "reviewPullRequests": "풀 리퀘스트 검토"
+    },
+    "suno": {
+      "name": "Suno",
+      "generateASongFromText": "텍스트로 노래 생성",
+      "remixAnExistingSong": "기존 노래 리믹스",
+      "browseOtherPeoplesSongs": "다른 사람의 노래 둘러보기"
+    },
+    "sora": {
+      "name": "Sora",
+      "remixAVideo": "비디오 리믹스"
+    },
+    "kling": {
+      "name": "클링",
+      "tryOnClothesVirtually": "가상 피팅"
+    },
+    "runway": {
+      "name": "Runway",
+      "animateACharacterWithYourFace": "내 얼굴로 캐릭터 애니메이션"
+    },
+    "veo": {
+      "name": "Veo"
+    },
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "cloneAVoice": "음성 복제",
+      "changeYourVoice": "음성 변경",
+      "translateAndDubAVideo": "비디오 번역 및 더빙",
+      "generateSoundEffects": "사운드 효과 생성",
+      "generateMusic": "음악 생성"
+    },
+    "capcut": {
+      "name": "캡컷",
+      "editAVideo": "비디오 편집",
+      "addSubtitlesAutomatically": "자막 자동 추가"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "summarizeYourDocuments": "문서 요약",
+      "askQuestionsAboutYourFiles": "파일에 대해 질문",
+      "turnDocsIntoAPodcast": "문서를 팟캐스트로",
+      "createAStudyGuide": "학습 가이드 만들기",
+      "createAMindMap": "마인드맵 만들기"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "designAnAppFromADescription": "설명으로 앱 디자인",
+      "designAnAppFromASketch": "스케치로 앱 디자인",
+      "exportToFigma": "Figma로 내보내기",
+      "exportTheCode": "코드 내보내기"
+    },
+    "askAnyQuestion": "질문하기",
+    "createImages": "이미지 생성",
+    "searchTheWeb": "웹 검색",
+    "doDeepResearch": "딥 리서치",
+    "talkToItByVoice": "음성으로 대화",
+    "letItDoTasksForYou": "작업 대행",
+    "writeAndEditTogether": "함께 작성 및 편집",
+    "analyzeFilesAndImages": "파일 및 이미지 분석",
+    "connectsToYourApps": "앱과 연동",
+    "createAPresentation": "프레젠테이션 만들기",
+    "writeCodeFromADescription": "설명으로 코드 작성",
+    "findAndFixBugs": "버그 찾기 및 수정",
+    "createVideoFromText": "텍스트로 비디오 생성",
+    "createVideoFromImage": "이미지로 비디오 생성",
+    "syncLipsToAudio": "립싱크",
+    "turnTextIntoSpeech": "텍스트를 음성으로 변환",
+    "removeTheBackground": "배경 제거"
   }
 }

@@ -15,7 +15,7 @@
     "requestMissingInfo": "בקשו מידע חסר דרך טופס המשוב המקושר בחלק העליון.",
     "useThisApp": "השתמש באפליקציה זו:",
     "useTheseApps": "השתמש באפליקציות אלה:",
-    "howToAccessApp": "איך לגשת לאפליקציה",
+    "howToAccessApp": "למד על זה",
     "goThere": "עבור לשם",
     "primary": "ראשי",
     "brainstormApps": "אפליקציות המומלצות על ידי Brainstorm",
@@ -31,141 +31,105 @@
   "apps": {
     "chatGPT": {
       "name": "ChatGPT",
-      "gpts": "GPTs",
-      "voiceMode": "מצב קול",
-      "agentMode": "מצב סוכן",
-      "sora": "Sora"
+      "useCustomGPTs": "השתמש ב-GPTs מותאמים"
     },
-    "imageGeneration": "יצירת תמונות",
-    "canvas": "קנבס",
-    "deepResearch": "מחקר מעמיק",
-    "webSearch": "חיפוש באינטרנט",
-    "memory": "זיכרון",
-    "projects": "פרויקטים",
-    "codex": {
-      "name": "Codex",
-      "desktopApp": "אפליקציית שולחן עבודה",
-      "cloudAgents": "סוכני ענן",
-      "cli": "ממשק שורת פקודה",
-      "skillsAndAutomations": "כישורים ואוטומציות"
-    },
-    "ideExtensions": "תוספות IDE",
-    "mcpIntegration": "אינטגרציית MCP",
     "claude": {
       "name": "Claude",
-      "artifacts": "ארטיפקטים",
-      "integrations": "אינטגרציות",
-      "visionAndFiles": "ראייה וקבצים",
-      "styles": "סגנונות מותאמים"
-    },
-    "claudeCode": {
-      "name": "Claude Code",
-      "terminalCLI": "טרמינל ו-CLI",
-      "autonomousCoding": "קידוד אוטונומי",
-      "githubActions": "GitHub Actions",
-      "multiAgentOrchestration": "תזמור רב-סוכנים"
+      "buildMiniApps": "בנה אפליקציות מיני (Artifacts)",
+      "organizeWorkInProjects": "ארגן עבודה בפרויקטים"
     },
     "gemini": {
-      "name": "Gemini",
-      "gems": "Gems",
-      "liveVoiceVideo": "קול ווידאו חיים",
-      "googleWorkspaceIntegration": "אינטגרציית Google Workspace",
-      "notebookLM": "NotebookLM",
-      "codeExecution": "הרצת קוד"
+      "name": "Gemini"
     },
-    "gamma": {
-      "name": "Gamma",
-      "aiPresentations": "מצגות AI",
-      "aiDocuments": "מסמכי AI",
-      "aiWebpages": "דפי AI",
-      "analytics": "אנליטיקה",
-      "export": "ייצוא"
-    },
-    "templates": "תבניות",
-    "teamCollaboration": "שיתוף פעולה בצוות",
-    "suno": {
-      "name": "Suno",
-      "musicAndSongs": "מוזיקה ושירים",
-      "lyricsGeneration": "יצירת מילות שירים",
-      "remix": "רמיקס",
-      "personas": "פרסונות",
-      "library": "ספרייה",
-      "explore": "חקור"
-    },
-    "kling": {
-      "name": "Kling",
-      "aiEffects": "אפקטי AI",
-      "virtualTryOn": "התאמה וירטואלית",
-      "lipSync": "סנכרון שפתיים"
-    },
-    "textToVideo": "טקסט לוידאו",
-    "imageToVideo": "תמונה לוידאו",
-    "runway": {
-      "name": "Runway",
-      "actOne": "Act One",
-      "motionBrush": "מברשת תנועה",
-      "inpainting": "צביעה מחדש",
-      "workflows": "זרימות עבודה"
-    },
-    "backgroundRemover": "הסרת רקע",
-    "textToSpeech": "טקסט לדיבור",
-    "elevenLabs": {
-      "name": "ElevenLabs",
-      "speechToSpeech": "דיבור לדיבור",
-      "voiceDesign": "עיצוב קול",
-      "soundEffects": "אפקטי קול",
-      "aiMusicGeneration": "יצירת מוזיקה AI",
-      "conversationalAI": "AI שיחתי",
-      "studio": "סטודיו",
-      "voiceLibrary": "ספריית קולות"
-    },
-    "voiceCloning": "שיבוט קול",
-    "dubbing": "דיבוב",
-    "capcut": {
-      "name": "CapCut",
-      "videoEditor": "עורך וידאו",
-      "autoSubtitles": "כתוביות אוטומטיות",
-      "scriptGenerator": "מחולל תסריטים"
-    },
-    "notebookLM": {
-      "name": "NotebookLM",
-      "addSources": "הוספת מקורות",
-      "aiQandA": "שאלות ותשובות AI",
-      "audioPodcast": "פודקאסט אודיו",
-      "mindMaps": "מפות חשיבה",
-      "studyGuide": "מדריך לימוד",
-      "notebookPlus": "Notebook Plus"
-    },
-    "veo": {
-      "name": "Veo",
-      "cinematicControls": "בקרות קולנועיות",
-      "vertexAIAPI": "Vertex AI API"
-    },
-    "stitch": {
-      "name": "Stitch",
-      "uiFromPrompt": "ממשק מפרומפט",
-      "uiFromImage": "ממשק מתמונה",
-      "figmaExport": "ייצוא Figma",
-      "designIteration": "איטרציית עיצוב"
-    },
-    "codeExport": "ייצוא קוד",
     "perplexity": {
       "name": "Perplexity",
-      "spaces": "Spaces",
-      "pages": "Pages",
-      "discover": "גילוי",
-      "finance": "פיננסים",
-      "labs": "מעבדות",
-      "comet": "Comet",
-      "api": "API"
+      "browseLatestNews": "עיין בחדשות האחרונות",
+      "trackStocksAndFinance": "עקוב אחר מניות ופיננסים",
+      "publishAResearchPage": "פרסם דף מחקר"
     },
     "genspark": {
       "name": "Genspark",
-      "sparkpages": "SparkPages",
-      "superAgent": "סוכן על",
-      "aiSlides": "שקופיות AI",
-      "aiSpreadsheets": "גיליונות AI",
-      "phoneAgent": "סוכן טלפון"
-    }
+      "createASpreadsheet": "צור גיליון אלקטרוני"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "createADocument": "צור מסמך",
+      "createAWebpage": "צור דף אינטרנט",
+      "exportToPowerPoint": "ייצא ל-PowerPoint"
+    },
+    "codex": {
+      "name": "Codex",
+      "runInTheCloud": "הרץ בענן"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "reviewPullRequests": "סקור pull requests"
+    },
+    "suno": {
+      "name": "Suno",
+      "generateASongFromText": "צור שיר מטקסט",
+      "remixAnExistingSong": "רמיקס שיר קיים",
+      "browseOtherPeoplesSongs": "עיין בשירים של אחרים"
+    },
+    "sora": {
+      "name": "Sora",
+      "remixAVideo": "רמיקס וידאו"
+    },
+    "kling": {
+      "name": "Kling",
+      "tryOnClothesVirtually": "נסה בגדים וירטואלית"
+    },
+    "runway": {
+      "name": "Runway",
+      "animateACharacterWithYourFace": "הנפש דמות עם הפנים שלך"
+    },
+    "veo": {
+      "name": "Veo"
+    },
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "cloneAVoice": "שכפל קול",
+      "changeYourVoice": "שנה את הקול שלך",
+      "translateAndDubAVideo": "תרגם ובדבב וידאו",
+      "generateSoundEffects": "צור אפקטי קול",
+      "generateMusic": "צור מוזיקה"
+    },
+    "capcut": {
+      "name": "CapCut",
+      "editAVideo": "ערוך וידאו",
+      "addSubtitlesAutomatically": "הוסף כתוביות אוטומטית"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "summarizeYourDocuments": "סכם את המסמכים שלך",
+      "askQuestionsAboutYourFiles": "שאל שאלות על הקבצים שלך",
+      "turnDocsIntoAPodcast": "הפוך מסמכים לפודקאסט",
+      "createAStudyGuide": "צור מדריך לימוד",
+      "createAMindMap": "צור מפת חשיבה"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "designAnAppFromADescription": "עצב אפליקציה מתיאור",
+      "designAnAppFromASketch": "עצב אפליקציה מרישום",
+      "exportToFigma": "ייצא ל-Figma",
+      "exportTheCode": "ייצא את הקוד"
+    },
+    "askAnyQuestion": "שאל כל שאלה",
+    "createImages": "צור תמונות",
+    "searchTheWeb": "חפש באינטרנט",
+    "doDeepResearch": "עשה מחקר מעמיק",
+    "talkToItByVoice": "דבר אליו בקול",
+    "letItDoTasksForYou": "תן לו לעשות משימות עבורך",
+    "writeAndEditTogether": "כתוב וערוך ביחד",
+    "analyzeFilesAndImages": "נתח קבצים ותמונות",
+    "connectsToYourApps": "מתחבר לאפליקציות שלך",
+    "createAPresentation": "צור מצגת",
+    "writeCodeFromADescription": "כתוב קוד מתיאור",
+    "findAndFixBugs": "מצא ותקן באגים",
+    "createVideoFromText": "צור וידאו מטקסט",
+    "createVideoFromImage": "צור וידאו מתמונה",
+    "syncLipsToAudio": "סנכרן שפתיים לאודיו",
+    "turnTextIntoSpeech": "הפוך טקסט לדיבור",
+    "removeTheBackground": "הסר את הרקע"
   }
 }

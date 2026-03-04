@@ -15,7 +15,7 @@
     "requestMissingInfo": "通过顶部链接的反馈表请求缺失信息。",
     "useThisApp": "使用此应用：",
     "useTheseApps": "使用这些应用：",
-    "howToAccessApp": "如何访问应用",
+    "howToAccessApp": "了解更多",
     "goThere": "前往",
     "primary": "主要",
     "brainstormApps": "Brainstorm 推荐的应用",
@@ -31,141 +31,105 @@
   "apps": {
     "chatGPT": {
       "name": "ChatGPT",
-      "gpts": "GPTs",
-      "voiceMode": "语音模式",
-      "agentMode": "代理模式",
-      "sora": "Sora"
+      "useCustomGPTs": "使用自定义 GPT"
     },
-    "imageGeneration": "图像生成",
-    "canvas": "画布",
-    "deepResearch": "深度研究",
-    "webSearch": "网络搜索",
-    "memory": "记忆",
-    "projects": "项目",
-    "codex": {
-      "name": "Codex",
-      "desktopApp": "桌面应用",
-      "cloudAgents": "云代理",
-      "cli": "命令行",
-      "skillsAndAutomations": "技能与自动化"
-    },
-    "ideExtensions": "IDE 扩展",
-    "mcpIntegration": "MCP 集成",
     "claude": {
       "name": "Claude",
-      "artifacts": "工件",
-      "integrations": "集成",
-      "visionAndFiles": "视觉与文件",
-      "styles": "自定义样式"
-    },
-    "claudeCode": {
-      "name": "Claude Code",
-      "terminalCLI": "终端与 CLI",
-      "autonomousCoding": "自主编码",
-      "githubActions": "GitHub Actions",
-      "multiAgentOrchestration": "多代理编排"
+      "buildMiniApps": "构建迷你应用（Artifacts）",
+      "organizeWorkInProjects": "在项目中组织工作"
     },
     "gemini": {
-      "name": "Gemini",
-      "gems": "Gems",
-      "liveVoiceVideo": "实时语音与视频",
-      "googleWorkspaceIntegration": "Google Workspace 集成",
-      "notebookLM": "NotebookLM",
-      "codeExecution": "代码执行"
+      "name": "Gemini"
     },
-    "gamma": {
-      "name": "Gamma",
-      "aiPresentations": "AI 演示文稿",
-      "aiDocuments": "AI 文档",
-      "aiWebpages": "AI 网页",
-      "analytics": "分析",
-      "export": "导出"
-    },
-    "templates": "模板",
-    "teamCollaboration": "团队协作",
-    "suno": {
-      "name": "Suno",
-      "musicAndSongs": "音乐与歌曲",
-      "lyricsGeneration": "歌词生成",
-      "remix": "混音",
-      "personas": "角色",
-      "library": "曲库",
-      "explore": "探索"
-    },
-    "kling": {
-      "name": "可灵",
-      "aiEffects": "AI 特效",
-      "virtualTryOn": "虚拟试穿",
-      "lipSync": "唇形同步"
-    },
-    "textToVideo": "文生视频",
-    "imageToVideo": "图生视频",
-    "runway": {
-      "name": "Runway",
-      "actOne": "Act One",
-      "motionBrush": "动态笔刷",
-      "inpainting": "局部重绘",
-      "workflows": "工作流"
-    },
-    "backgroundRemover": "背景移除",
-    "textToSpeech": "文字转语音",
-    "elevenLabs": {
-      "name": "ElevenLabs",
-      "speechToSpeech": "语音转语音",
-      "voiceDesign": "语音设计",
-      "soundEffects": "音效",
-      "aiMusicGeneration": "AI 音乐生成",
-      "conversationalAI": "对话式 AI",
-      "studio": "工作室",
-      "voiceLibrary": "语音库"
-    },
-    "voiceCloning": "语音克隆",
-    "dubbing": "配音",
-    "capcut": {
-      "name": "剪映",
-      "videoEditor": "视频编辑器",
-      "autoSubtitles": "自动字幕",
-      "scriptGenerator": "脚本生成"
-    },
-    "notebookLM": {
-      "name": "NotebookLM",
-      "addSources": "添加来源",
-      "aiQandA": "AI 问答",
-      "audioPodcast": "音频播客",
-      "mindMaps": "思维导图",
-      "studyGuide": "学习指南",
-      "notebookPlus": "Notebook Plus"
-    },
-    "veo": {
-      "name": "Veo",
-      "cinematicControls": "电影级控制",
-      "vertexAIAPI": "Vertex AI API"
-    },
-    "stitch": {
-      "name": "Stitch",
-      "uiFromPrompt": "提示生成 UI",
-      "uiFromImage": "图片生成 UI",
-      "figmaExport": "Figma 导出",
-      "designIteration": "设计迭代"
-    },
-    "codeExport": "代码导出",
     "perplexity": {
       "name": "Perplexity",
-      "spaces": "Spaces",
-      "pages": "Pages",
-      "discover": "发现",
-      "finance": "金融",
-      "labs": "实验室",
-      "comet": "Comet",
-      "api": "API"
+      "browseLatestNews": "浏览最新新闻",
+      "trackStocksAndFinance": "追踪股票和金融",
+      "publishAResearchPage": "发布研究页面"
     },
     "genspark": {
       "name": "Genspark",
-      "sparkpages": "SparkPages",
-      "superAgent": "超级代理",
-      "aiSlides": "AI 幻灯片",
-      "aiSpreadsheets": "AI 电子表格",
-      "phoneAgent": "电话代理"
-    }
+      "createASpreadsheet": "创建电子表格"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "createADocument": "创建文档",
+      "createAWebpage": "创建网页",
+      "exportToPowerPoint": "导出到 PowerPoint"
+    },
+    "codex": {
+      "name": "Codex",
+      "runInTheCloud": "在云端运行"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "reviewPullRequests": "审查 Pull Request"
+    },
+    "suno": {
+      "name": "Suno",
+      "generateASongFromText": "从文本生成歌曲",
+      "remixAnExistingSong": "混音现有歌曲",
+      "browseOtherPeoplesSongs": "浏览他人的歌曲"
+    },
+    "sora": {
+      "name": "Sora",
+      "remixAVideo": "混剪视频"
+    },
+    "kling": {
+      "name": "可灵",
+      "tryOnClothesVirtually": "虚拟试穿"
+    },
+    "runway": {
+      "name": "Runway",
+      "animateACharacterWithYourFace": "用你的脸为角色动画"
+    },
+    "veo": {
+      "name": "Veo"
+    },
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "cloneAVoice": "克隆声音",
+      "changeYourVoice": "改变你的声音",
+      "translateAndDubAVideo": "翻译和配音视频",
+      "generateSoundEffects": "生成音效",
+      "generateMusic": "生成音乐"
+    },
+    "capcut": {
+      "name": "剪映",
+      "editAVideo": "编辑视频",
+      "addSubtitlesAutomatically": "自动添加字幕"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "summarizeYourDocuments": "总结你的文档",
+      "askQuestionsAboutYourFiles": "向你的文件提问",
+      "turnDocsIntoAPodcast": "将文档转为播客",
+      "createAStudyGuide": "创建学习指南",
+      "createAMindMap": "创建思维导图"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "designAnAppFromADescription": "根据描述设计应用",
+      "designAnAppFromASketch": "根据草图设计应用",
+      "exportToFigma": "导出到 Figma",
+      "exportTheCode": "导出代码"
+    },
+    "askAnyQuestion": "提问",
+    "createImages": "创建图像",
+    "searchTheWeb": "搜索网络",
+    "doDeepResearch": "深度研究",
+    "talkToItByVoice": "语音对话",
+    "letItDoTasksForYou": "让它代你完成任务",
+    "writeAndEditTogether": "协作编写和编辑",
+    "analyzeFilesAndImages": "分析文件和图像",
+    "connectsToYourApps": "连接你的应用",
+    "createAPresentation": "创建演示文稿",
+    "writeCodeFromADescription": "根据描述编写代码",
+    "findAndFixBugs": "查找并修复 Bug",
+    "createVideoFromText": "从文本创建视频",
+    "createVideoFromImage": "从图像创建视频",
+    "syncLipsToAudio": "唇形同步",
+    "turnTextIntoSpeech": "文字转语音",
+    "removeTheBackground": "移除背景"
   }
 }

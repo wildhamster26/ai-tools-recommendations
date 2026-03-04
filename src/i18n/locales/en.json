@@ -15,7 +15,7 @@
     "requestMissingInfo": "Request missing information via the feedback form linked at the top.",
     "useThisApp": "Use this app:",
     "useTheseApps": "Use these apps:",
-    "howToAccessApp": "How to access the app",
+    "howToAccessApp": "Learn about it",
     "goThere": "Go there",
     "primary": "Primary",
     "brainstormApps": "Brainstorm Recommended Apps",
@@ -31,141 +31,105 @@
   "apps": {
     "chatGPT": {
       "name": "ChatGPT",
-      "gpts": "GPTs",
-      "voiceMode": "Voice Mode",
-      "agentMode": "Agent Mode",
-      "sora": "Sora"
+      "useCustomGPTs": "Use custom GPTs"
     },
-    "imageGeneration": "Image Generation",
-    "canvas": "Canvas",
-    "deepResearch": "Deep Research",
-    "webSearch": "Web Search",
-    "memory": "Memory",
-    "projects": "Projects",
-    "codex": {
-      "name": "Codex",
-      "desktopApp": "Desktop App",
-      "cloudAgents": "Cloud Agents",
-      "cli": "CLI",
-      "skillsAndAutomations": "Skills & Automations"
-    },
-    "ideExtensions": "IDE Extensions",
-    "mcpIntegration": "MCP Integration",
     "claude": {
       "name": "Claude",
-      "artifacts": "Artifacts",
-      "integrations": "Integrations",
-      "visionAndFiles": "Vision & Files",
-      "styles": "Custom Styles"
-    },
-    "claudeCode": {
-      "name": "Claude Code",
-      "terminalCLI": "Terminal & CLI",
-      "autonomousCoding": "Autonomous Coding",
-      "githubActions": "GitHub Actions",
-      "multiAgentOrchestration": "Multi-Agent Orchestration"
+      "buildMiniApps": "Build mini apps (Artifacts)",
+      "organizeWorkInProjects": "Organize work in projects"
     },
     "gemini": {
-      "name": "Gemini",
-      "gems": "Gems",
-      "liveVoiceVideo": "Live Voice & Video",
-      "googleWorkspaceIntegration": "Google Workspace Integration",
-      "notebookLM": "NotebookLM",
-      "codeExecution": "Code Execution"
+      "name": "Gemini"
     },
-    "gamma": {
-      "name": "Gamma",
-      "aiPresentations": "AI Presentations",
-      "aiDocuments": "AI Documents",
-      "aiWebpages": "AI Webpages",
-      "analytics": "Analytics",
-      "export": "Export"
-    },
-    "templates": "Templates",
-    "teamCollaboration": "Team Collaboration",
-    "suno": {
-      "name": "Suno",
-      "musicAndSongs": "Music & Songs",
-      "lyricsGeneration": "Lyrics Generation",
-      "remix": "Remix",
-      "personas": "Personas",
-      "library": "Library",
-      "explore": "Explore"
-    },
-    "kling": {
-      "name": "Kling",
-      "aiEffects": "AI Effects",
-      "virtualTryOn": "Virtual Try-On",
-      "lipSync": "Lip Sync"
-    },
-    "textToVideo": "Text to Video",
-    "imageToVideo": "Image to Video",
-    "runway": {
-      "name": "Runway",
-      "actOne": "Act One",
-      "motionBrush": "Motion Brush",
-      "inpainting": "Inpainting",
-      "workflows": "Workflows"
-    },
-    "backgroundRemover": "Background Remover",
-    "textToSpeech": "Text to Speech",
-    "elevenLabs": {
-      "name": "ElevenLabs",
-      "speechToSpeech": "Speech to Speech",
-      "voiceDesign": "Voice Design",
-      "soundEffects": "Sound Effects",
-      "aiMusicGeneration": "AI Music Generation",
-      "conversationalAI": "Conversational AI",
-      "studio": "Studio",
-      "voiceLibrary": "Voice Library"
-    },
-    "voiceCloning": "Voice Cloning",
-    "dubbing": "Dubbing",
-    "capcut": {
-      "name": "CapCut",
-      "videoEditor": "Video Editor",
-      "autoSubtitles": "Auto Subtitles",
-      "scriptGenerator": "Script Generator"
-    },
-    "notebookLM": {
-      "name": "NotebookLM",
-      "addSources": "Add Sources",
-      "aiQandA": "AI Q&A",
-      "audioPodcast": "Audio Podcast",
-      "mindMaps": "Mind Maps",
-      "studyGuide": "Study Guide",
-      "notebookPlus": "Notebook Plus"
-    },
-    "veo": {
-      "name": "Veo",
-      "cinematicControls": "Cinematic Controls",
-      "vertexAIAPI": "Vertex AI API"
-    },
-    "stitch": {
-      "name": "Stitch",
-      "uiFromPrompt": "UI from Prompt",
-      "uiFromImage": "UI from Image",
-      "figmaExport": "Figma Export",
-      "designIteration": "Design Iteration"
-    },
-    "codeExport": "Code Export",
     "perplexity": {
       "name": "Perplexity",
-      "spaces": "Spaces",
-      "pages": "Pages",
-      "discover": "Discover",
-      "finance": "Finance",
-      "labs": "Labs",
-      "comet": "Comet",
-      "api": "API"
+      "browseLatestNews": "Browse latest news",
+      "trackStocksAndFinance": "Track stocks and finance",
+      "publishAResearchPage": "Publish a research page"
     },
     "genspark": {
       "name": "Genspark",
-      "sparkpages": "SparkPages",
-      "superAgent": "Super Agent",
-      "aiSlides": "AI Slides",
-      "aiSpreadsheets": "AI Spreadsheets",
-      "phoneAgent": "Phone Agent"
-    }
+      "createASpreadsheet": "Create a spreadsheet"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "createADocument": "Create a document",
+      "createAWebpage": "Create a webpage",
+      "exportToPowerPoint": "Export to PowerPoint"
+    },
+    "codex": {
+      "name": "Codex",
+      "runInTheCloud": "Run in the cloud"
+    },
+    "claudeCode": {
+      "name": "Claude Code",
+      "reviewPullRequests": "Review pull requests"
+    },
+    "suno": {
+      "name": "Suno",
+      "generateASongFromText": "Generate a song from text",
+      "remixAnExistingSong": "Remix an existing song",
+      "browseOtherPeoplesSongs": "Browse other people's songs"
+    },
+    "sora": {
+      "name": "Sora",
+      "remixAVideo": "Remix a video"
+    },
+    "kling": {
+      "name": "Kling",
+      "tryOnClothesVirtually": "Try on clothes virtually"
+    },
+    "runway": {
+      "name": "Runway",
+      "animateACharacterWithYourFace": "Animate a character with your face"
+    },
+    "veo": {
+      "name": "Veo"
+    },
+    "elevenLabs": {
+      "name": "ElevenLabs",
+      "cloneAVoice": "Clone a voice",
+      "changeYourVoice": "Change your voice",
+      "translateAndDubAVideo": "Translate and dub a video",
+      "generateSoundEffects": "Generate sound effects",
+      "generateMusic": "Generate music"
+    },
+    "capcut": {
+      "name": "CapCut",
+      "editAVideo": "Edit a video",
+      "addSubtitlesAutomatically": "Add subtitles automatically"
+    },
+    "notebookLM": {
+      "name": "NotebookLM",
+      "summarizeYourDocuments": "Summarize your documents",
+      "askQuestionsAboutYourFiles": "Ask questions about your files",
+      "turnDocsIntoAPodcast": "Turn docs into a podcast",
+      "createAStudyGuide": "Create a study guide",
+      "createAMindMap": "Create a mind map"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "designAnAppFromADescription": "Design an app from a description",
+      "designAnAppFromASketch": "Design an app from a sketch",
+      "exportToFigma": "Export to Figma",
+      "exportTheCode": "Export the code"
+    },
+    "askAnyQuestion": "Ask any question",
+    "createImages": "Create images",
+    "searchTheWeb": "Search the web",
+    "doDeepResearch": "Do deep research",
+    "talkToItByVoice": "Talk to it by voice",
+    "letItDoTasksForYou": "Let it do tasks for you",
+    "writeAndEditTogether": "Write and edit together",
+    "analyzeFilesAndImages": "Analyze files and images",
+    "connectsToYourApps": "Connects to your apps",
+    "createAPresentation": "Create a presentation",
+    "writeCodeFromADescription": "Write code from a description",
+    "findAndFixBugs": "Find and fix bugs",
+    "createVideoFromText": "Create video from text",
+    "createVideoFromImage": "Create video from image",
+    "syncLipsToAudio": "Sync lips to audio",
+    "turnTextIntoSpeech": "Turn text into speech",
+    "removeTheBackground": "Remove the background"
   }
 }
